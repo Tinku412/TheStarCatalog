@@ -220,6 +220,8 @@
             var imageUrls = [];
             btn.disabled = true;
             btn.textContent = files.length ? 'Uploading…' : 'Saving…';
+            if (window.scBusy) window.scBusy(true);
+            try {
             if (files.length) {
                 if (typeof r2Upload !== 'function') {
                     btn.disabled = false;
@@ -257,6 +259,9 @@
             }
             close();
             if (typeof onSaved === 'function') onSaved(profileId);
+            } finally {
+                if (window.scBusy) window.scBusy(false);
+            }
         });
     }
 

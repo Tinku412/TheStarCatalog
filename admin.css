@@ -30,11 +30,12 @@
 }
 
 .admin-eyebrow {
-    font-family: 'Source Code Pro', monospace;
-    font-size: 11.5px;
-    letter-spacing: 0.32em;
+    font-family: var(--font-text);
+    font-size: var(--fs-ui);
+    font-weight: var(--fw-section);
+    letter-spacing: var(--ls-section);
     text-transform: uppercase;
-    color: #a18106;
+    color: var(--navy);
     margin-bottom: 10px;
     display: flex;
     align-items: center;
@@ -42,9 +43,9 @@
 }
 
 .admin-title {
-    font-family: 'Cinzel', serif;
-    font-size: 2rem;
-    font-weight: 700;
+    /* font-family: var(--font-display); */
+    font-size: var(--fs-display);
+    font-weight: var(--fw-display);
     color: var(--navy);
     letter-spacing: 0.02em;
     line-height: 1.1;
@@ -52,10 +53,11 @@
 }
 
 .admin-subtitle {
-    font-size: 0.9rem;
-    color: var(--muted);
-    font-style: italic;
-    font-family: 'Source Code Pro', monospace;
+    font-family: var(--font-tagline);
+    font-size: var(--fs-tagline);
+    font-weight: 400;
+    color: var(--text);
+    
 }
 
 /* ========== FORM ========== */
@@ -69,6 +71,7 @@
 /* Form section */
 .form-section {
     border: 1.5px solid var(--border);
+    border-radius: 3px;
     padding: 1.8rem;
     margin-bottom: 1rem;
     background: var(--cream2);
@@ -78,25 +81,25 @@
 }
 
 .form-section-title {
-    font-family: 'Source Code Pro', monospace;
-    font-size: 11px;
-    letter-spacing: 0.3em;
+    font-family: var(--font-text);
+    font-size: var(--fs-section);
+    letter-spacing: var(--ls-section);
     text-transform: uppercase;
-    /* color: var(--muted); */
+    color: var(--navy);
     padding-bottom: 10px;
-    border-bottom: 1px solid var(--cream3);
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 4px;
-    font-weight: 1000;
+    font-weight: var(--fw-section);
 }
 
 .form-section-num {
-    font-family: 'Cinzel', serif;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: var(--fs-section);
+    font-weight: var(--fw-display);
+    color: var(--navy);
     letter-spacing: 0.05em;
 }
 
@@ -116,20 +119,21 @@
 }
 
 .label-text {
-    font-family: 'Source Code Pro', monospace;
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
+    font-family: var(--font-text);
+    font-size: var(--fs-ui);
+    letter-spacing: var(--ls-ui);
     text-transform: uppercase;
-    /* color: var(--muted); */
-    font-weight: 500;
+    color: var(--navy);
+    font-weight: var(--fw-section);
 }
 
 .label-hint {
-    font-family: 'Source Code Pro', monospace;
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    font-style: italic;
+    font-family: var(--font-text);
+    font-size: var(--fs-ui);
+    letter-spacing: var(--ls-ui);
+    color: var(--text);
+    font-style: normal;
+    font-weight: var(--fw-body);
     margin-top: -2px;
 }
 
@@ -142,15 +146,17 @@
 .admin-main select,
 .admin-main textarea {
     border: 1.5px solid var(--border);
+    border-radius: 3px;
     padding: 9px 12px;
-    font-size: 12px;
-    font-family: 'Source Code Pro', monospace;
-    background: var(--cream2);
+    font-size: var(--fs-body);
+    font-family: var(--font-text);
+    font-weight: var(--fw-body);
+    background: var(--cream);
     color: var(--navy);
     outline: none;
     transition: border-color 0.12s, background 0.12s;
     width: 100%;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
 }
 
 .admin-main input:focus,
@@ -162,9 +168,9 @@
 
 .admin-main input::placeholder,
 .admin-main textarea::placeholder {
-    color: var(--muted);
+    color: var(--text);
     font-style: italic;
-    opacity: 0.7;
+    opacity: 1;
 }
 
 .admin-main select {
@@ -196,9 +202,10 @@
 }
 
 .submit-btn {
-    font-family: 'Source Code Pro', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
+    font-family: var(--font-text);
+    font-size: var(--fs-ui);
+    letter-spacing: var(--ls-ui);
+    border-radius: 3px;
     text-transform: uppercase;
     background: var(--navy);
     color: var(--cream);
@@ -215,9 +222,10 @@
 }
 
 .reset-btn {
-    font-family: 'Source Code Pro', monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
+    font-family: var(--font-text);
+    font-size: var(--fs-ui);
+    letter-spacing: var(--ls-ui);
+    border-radius: 3px;
     text-transform: uppercase;
     background: transparent;
     color: var(--navy);
@@ -237,6 +245,7 @@
     margin-top: 8px;
     padding: 12px 14px;
     border: 1.5px solid var(--border);
+    border-radius: 3px;
     background: var(--cream);
 }
 
@@ -244,8 +253,8 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 12px;
+    font-family: var(--font-text);
+    font-size: var(--fs-body);
     color: var(--navy);
     cursor: pointer;
     padding: 3px 0;
@@ -266,6 +275,7 @@
 
 .offering-rows-wrap {
     border: 1.5px solid var(--border);
+    border-radius: 3px;
     background: var(--cream);
     padding: 12px;
 }
@@ -290,7 +300,8 @@
     border: 1.5px solid var(--border);
     background: var(--navy);
     color: var(--cream);
-    font-family: 'Source Code Pro', monospace;
+    border-radius: 3px;
+    font-family: var(--font-text);
     font-size: 16px;
     line-height: 1;
     cursor: pointer;
@@ -304,9 +315,10 @@
     width: 28px;
     height: 28px;
     border: 1.5px solid var(--border);
+    border-radius: 3px;
     background: transparent;
     color: var(--navy);
-    font-size: 14px;
+    font-size: var(--fs-body);
     line-height: 1;
     cursor: pointer;
 }

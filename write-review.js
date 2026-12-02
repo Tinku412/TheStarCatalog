@@ -224,6 +224,7 @@ async function handleWriteReviewPageSubmit(e) {
         submitBtn.disabled = true;
     }
 
+    if (window.scBusy) window.scBusy(true);
     try {
         const { data: { user } } = await supabaseClient.auth.getUser();
         if (!user) {
@@ -324,6 +325,7 @@ async function handleWriteReviewPageSubmit(e) {
         console.error('Write review error:', err);
         showNotification(err.message || 'Failed to submit review.', 'error');
     } finally {
+        if (window.scBusy) window.scBusy(false);
         if (submitBtn) {
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;

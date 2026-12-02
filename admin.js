@@ -37,6 +37,7 @@ async function handleFormSubmit(e) {
     const originalBtnText = submitBtn.textContent;
     submitBtn.textContent = 'SUBMITTING...';
     submitBtn.disabled = true;
+    if (window.scBusy) window.scBusy(true);
     
     try {
         // Get form data
@@ -122,6 +123,8 @@ async function handleFormSubmit(e) {
         // Re-enable button
         submitBtn.textContent = originalBtnText;
         submitBtn.disabled = false;
+    } finally {
+        if (window.scBusy) window.scBusy(false);
     }
 }
 

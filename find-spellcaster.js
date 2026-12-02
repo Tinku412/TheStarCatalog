@@ -54,6 +54,7 @@ async function handleFindSubmit(e) {
         submitBtn.disabled = true;
     }
 
+    if (window.scBusy) window.scBusy(true);
     try {
         const fullName = (document.getElementById('findFullName')?.value || '').trim();
         const serviceType = document.getElementById('findServiceType')?.value || '';
@@ -112,6 +113,7 @@ async function handleFindSubmit(e) {
         console.error('Find spellcaster submit error:', err);
         showNotification(err.message || 'Could not submit your request. Please try again.', 'error');
     } finally {
+        if (window.scBusy) window.scBusy(false);
         if (submitBtn) {
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;

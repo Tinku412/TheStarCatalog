@@ -1,3 +1,18 @@
+window.scBusy = function (on) {
+    var el = document.getElementById('scBusy');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'scBusy';
+        el.className = 'sc-busy';
+        el.hidden = true;
+        el.setAttribute('role', 'status');
+        el.setAttribute('aria-live', 'polite');
+        el.innerHTML = '<div class="sc-busy-spinner" aria-hidden="true"></div><span class="sc-busy-label">Please wait</span>';
+        document.body.appendChild(el);
+    }
+    el.hidden = !on;
+};
+
 /**
  * Shared site footer — keep specialty URLs in sync across the site.
  * Dedicated specialty pages (use these instead of ?specialty= query links):
@@ -61,7 +76,7 @@
                             <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
                         </svg>
                     </div>
-                    <span style="font-family:'Cinzel',serif;font-size:12px;color:var(--cream);letter-spacing:0.1em;">WitchWeekly</span>
+                    <span style="font-family:'Source Code Pro', monospace;font-size:12px;color:var(--cream);letter-spacing:0.1em;">WitchWeekly</span>
                 </div>
                 <p class="footer-logo-desc">A community-run directory of spell casters and spiritual spellcasters. Real reviews from real people — built to protect seekers from fraud.</p>
                 <div class="footer-social">

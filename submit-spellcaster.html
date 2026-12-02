@@ -15,7 +15,7 @@
     <title>Submit a spellcaster | Witch Weekly</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="admin.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select@2/dist/css/tom-select.css">
@@ -23,38 +23,46 @@
     <style>
         .other-input-wrap { display: none; margin-top: 8px; }
         .other-input-wrap input { width: 100%; box-sizing: border-box; }
+        .admin-main .label-text span,
+        .admin-main .form-section-title span,
+        .admin-main .review-label span {
+            color: var(--navy);
+            font-family: var(--font-text);
+            font-size: var(--fs-ui);
+            font-weight: var(--fw-section);
+        }
 
         /* -- Tom Select theme overrides -- */
         .ts-wrapper .ts-control {
-            background: #f0ead8; border: 1px solid var(--border); border-radius: 3px;
-            padding: 5px 8px; min-height: 38px; font-family: 'Source Code Pro', monospace;
-            font-size: 11.5px; color: var(--navy); box-shadow: none; cursor: text;
+            background: var(--cream); border: 1.5px solid var(--border); border-radius: 3px;
+            padding: 5px 8px; min-height: 38px; font-family: var(--font-text);
+            font-size: var(--fs-body); font-weight: var(--fw-body); color: var(--navy); box-shadow: none; cursor: text;
         }
         .ts-wrapper.focus .ts-control {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 2px rgba(201,185,122,.18);
+            border-color: var(--navy);
+            box-shadow: 0 0 0 2px rgba(27,45,62,.12);
         }
         .ts-wrapper .ts-control input {
-            font-family: 'Source Code Pro', monospace; font-size: 11.5px; color: var(--navy);
+            font-family: var(--font-text); font-size: var(--fs-body); color: var(--navy);
         }
-        .ts-wrapper .ts-control input::placeholder, .ts-wrapper .ts-control .placeholder { color: #aaa; }
+        .ts-wrapper .ts-control input::placeholder, .ts-wrapper .ts-control .placeholder { color: var(--text); }
         .ts-dropdown {
-            background: #f0ead8; border: 1px solid var(--border); border-top: none;
-            border-radius: 0 0 4px 4px; font-family: 'Source Code Pro', monospace;
-            font-size: 11.5px; color: var(--navy); box-shadow: 0 6px 18px rgba(0,0,0,.10);
+            background: var(--cream); border: 1.5px solid var(--border); border-top: none;
+            border-radius: 0 0 3px 3px; font-family: var(--font-text);
+            font-size: var(--fs-body); color: var(--navy); box-shadow: 0 6px 18px rgba(0,0,0,.10);
         }
         .ts-dropdown .option { padding: 6px 14px; color: var(--navy); }
         .ts-dropdown .option:hover, .ts-dropdown .option.active {
-            background: rgba(201,185,122,.18); color: var(--navy);
+            background: rgba(201,185,122,.28); color: var(--navy);
         }
         .ts-dropdown .optgroup-header {
-            font-family: 'Source Code Pro', monospace; font-size: 9px; font-weight: 600;
-            letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
-            padding: 8px 10px 4px; background: rgba(0,0,0,.04); border-top: 1px solid var(--border);
+            font-family: var(--font-text); font-size: var(--fs-ui); font-weight: var(--fw-section);
+            letter-spacing: var(--ls-ui); text-transform: uppercase; color: var(--navy);
+            padding: 8px 10px 4px; background: rgba(27,45,62,.06); border-top: 1px solid var(--border);
         }
         .ts-wrapper .item {
-            background: rgba(201,185,122,.22); border: 1px solid rgba(201,185,122,.5);
-            border-radius: 2px; color: var(--navy); font-size: 10.5px;
+            background: rgba(201,185,122,.35); border: 1px solid var(--navy);
+            border-radius: 3px; color: var(--navy); font-size: var(--fs-ui); font-weight: 500;
             padding: 2px 22px 2px 7px; margin: 2px 3px 2px 0;
         }
         .ts-wrapper .item .remove {
@@ -65,13 +73,14 @@
         /* -- Wizard step indicator -- */
         .wizard-steps {
             display: flex; align-items: center; gap: 0;
-            margin-bottom: 32px; border: 1.5px solid var(--border);
+            margin-bottom: 32px; border: 1.5px solid var(--border); border-radius: 3px;
+            overflow: hidden;
         }
         .wizard-step-item {
             flex: 1; display: flex; align-items: center; gap: 8px;
             padding: 12px 16px;
-            font-family: 'Source Code Pro', monospace; font-size: 10px;
-            letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+            font-family: var(--font-text); font-size: var(--fs-ui); font-weight: 500;
+            letter-spacing: var(--ls-ui); text-transform: uppercase; color: var(--text);
             border-right: 1px solid var(--border);
             cursor: default; transition: background .15s;
         }
@@ -79,15 +88,15 @@
         .wizard-step-item.active { color: var(--navy); background: rgba(201,185,122,.12); }
         .wizard-step-item.done { color: var(--navy); background: rgba(201,185,122,.22); }
         .wizard-step-num {
-            width: 22px; height: 22px; border-radius: 50%;
+            width: 22px; height: 22px; border-radius: 3px;
             border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center;
-            font-size: 10px; flex-shrink: 0;
+            font-size: var(--fs-ui); font-weight: var(--fw-section); flex-shrink: 0;
         }
         .wizard-step-item.done .wizard-step-num {
-            background: var(--accent); border-color: var(--accent); color: var(--navy);
+            background: var(--navy); border-color: var(--navy); color: var(--cream);
         }
         .wizard-step-item.active .wizard-step-num {
-            border-color: var(--accent); color: var(--accent);
+            border-color: var(--navy); color: var(--navy); background: var(--accent);
         }
         .wizard-step-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -102,17 +111,18 @@
         }
         .wizard-btn {
             display: inline-flex; align-items: center; gap: 7px;
-            font-family: 'Source Code Pro', monospace; font-size: 10px;
-            letter-spacing: 0.12em; text-transform: uppercase;
+            font-family: var(--font-text); font-size: var(--fs-ui); font-weight: 500;
+            letter-spacing: var(--ls-ui); text-transform: uppercase;
             padding: 11px 24px; cursor: pointer; border: 1.5px solid var(--border);
-            background: transparent; color: var(--navy); transition: background .13s, border-color .13s;
+            border-radius: 3px;
+            background: var(--cream); color: var(--navy); transition: background .13s, border-color .13s;
         }
-        .wizard-btn:hover { background: rgba(201,185,122,.12); border-color: var(--accent); }
+        .wizard-btn:hover { background: rgba(201,185,122,.28); border-color: var(--navy); }
         .wizard-btn-primary {
-            background: var(--accent); border-color: var(--accent);
-            color: var(--navy); font-weight: 600;
+            background: var(--navy); border-color: var(--navy);
+            color: var(--cream); font-weight: var(--fw-section);
         }
-        .wizard-btn-primary:hover { background: #d4c884; border-color: #d4c884; }
+        .wizard-btn-primary:hover { background: var(--navy2); border-color: var(--navy2); }
         .wizard-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
         /* -- Submit status banner -- */
@@ -120,10 +130,13 @@
             margin-bottom: 24px;
             padding: 14px 18px;
             border: 1.5px solid var(--border);
-            font-family: 'Source Code Pro', monospace;
-            font-size: 11.5px;
-            letter-spacing: 0.04em;
+            border-radius: 3px;
+            font-family: var(--font-text);
+            font-size: var(--fs-body);
+            font-weight: var(--fw-body);
+            letter-spacing: 0.02em;
             line-height: 1.55;
+            color: var(--navy);
         }
         .submit-status-banner.success {
             background: rgba(61,108,83,0.08);
@@ -158,10 +171,12 @@
             padding: 6px 10px;
             background: rgba(192,57,43,0.09);
             border-left: 3px solid #c0392b;
-            font-family: 'Source Code Pro', monospace;
-            font-size: 10px;
-            letter-spacing: 0.04em;
-            color: #a13f2f;
+            border-radius: 3px;
+            font-family: var(--font-text);
+            font-size: var(--fs-ui);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #7a2f22;
             line-height: 1.4;
         }
         .field-error-msg::before {
@@ -179,10 +194,12 @@
             margin-bottom: 20px;
             background: rgba(192,57,43,0.08);
             border: 1.5px solid #c0392b;
-            font-family: 'Source Code Pro', monospace;
-            font-size: 11px;
-            letter-spacing: 0.04em;
-            color: #a13f2f;
+            border-radius: 3px;
+            font-family: var(--font-text);
+            font-size: var(--fs-body);
+            font-weight: var(--fw-body);
+            letter-spacing: 0.02em;
+            color: #7a2f22;
             line-height: 1.5;
         }
         .step-error-banner-icon {
@@ -196,7 +213,7 @@
         #picPreview {
             display: none; margin-top: 10px;
             width: 80px; height: 80px;
-            border: 1.5px solid var(--border); object-fit: cover;
+            border: 1.5px solid var(--border); border-radius: 3px; object-fit: cover;
         }
 
         @media (max-width: 600px) {
@@ -254,23 +271,23 @@
 
             <!-- Page Header -->
             <div class="admin-page-header">
-                <div class="admin-eyebrow">
+                <!-- <div class="admin-eyebrow">
                     <svg width="10" height="10" viewBox="0 0 14 14" fill="none">
                         <polygon points="7,1 8.5,5.5 13,5.5 9.5,8.5 11,13 7,10 3,13 4.5,8.5 1,5.5 5.5,5.5" stroke="#c9b97a" stroke-width="1" fill="none"/>
                     </svg>
                     Community Submission
-                </div>
+                </div> -->
                 <h2 class="admin-title">Submit a spellcaster</h2>
-                <p class="admin-subtitle">Submit a caster for review.Will be reviewed before being shown live.</p>
+                <p class="admin-subtitle">Submit a caster for review. Will be verified before being shown live.</p>
             </div>
 
             <div id="submitStatusBanner" class="submit-status-banner" style="display:none;" role="status" aria-live="polite"></div>
 
             <!-- Edit mode banner | shown by JS when ?edit= param is detected -->
-            <div id="editModeBanner" style="display:none;background:rgba(201,185,122,.13);border:1.5px solid var(--accent);padding:14px 18px;margin-bottom:24px;font-family:'Source Code Pro',monospace;font-size:11.5px;letter-spacing:.05em;">
-                <strong style="color:var(--accent);">&#9998; Edit Mode</strong>
-                &nbsp;&mdash;&nbsp;You are editing: <span id="editModeProfileName" style="color:var(--navy);font-weight:600;"></span>
-                <span style="float:right;color:var(--muted);font-size:10px;">Changes save immediately to your live profile.</span>
+            <div id="editModeBanner" style="display:none;background:rgba(201,185,122,.2);border:1.5px solid var(--navy);border-radius:3px;padding:14px 18px;margin-bottom:24px;font-family:var(--font-text);font-size:var(--fs-body);letter-spacing:.02em;color:var(--navy);">
+                <strong>&#9998; Edit Mode</strong>
+                &nbsp;&mdash;&nbsp;You are editing: <span id="editModeProfileName" style="font-weight:600;"></span>
+                <span style="float:right;font-size:var(--fs-ui);">Changes save immediately to your live profile.</span>
             </div>
 
             <form class="profile-form" id="submitForm" autocomplete="off">
@@ -290,6 +307,10 @@
                     <div class="wizard-step-item" data-step="3">
                         <span class="wizard-step-num">3</span>
                         <span class="wizard-step-label">Contact</span>
+                    </div>
+                    <div class="wizard-step-item" data-step="4">
+                        <span class="wizard-step-num">4</span>
+                        <span class="wizard-step-label">Review</span>
                     </div>
                 </div>
 
@@ -709,6 +730,127 @@
 
                     <div class="wizard-nav">
                         <button type="button" class="wizard-btn" id="backBtn3">← Back</button>
+                        <button type="button" class="wizard-btn wizard-btn-primary" id="nextBtn3">Next →</button>
+                    </div>
+                </div>
+
+                <!-- --------------------------------------
+                     STEP 4 | Optional first review
+                -------------------------------------- -->
+                <div class="wizard-panel" id="wizardPanel4">
+                    <section class="form-section">
+                        <div class="form-section-title">
+                            <span class="form-section-num">06</span>
+                            Your Review <span style="font-size:10px;font-weight:400;color:var(--accent);margin-left:8px;">Optional</span>
+                        </div>
+                        <p class="label-hint" style="margin:0 0 16px;font-size:11.5px;">
+                            If you have already worked with this spellcaster, leave a review now. You can skip this step. The review is published only after the spellcaster is approved.
+                        </p>
+
+                        <div class="form-grid two-columns">
+                            <label class="form-label">
+                                <span class="label-text">Your Name</span>
+                                <input type="text" id="subReviewerName" name="subReviewerName" placeholder="Name shown on the review" autocomplete="name">
+                            </label>
+                            <label class="form-label">
+                                <span class="label-text">Your Email</span>
+                                <input type="email" id="subReviewerEmail" name="subReviewerEmail" placeholder="you@example.com" autocomplete="email">
+                            </label>
+                        </div>
+
+                        <div>
+                            <label class="review-label">Rate Your Experience</label>
+                            <div class="sub-ratings-group">
+                                <div class="sub-rating-row">
+                                    <span class="sub-rating-label">Communication</span>
+                                    <div class="sub-star-input" id="subStarCommunication" data-key="communication" role="group" aria-label="Communication Rating">
+                                        <button type="button" class="star-btn" data-value="1">★</button>
+                                        <button type="button" class="star-btn" data-value="2">★</button>
+                                        <button type="button" class="star-btn" data-value="3">★</button>
+                                        <button type="button" class="star-btn" data-value="4">★</button>
+                                        <button type="button" class="star-btn" data-value="5">★</button>
+                                    </div>
+                                </div>
+                                <div class="sub-rating-row">
+                                    <span class="sub-rating-label">Accuracy</span>
+                                    <div class="sub-star-input" id="subStarAccuracy" data-key="accuracy" role="group" aria-label="Accuracy Rating">
+                                        <button type="button" class="star-btn" data-value="1">★</button>
+                                        <button type="button" class="star-btn" data-value="2">★</button>
+                                        <button type="button" class="star-btn" data-value="3">★</button>
+                                        <button type="button" class="star-btn" data-value="4">★</button>
+                                        <button type="button" class="star-btn" data-value="5">★</button>
+                                    </div>
+                                </div>
+                                <div class="sub-rating-row">
+                                    <span class="sub-rating-label">Value for Money</span>
+                                    <div class="sub-star-input" id="subStarValue" data-key="value" role="group" aria-label="Value Rating">
+                                        <button type="button" class="star-btn" data-value="1">★</button>
+                                        <button type="button" class="star-btn" data-value="2">★</button>
+                                        <button type="button" class="star-btn" data-value="3">★</button>
+                                        <button type="button" class="star-btn" data-value="4">★</button>
+                                        <button type="button" class="star-btn" data-value="5">★</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="overall-rating-display" id="subOverallRatingDisplay" style="display:none;">
+                                Overall: <span id="subOverallRatingValue" style="color:#c9b97a;font-weight:700;"></span> / 5
+                            </div>
+                        </div>
+
+                        <label class="form-label">
+                            <span class="label-text">Services Purchased</span>
+                            <input type="text" id="subServicesPurchased" placeholder="e.g. Love Binding Spell, Protection Ritual, Tarot Reading" autocomplete="off">
+                            <span class="label-hint">Comma-separated list of services you purchased</span>
+                        </label>
+
+                        <div>
+                            <label class="review-label">Date purchased? <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
+                            <div class="review-radio-group">
+                                <label class="review-radio-option"><input type="radio" name="subPurchaseDate" value="< 1 week ago"> &lt; 1 week ago</label>
+                                <label class="review-radio-option"><input type="radio" name="subPurchaseDate" value="< 1 month ago"> &lt; 1 month ago</label>
+                                <label class="review-radio-option"><input type="radio" name="subPurchaseDate" value="2–3 months ago"> 2–3 months ago</label>
+                                <label class="review-radio-option"><input type="radio" name="subPurchaseDate" value="3–6 months ago"> 3–6 months ago</label>
+                                <label class="review-radio-option"><input type="radio" name="subPurchaseDate" value="> 6 months ago"> &gt; 6 months ago</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="review-label">Would you hire again?</label>
+                            <div class="review-radio-group">
+                                <label class="review-radio-option"><input type="radio" name="subHireAgain" value="Yes"> Yes</label>
+                                <label class="review-radio-option"><input type="radio" name="subHireAgain" value="No"> No</label>
+                                <label class="review-radio-option"><input type="radio" name="subHireAgain" value="Maybe"> Maybe</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="review-label">How long did results take?</label>
+                            <div class="review-radio-group">
+                                <label class="review-radio-option"><input type="radio" name="subResultTime" value="1 month"> 1 month</label>
+                                <label class="review-radio-option"><input type="radio" name="subResultTime" value="1–3 months"> 1–3 months</label>
+                                <label class="review-radio-option"><input type="radio" name="subResultTime" value="3–6 months"> 3–6 months</label>
+                                <label class="review-radio-option"><input type="radio" name="subResultTime" value="Still waiting"> Still waiting</label>
+                                <label class="review-radio-option"><input type="radio" name="subResultTime" value="N/A - I only got a reading"> N/A - I only got a reading</label>
+                            </div>
+                        </div>
+
+                        <label class="form-label">
+                            <span class="label-text">Your Review</span>
+                            <textarea id="subReviewText" rows="5" placeholder="Describe your experience with this spellcaster — what service did you use, how was the communication, did the results meet your expectations?"></textarea>
+                        </label>
+
+                        <div>
+                            <label class="review-label">Proof / Screenshots <span style="color:var(--muted);font-weight:400;">(optional, max 2 images)</span></label>
+                            <div class="image-upload-zone" id="subImageUploadZone">
+                                <input type="file" id="subReviewImages" accept="image/*" multiple>
+                                <label for="subReviewImages" class="image-upload-label">Click to upload images</label>
+                                <div class="image-previews" id="subImagePreviews"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="wizard-nav">
+                        <button type="button" class="wizard-btn" id="backBtn4">← Back</button>
                         <button type="submit" class="wizard-btn wizard-btn-primary submit-btn">
                             ✓ Submit spellcaster
                         </button>
@@ -908,6 +1050,108 @@
                 return true;
             }
 
+            window.subReviewRatings = { communication: 0, accuracy: 0, value: 0 };
+            var SUB_STAR_IDS = {
+                communication: 'subStarCommunication',
+                accuracy: 'subStarAccuracy',
+                value: 'subStarValue'
+            };
+
+            function paintSubStars(key) {
+                var wrap = document.getElementById(SUB_STAR_IDS[key]);
+                if (!wrap) return;
+                var value = window.subReviewRatings[key] || 0;
+                wrap.querySelectorAll('.star-btn').forEach(function(btn) {
+                    btn.classList.toggle('lit', parseInt(btn.dataset.value, 10) <= value);
+                });
+            }
+
+            function refreshSubOverall() {
+                var vals = Object.values(window.subReviewRatings);
+                var display = document.getElementById('subOverallRatingDisplay');
+                var num = document.getElementById('subOverallRatingValue');
+                if (vals.some(function(v) { return !v; })) {
+                    if (display) display.style.display = 'none';
+                    return;
+                }
+                var avg = Math.round((vals.reduce(function(a, b) { return a + b; }, 0) / vals.length) * 10) / 10;
+                if (num) num.textContent = avg.toFixed(1);
+                if (display) display.style.display = 'block';
+            }
+
+            Object.keys(SUB_STAR_IDS).forEach(function(key) {
+                var wrap = document.getElementById(SUB_STAR_IDS[key]);
+                if (!wrap) return;
+                wrap.querySelectorAll('.star-btn').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        window.subReviewRatings[key] = parseInt(btn.dataset.value, 10);
+                        paintSubStars(key);
+                        refreshSubOverall();
+                    });
+                });
+            });
+
+            document.getElementById('subReviewImages')?.addEventListener('change', function() {
+                var input = this;
+                var previews = document.getElementById('subImagePreviews');
+                if (!previews) return;
+                var files = Array.from(input.files || []).slice(0, 2);
+                if ((input.files || []).length > 2) {
+                    var dt = new DataTransfer();
+                    files.forEach(function(file) { dt.items.add(file); });
+                    input.files = dt.files;
+                }
+                previews.innerHTML = '';
+                files.forEach(function(file) {
+                    var reader = new FileReader();
+                    reader.onload = function(ev) {
+                        var img = document.createElement('img');
+                        img.src = ev.target.result;
+                        img.alt = '';
+                        previews.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            function submissionReviewStarted() {
+                var text = (document.getElementById('subReviewText')?.value || '').trim();
+                var name = (document.getElementById('subReviewerName')?.value || '').trim();
+                var email = (document.getElementById('subReviewerEmail')?.value || '').trim();
+                var services = (document.getElementById('subServicesPurchased')?.value || '').trim();
+                var files = document.getElementById('subReviewImages')?.files?.length || 0;
+                var radios = document.querySelector('input[name="subHireAgain"]:checked, input[name="subResultTime"]:checked, input[name="subPurchaseDate"]:checked');
+                var stars = Object.values(window.subReviewRatings).some(function(v) { return v > 0; });
+                return !!(text || name || email || services || files || radios || stars);
+            }
+            window.submissionReviewStarted = submissionReviewStarted;
+
+            function validateStep4() {
+                clearStepBanner('wizardPanel4');
+                if (!submissionReviewStarted()) return true;
+                var missingStars = Object.values(window.subReviewRatings).some(function(v) { return !v; });
+                var name = (document.getElementById('subReviewerName')?.value || '').trim();
+                var email = (document.getElementById('subReviewerEmail')?.value || '').trim();
+                var text = (document.getElementById('subReviewText')?.value || '').trim();
+                var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                if (missingStars || !name || !emailOk || !text) {
+                    showStepBanner('wizardPanel4', 'To include a review, add your name, a valid email, a rating for communication, accuracy, and value, and the review text. Or clear the review fields to skip this step.');
+                    if (!name) document.getElementById('subReviewerName')?.focus();
+                    else if (!emailOk) document.getElementById('subReviewerEmail')?.focus();
+                    else document.getElementById('subReviewText')?.focus();
+                    return false;
+                }
+                return true;
+            }
+
+            window.resetSubmissionReviewUI = function() {
+                window.subReviewRatings = { communication: 0, accuracy: 0, value: 0 };
+                Object.keys(SUB_STAR_IDS).forEach(paintSubStars);
+                refreshSubOverall();
+                var previews = document.getElementById('subImagePreviews');
+                if (previews) previews.innerHTML = '';
+            };
+
             // ── Wizard nav ───────────────────────────────────────────────
             function showStep(n) {
                 document.querySelectorAll('.wizard-panel').forEach(function(p) { p.classList.remove('active'); });
@@ -931,9 +1175,30 @@
                 if (validateStep2()) showStep(3);
             });
             document.getElementById('backBtn3')?.addEventListener('click', function () { showStep(2); });
+            document.getElementById('nextBtn3')?.addEventListener('click', function () {
+                if (validateStep3()) showStep(4);
+            });
+            document.getElementById('backBtn4')?.addEventListener('click', function () { showStep(3); });
+
+            var isEditSubmit = new URLSearchParams(window.location.search).has('edit');
+            if (isEditSubmit) {
+                var reviewStep = document.querySelector('.wizard-step-item[data-step="4"]');
+                if (reviewStep) reviewStep.hidden = true;
+                var next3 = document.getElementById('nextBtn3');
+                if (next3) {
+                    next3.type = 'submit';
+                    next3.id = 'editSubmitBtn';
+                    next3.classList.add('submit-btn');
+                    next3.textContent = '✓ Save Changes';
+                }
+            }
 
             document.getElementById('submitForm')?.addEventListener('submit', function (e) {
-                if (!validateStep3()) e.preventDefault();
+                var ok = isEditSubmit ? validateStep3() : validateStep4();
+                if (!ok) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                }
             }, true);
 
             window.resetSubmitWizard = function () { showStep(1); };

@@ -486,7 +486,7 @@
     white-space: nowrap;
 }
 .header-rating-score {
-    font-family: 'Cinzel', serif;
+    font-family: 'Source Code Pro', monospace;
     font-size: 14px;
     font-weight: 700;
     color: var(--accent);
@@ -603,7 +603,7 @@
     margin-bottom: 4px;
 }
 .inquiry-card-name {
-    font-family: 'Cinzel', serif;
+    font-family: 'Source Code Pro', monospace;
     font-size: 15px;
     font-weight: 700;
     color: var(--navy);
@@ -1023,7 +1023,7 @@
     margin-bottom: 14px;
 }
 .mr-h1 {
-    font-family: 'Cinzel', serif;
+    font-family: 'Source Code Pro', monospace;
     font-size: clamp(1.4rem, 3.5vw, 2.2rem);
     font-weight: 700;
     color: var(--cream, #e8e0cc);
@@ -1069,7 +1069,7 @@
 }
 .mr-practitioner-header:hover { border-color: var(--accent, #c9b97a); }
 .mr-practitioner-name {
-    font-family: 'Cinzel', serif;
+    font-family: 'Source Code Pro', monospace;
     font-size: 11.5px;
     font-weight: 600;
     letter-spacing: 0.05em;

@@ -338,7 +338,7 @@ function showEmptyState(container, heading) {
             <svg width="48" height="56" viewBox="0 0 12 14" fill="none" style="opacity:0.2;margin-bottom:20px;" aria-hidden="true">
                 <path d="M1 1h10v12l-5-3.5L1 13V1z" stroke="var(--navy)" stroke-width="0.8" fill="none"/>
             </svg>
-            <p style="font-family:'Cinzel',serif;font-size:15px;color:var(--navy);margin:0 0 8px;">No saved spellcasters yet</p>
+            <p style="font-family:'Source Code Pro', monospace;font-size:15px;color:var(--navy);margin:0 0 8px;">No saved spellcasters yet</p>
             <p style="font-family:'Source Code Pro',monospace;font-size:12px;color:var(--muted);max-width:340px;line-height:1.7;margin:0 0 24px;">Browse the directory and click the bookmark icon on any spellcaster to save them here.</p>
             <a href="index.html" style="display:inline-block;padding:10px 22px;background:var(--navy);color:var(--cream);font-family:'Source Code Pro',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border-radius:3px;">Browse Directory</a>
         </div>
@@ -358,7 +358,7 @@ function showSignInPrompt() {
             <svg width="48" height="56" viewBox="0 0 12 14" fill="none" style="opacity:0.2;margin-bottom:20px;" aria-hidden="true">
                 <path d="M1 1h10v12l-5-3.5L1 13V1z" stroke="var(--accent)" stroke-width="0.9" fill="none"/>
             </svg>
-            <h3 style="font-family:'Cinzel',serif;font-size:17px;color:var(--navy);margin:0 0 10px;font-weight:600;">Sign In to View Your Saved Profiles</h3>
+            <h3 style="font-family:'Source Code Pro', monospace;font-size:17px;color:var(--navy);margin:0 0 10px;font-weight:600;">Sign In to View Your Saved Profiles</h3>
             <p style="font-family:'Source Code Pro',monospace;font-size:12px;color:var(--muted);max-width:380px;line-height:1.7;margin:0 0 28px;"></p>
             <button class="google-signin-btn" id="savedSignInBtn">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

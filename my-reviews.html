@@ -21,7 +21,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/profile.css">
     <link rel="icon" href="/svgviewer-png-output.png" type="image/png">
@@ -322,7 +322,7 @@
                         <div class="reviewer-name-row" style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap;">
                             <span class="reviewer-name" style="display:inline;white-space:nowrap;">${esc(r.reviewer_name)}</span>
                             <span class="review-score-stars" title="${scoreLabel} out of 5" style="display:inline-flex;align-items:center;font-size:28px;line-height:1;letter-spacing:1px;color:#142433;">${scoreStarsHtml(score)}</span>
-                            <span class="review-score-num" style="font-family:Cinzel,serif;font-size:20px;font-weight:700;color:#142433;line-height:1;">${scoreLabel}</span>
+                            <span class="review-score-num" style="font-family:'Source Code Pro', monospace;font-size:20px;font-weight:700;color:#142433;line-height:1;">${scoreLabel}</span>
                         </div>
                         <span class="review-date">Reviewed on ${date}</span>
                     </div>
@@ -424,6 +424,10 @@
                 showSignInPrompt();
                 return;
             }
+
+            try {
+                await sc.rpc('sc_claim_guest_reviews');
+            } catch (_) {}
 
             // Fetch all reviews by this user, newest first
             const { data: reviews, error } = await sc

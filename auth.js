@@ -53,6 +53,7 @@ const scAuth = {
 
                 if (this.currentUser && !prevUser) {
                     await this.loadUserData();
+                    await this.claimGuestReviews();
                     this._callbacks.onSignIn?.(this.currentUser);
                 } else if (!this.currentUser && prevUser) {
                     this.userUpvotes = new Set();
@@ -69,7 +70,10 @@ const scAuth = {
             const { data: { session } } = await supabaseClient.auth.getSession();
             this.currentUser = session?.user || null;
             this.updateNavAuthState(this.currentUser);
-            if (this.currentUser) await this.loadUserData();
+            if (this.currentUser) {
+                await this.loadUserData();
+                await this.claimGuestReviews();
+            }
         } catch (e) {
             console.warn('scAuth getSession error:', e.message);
             this.updateNavAuthState(null);
@@ -91,6 +95,19 @@ const scAuth = {
             this.userSaves   = new Set((saves || []).map(r => r.profile_id));
         } catch (e) {
             console.warn('scAuth: could not load user data —', e.message);
+        }
+    },
+
+    // Attach guest reviews written at spellcaster submission to this email.
+    async claimGuestReviews() {
+        if (!this.currentUser || !this._supabase) return;
+        try {
+            const { error } = await this._supabase.rpc('sc_claim_guest_reviews');
+            if (error && !/does not exist|schema cache|PGRST202|could not find/i.test(error.message || '')) {
+                console.warn('Guest review claim skipped:', error.message);
+            }
+        } catch (e) {
+            console.warn('Guest review claim skipped:', e.message);
         }
     },
 

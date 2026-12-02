@@ -817,7 +817,7 @@ function updateRatingSummary() {
         el.style.gap        = '5px';
         el.innerHTML = `
             ${shown ? '<span style="color:#c9b97a;font-size:14px;line-height:1;">★</span>' : ''}
-            ${shown ? `<strong style="font-family:'Cinzel',serif;font-size:13px;color:var(--navy);">${shown}</strong>` : ''}
+            ${shown ? `<strong style="font-family:'Source Code Pro', monospace;font-size:13px;color:var(--navy);">${shown}</strong>` : ''}
             <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:var(--muted);letter-spacing:0.02em;">(${countLabel})</span>
         `;
     }
@@ -933,7 +933,7 @@ function buildReviewCard(r) {
                 <div class="reviewer-name-row" style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap;">
                     <span class="reviewer-name" style="display:inline;white-space:nowrap;">${escHtml(r.reviewer_name)}</span>
                     <span class="review-score-stars" title="${scoreLabel} out of 5" style="display:inline-flex;align-items:center;font-size:20px;line-height:1;letter-spacing:1px;color:#8a7010;">${scoreStarsHtml(score)}</span>
-                    <span class="review-score-num" style="font-family:Cinzel,serif;font-size:18px;font-weight:700;color:#142433;line-height:1;">${scoreLabel}</span>
+                    <span class="review-score-num" style="font-family:'Source Code Pro', monospace;font-size:18px;font-weight:700;color:#142433;line-height:1;">${scoreLabel}</span>
                 </div>
                 <span class="review-date">Reviewed on ${date}</span>
             </div>
@@ -1050,6 +1050,7 @@ async function handleUpdateSubmit(e) {
 
     const submitBtn = document.getElementById('updateSubmitBtn');
     if (submitBtn) { submitBtn.textContent = 'Submitting…'; submitBtn.disabled = true; }
+    if (window.scBusy) window.scBusy(true);
 
     try {
         const { data: { user } } = await supabaseClient.auth.getUser();
@@ -1087,6 +1088,7 @@ async function handleUpdateSubmit(e) {
         showNotification('Failed to submit update. Please try again.', 'error');
     } finally {
         if (submitBtn) { submitBtn.textContent = 'Submit Update'; submitBtn.disabled = false; }
+        if (window.scBusy) window.scBusy(false);
     }
 }
 
@@ -1145,12 +1147,14 @@ async function handleReviewSubmit(e) {
 
     const submitBtn = document.getElementById('reviewSubmitBtn');
     if (submitBtn) { submitBtn.textContent = 'Submitting…'; submitBtn.disabled = true; }
+    if (window.scBusy) window.scBusy(true);
 
     const { data: { user } } = await supabaseClient.auth.getUser();
     if (!user) {
         closeReviewModalFn();
         openSignInModal();
         if (submitBtn) { submitBtn.textContent = 'Submit Review'; submitBtn.disabled = false; }
+        if (window.scBusy) window.scBusy(false);
         return;
     }
 
@@ -1197,6 +1201,7 @@ async function handleReviewSubmit(e) {
         console.error('Review submission error:', error);
         showNotification('Failed to submit review. Please try again.', 'error');
         if (submitBtn) { submitBtn.textContent = 'Submit Review'; submitBtn.disabled = false; }
+        if (window.scBusy) window.scBusy(false);
         return;
     }
 
@@ -1231,6 +1236,7 @@ async function handleReviewSubmit(e) {
     const ord = document.getElementById('overallRatingDisplay');
     if (ord) ord.style.display = 'none';
     if (submitBtn) { submitBtn.textContent = 'Submit Review'; submitBtn.disabled = false; }
+    if (window.scBusy) window.scBusy(false);
 }
 
 // ============================================
@@ -1597,6 +1603,7 @@ async function handleContactSubmit(e) {
 
     const submitBtn = document.getElementById('contactSubmitBtn');
     if (submitBtn) { submitBtn.textContent = 'Sending…'; submitBtn.disabled = true; }
+    if (window.scBusy) window.scBusy(true);
 
     try {
         const { error } = await supabaseClient
@@ -1623,6 +1630,7 @@ async function handleContactSubmit(e) {
         showNotification('Failed to send inquiry. Please try again.', 'error');
     } finally {
         if (submitBtn) { submitBtn.textContent = 'Send Inquiry'; submitBtn.disabled = false; }
+        if (window.scBusy) window.scBusy(false);
     }
 }
 

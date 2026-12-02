@@ -73,8 +73,8 @@ async function insertProfileWithUniqueSlug(profileData, baseSlug) {
         }
 
         lastError = error;
-        // Unique violation on slug — try next candidate
-        if (error?.code === '23505') continue;
+        const uniqueDetail = `${error?.message || ''} ${error?.details || ''}`.toLowerCase();
+        if (error?.code === '23505' && uniqueDetail.includes('slug')) continue;
 
         // Column missing — insert without slug so submission still works, but warn
         if (error?.message?.includes('slug') && /column|schema cache/i.test(error.message)) {
@@ -296,9 +296,6 @@ function friendlySubmitError(err) {
     const msg  = String(err?.message || err || '').toLowerCase();
     const code = String(err?.code || '');
 
-    if (code === '23505' || msg.includes('duplicate') || msg.includes('unique')) {
-        return 'That email is already used by another profile. Please use a different contact email.';
-    }
     if (code === '42501' || msg.includes('permission') || msg.includes('policy') || msg.includes('row-level security')) {
         return 'You do not have permission to save this profile. Please sign in with the correct account.';
     }
@@ -307,6 +304,9 @@ function friendlySubmitError(err) {
     }
     if (msg.includes('slug column is missing')) {
         return err.message;
+    }
+    if (msg.includes('pending_review')) {
+        return 'The review could not be saved yet. Run supabase-migration-submission-reviews.sql in the Supabase SQL editor, then submit again.';
     }
     return 'Something went wrong while saving. Please review your details and try again.';
 }
@@ -326,6 +326,7 @@ function showSubmitStatusBanner(message, type) {
 function resetSubmitForm() {
     const form = document.getElementById('submitForm');
     if (form) form.reset();
+    if (typeof window.resetSubmissionReviewUI === 'function') window.resetSubmissionReviewUI();
 
     if (window.specialtiesSelectInstance) window.specialtiesSelectInstance.clear();
 
@@ -368,6 +369,7 @@ async function handleFormSubmit(e) {
     const statusBanner = document.getElementById('submitStatusBanner');
     if (statusBanner) statusBanner.style.display = 'none';
     if (submitBtn) { submitBtn.textContent = 'Submitting…'; submitBtn.disabled = true; }
+    if (window.scBusy) window.scBusy(true);
 
     try {
         const formData = new FormData(e.target);
@@ -427,6 +429,37 @@ async function handleFormSubmit(e) {
             return;
         }
 
+        // ── Optional guest review (new submissions only) ─────────────────────
+        let pendingReview = null;
+        if (!editProfileId && typeof window.submissionReviewStarted === 'function' && window.submissionReviewStarted()) {
+            const ratings = window.subReviewRatings || {};
+            const rating = Math.round(((ratings.communication + ratings.accuracy + ratings.value) / 3) * 10) / 10;
+            const imageUrls = [];
+            const reviewFiles = Array.from(document.getElementById('subReviewImages')?.files || []).slice(0, 2);
+            for (const file of reviewFiles) {
+                if (typeof r2Upload !== 'function') break;
+                try {
+                    imageUrls.push(await r2Upload(file, 'review-images/submissions'));
+                } catch (uploadErr) {
+                    console.warn('Submission review image upload failed:', uploadErr);
+                }
+            }
+            pendingReview = {
+                reviewer_name: (document.getElementById('subReviewerName')?.value || '').trim(),
+                reviewer_email: (document.getElementById('subReviewerEmail')?.value || '').trim().toLowerCase(),
+                rating,
+                rating_communication: ratings.communication,
+                rating_accuracy: ratings.accuracy,
+                rating_value: ratings.value,
+                review_text: (document.getElementById('subReviewText')?.value || '').trim(),
+                services_purchased: (document.getElementById('subServicesPurchased')?.value || '').trim() || null,
+                hire_again: document.querySelector('input[name="subHireAgain"]:checked')?.value || null,
+                result_time: document.querySelector('input[name="subResultTime"]:checked')?.value || null,
+                purchase_date: document.querySelector('input[name="subPurchaseDate"]:checked')?.value || null,
+                image_urls: JSON.stringify(imageUrls),
+            };
+        }
+
         // ── Build data payload ─────────────────────────────────────────────────
         const profileData = {
             personal_name:         formData.get('personalName')     || null,
@@ -477,13 +510,25 @@ async function handleFormSubmit(e) {
             profileData.status        = 'pending';
             profileData.is_active     = false;
             profileData.owner_user_id = DEFAULT_OWNER_USER_ID;
+            if (pendingReview) profileData.pending_review = pendingReview;
             // caster_user_id left null — set manually in Supabase when needed
 
             const inserted = await insertProfileWithUniqueSlug(profileData, baseSlug);
             console.log('[submit] Profile created with slug:', inserted?.slug);
+            if (pendingReview && inserted?.id) {
+                const { error: reviewErr } = await supabaseClient.rpc('sc_save_submission_review', {
+                    p_profile_id: inserted.id,
+                    p_review: pendingReview
+                });
+                if (reviewErr && !/does not exist|schema cache|PGRST202|could not find/i.test(reviewErr.message || '')) {
+                    console.warn('Submission review save:', reviewErr.message);
+                }
+            }
 
             showSubmitStatusBanner(
-                'Thank you! Your spellcaster has been submitted. It will appear on the site once it has been reviewed and approved.',
+                pendingReview
+                    ? 'Thank you! Your spellcaster and review have been submitted. Both appear on the site after the spellcaster is approved. Sign in later with the same email to find the review under My Reviews.'
+                    : 'Thank you! Your spellcaster has been submitted. It will appear on the site once it has been reviewed and approved.',
                 'success'
             );
 
@@ -495,6 +540,8 @@ async function handleFormSubmit(e) {
         console.error('Submission error:', err);
         showSubmitStatusBanner(friendlySubmitError(err), 'error');
         if (submitBtn) { submitBtn.textContent = origText; submitBtn.disabled = false; }
+    } finally {
+        if (window.scBusy) window.scBusy(false);
     }
 }
 

@@ -609,7 +609,7 @@ function showDashboard(ok) {
 }
 
 function gateHtml(title, body, btnLabel) {
-    return '<div style="font-family:\'Cinzel\',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;">' + title + '</div>' +
+    return '<div style="font-family:\'Source Code Pro\',monospace;font-size:1.2rem;font-weight:700;margin-bottom:8px;">' + title + '</div>' +
         body + '<br><button type="button" id="ladSignInBtn">' + btnLabel + '</button>';
 }
 

@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS SC_profiles (
     minimum_price VARCHAR(50) NOT NULL,
     
     -- Contact Information
-    email VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255),
     website TEXT,
     store_link TEXT,
     
@@ -46,6 +46,7 @@ CREATE TABLE IF NOT EXISTS SC_profiles (
     accepts_emergency TEXT DEFAULT NULL, -- 'Yes' or 'No'
     owner_user_id UUID DEFAULT NULL,     -- Site admin / default owner (auto-set on community submit)
     caster_user_id UUID DEFAULT NULL,    -- Practitioner auth user (set manually; also gets edit access)
+    pending_review JSONB DEFAULT NULL,   -- optional guest review attached at submission; cleared after it is copied to sc_reviews
 
     -- Metadata
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
@@ -264,8 +265,11 @@ CREATE TABLE sc_reviews (
     services_purchased TEXT DEFAULT NULL,  -- comma-separated list of services purchased
     hire_again         TEXT DEFAULT NULL,  -- 'Yes', 'No', or 'Maybe'
     result_time        TEXT DEFAULT NULL,  -- e.g. '1–2 weeks', '1–3 months', 'Still waiting', etc.
+    purchase_date      TEXT DEFAULT NULL,
     image_urls         TEXT DEFAULT '[]',
     is_admin_seeded    BOOLEAN NOT NULL DEFAULT false,  -- true when admin seeds under a display name (reviewer_id NULL)
+    is_guest_submission BOOLEAN NOT NULL DEFAULT false, -- true when written during spellcaster submission, before sign-in
+    is_published       BOOLEAN NOT NULL DEFAULT true,   -- guest submission reviews stay false until the profile is approved
     created_at         TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -276,7 +280,15 @@ CREATE TABLE sc_reviews (
 -- ALTER TABLE sc_reviews ADD COLUMN IF NOT EXISTS is_admin_seeded BOOLEAN NOT NULL DEFAULT false;
 
 ALTER TABLE sc_reviews ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "sc_reviews_public_read"  ON sc_reviews FOR SELECT USING (true);
+CREATE POLICY "sc_reviews_public_read"  ON sc_reviews FOR SELECT USING (
+  is_published = true
+  OR EXISTS (
+    SELECT 1 FROM sc_profiles p
+    WHERE p.id = sc_reviews.profile_id
+      AND p.status = 'approved'
+      AND COALESCE(p.is_active, true) = true
+  )
+);
 -- Normal users: insert only as themselves (see also supabase-migration-admin-seed-reviews.sql)
 CREATE POLICY "sc_reviews_user_insert" ON sc_reviews
   FOR INSERT TO authenticated
