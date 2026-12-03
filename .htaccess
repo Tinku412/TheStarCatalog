@@ -21,7 +21,11 @@
     RewriteRule ^career-spell-casters\.html$ /road-opener-spell-casters.html [R=301,L,NC]
     RewriteRule ^cord-cutting-spell-casters\.html$ /cord-cutting-practitioners.html [R=301,L,NC]
 
-    # ── 3. Pretty practitioner URLs ─────────────────────────────────────
+    # ── 3. Blog guide ───────────────────────────────────────────────────
+    RewriteRule ^blog/how-to-find-legit-spell-casters/?$ /blog/how-to-find-legit-spell-casters.html [L,NC]
+    RewriteRule ^blog/best-love-spell-caster-online/?$ /blog/best-love-spell-caster-online.html [L,NC]
+
+    # ── 4. Pretty practitioner URLs ─────────────────────────────────────
     # /spellcasters/la-bruja-next-door  →  profile.html?slug=la-bruja-next-door
     # Browser address bar stays on /spellcasters/... (internal rewrite, not 302).
     RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/?$ /profile.html?slug=$1 [L,QSA,NC]

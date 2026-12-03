@@ -78,7 +78,7 @@ window.scBusy = function (on) {
                     </div>
                     <span style="font-family:'Source Code Pro', monospace;font-size:12px;color:var(--cream);letter-spacing:0.1em;">WitchWeekly</span>
                 </div>
-                <p class="footer-logo-desc">A community-run directory of spell casters and spiritual spellcasters. Real reviews from real people — built to protect seekers from fraud.</p>
+                <p class="footer-logo-desc">A community-run directory of spell casters and spiritual practitioners. Real reviews from real people, built to protect seekers from fraud.</p>
                 <div class="footer-social">
                     <a href="https://www.instagram.com/witchweeklyreviews" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social-link">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -129,64 +129,72 @@ window.scBusy = function (on) {
             <div class="footer-col">
                 <div class="footer-col-title">Quick Links</div>
                 <ul class="footer-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="index.html">Browse Spell Casters</a></li>
-                    <li><a href="find-spellcaster.html">Find a Spellcaster</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li><a href="saved.html">Saved Profiles</a></li>
-                    <li><a href="my-reviews.html">My Reviews</a></li>
-                    <li><a href="submit-spellcaster.html">Submit a spellcaster</a></li>
+                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/index.html">Browse Spell Casters</a></li>
+                    <li><a href="/find-spellcaster.html">Find a Spellcaster</a></li>
+                    <li><a href="/about.html">About Us</a></li>
+                    <li><a href="/contact.html">Contact</a></li>
+                    <li><a href="/saved.html">Saved Profiles</a></li>
+                    <li><a href="/my-reviews.html">My Reviews</a></li>
+                    <li><a href="/submit-spellcaster.html">Submit a spellcaster</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <div class="footer-col-title">Blog</div>
+                <ul class="footer-links">
+                    <li><a href="/blog/">All posts</a></li>
+                    <li><a href="/blog/how-to-find-legit-spell-casters">Find Legit Spell Casters</a></li>
+                    <li><a href="/blog/best-love-spell-caster-online">Love Spell Casters Guide</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <div class="footer-col-title">Legal</div>
                 <ul class="footer-links">
-                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
-                    <li><a href="terms.html">Terms of Service</a></li>
-                    <li><a href="disclaimer.html">Disclaimer</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="/terms.html">Terms of Service</a></li>
+                    <li><a href="/disclaimer.html">Disclaimer</a></li>
+                    <li><a href="/faq.html">FAQ</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <div class="footer-col-title">Directory</div>
                 <ul class="footer-links">
-                    <li><a href="index.html">All Spell Casters</a></li>
-                    <li><a href="find-spellcaster.html">Find a Spellcaster</a></li>
-                    <li><a href="submit-spellcaster.html">Submit a spellcaster</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="/index.html">All Spell Casters</a></li>
+                    <li><a href="/find-spellcaster.html">Find a Spellcaster</a></li>
+                    <li><a href="/submit-spellcaster.html">Submit a spellcaster</a></li>
+                    <li><a href="/faq.html">FAQ</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <div class="footer-col-title">Browse by Specialty</div>
                 <ul class="footer-links">
-                    <li><a href="love-spell-casters.html">Love Spell Casters</a></li>
-                    <li><a href="money-spell-casters.html">Money Spell Casters</a></li>
-                    <li><a href="protection-spell-casters.html">Protection Spell Casters</a></li>
-                    <li><a href="reconciliation-spell-casters.html">Reconciliation Spell Casters</a></li>
-                    <li><a href="hex-and-curse-removal.html">Hex &amp; Curse Removal</a></li>
-                    <li><a href="cord-cutting-spellcasters.html">Cord Cutting spellcasters</a></li>
-                    <li><a href="banishment-spell-casters.html">Banishment Spell Casters</a></li>
+                    <li><a href="/love-spell-casters.html">Love Spell Casters</a></li>
+                    <li><a href="/money-spell-casters.html">Money Spell Casters</a></li>
+                    <li><a href="/protection-spell-casters.html">Protection Spell Casters</a></li>
+                    <li><a href="/reconciliation-spell-casters.html">Reconciliation Spell Casters</a></li>
+                    <li><a href="/hex-and-curse-removal.html">Hex &amp; Curse Removal</a></li>
+                    <li><a href="/cord-cutting-spellcasters.html">Cord Cutting spellcasters</a></li>
+                    <li><a href="/banishment-spell-casters.html">Banishment Spell Casters</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <div class="footer-col-title">More Specialties</div>
                 <ul class="footer-links">
-                    <li><a href="court-case-spell-casters.html">Court Case Spell Casters</a></li>
-                    <li><a href="fertility-spell-casters.html">Fertility Spell Casters</a></li>
-                    <li><a href="road-opener-spell-casters.html">Road Opener Spell Casters</a></li>
-                    <li><a href="obsession-spell-casters.html">Obsession Spell Casters</a></li>
-                    <li><a href="revenge-spell-casters.html">Revenge Spell Casters</a></li>
-                    <li><a href="beauty-spell-casters.html">Beauty Spell Casters</a></li>
+                    <li><a href="/court-case-spell-casters.html">Court Case Spell Casters</a></li>
+                    <li><a href="/fertility-spell-casters.html">Fertility Spell Casters</a></li>
+                    <li><a href="/road-opener-spell-casters.html">Road Opener Spell Casters</a></li>
+                    <li><a href="/obsession-spell-casters.html">Obsession Spell Casters</a></li>
+                    <li><a href="/revenge-spell-casters.html">Revenge Spell Casters</a></li>
+                    <li><a href="/beauty-spell-casters.html">Beauty Spell Casters</a></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <span class="footer-copy">© MMXXVI Witch Weekly. All rights reserved.</span>
             <div class="footer-bottom-links">
-                <a href="privacy-policy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="disclaimer.html">Disclaimer</a>
+                <a href="/privacy-policy.html">Privacy</a>
+                <a href="/terms.html">Terms</a>
+                <a href="/disclaimer.html">Disclaimer</a>
             </div>
         </div>
     `;
