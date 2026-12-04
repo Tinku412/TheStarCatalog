@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6Y2WCMPHF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R6Y2WCMPHF');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Page not found — Witch Weekly</title>
+    <meta name="robots" content="noindex, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/svgviewer-png-output.png" type="image/png" />
+</head>
+<body>
+
+    <header class="site-header">
+        <a class="logo-wrap" href="/">
+            <div class="monogram">
+                <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+                    <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
+                    <circle cx="13" cy="13" r="3" fill="none" stroke="#c9b97a" stroke-width="1"/>
+                    <line x1="11.5" y1="13" x2="14.5" y2="13" stroke="#c9b97a" stroke-width="1"/>
+                    <line x1="13" y1="11.5" x2="13" y2="14.5" stroke="#c9b97a" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-main">Witch Weekly</span>
+                <span class="logo-sub">Est. MMXXVI — Seeker's Guide</span>
+            </div>
+        </a>
+        <nav class="site-nav">
+            <a href="/">Browse</a>
+            <a href="/blog/">Blog</a>
+            <a href="/about.html">About</a>
+            <a href="/faq.html">FAQ</a>
+            <a href="/saved.html">Saved</a>
+            <span id="navAuthArea" class="nav-auth-area"></span>
+        </nav>
+        <a class="nav-cta" href="/submit-spellcaster.html" style="text-decoration:none;">Submit spellcaster</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/" class="mobile-nav-item">Browse Directory</a>
+        <a href="/blog/" class="mobile-nav-item">Blog</a>
+        <a href="/about.html" class="mobile-nav-item">About</a>
+        <a href="/faq.html" class="mobile-nav-item">FAQ</a>
+        <a href="/contact.html" class="mobile-nav-item">Contact</a>
+        <a href="/saved.html" class="mobile-nav-item">Saved Profiles</a>
+        <a href="/submit-spellcaster.html" class="mobile-nav-item">Submit spellcaster</a>
+    </div>
+
+    <div class="page-hero">
+        <div class="page-hero-inner">
+            <div class="page-eyebrow">
+                <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                    <polygon points="7,1 8.5,5.5 13,5.5 9.5,8.5 11,13 7,10 3,13 4.5,8.5 1,5.5 5.5,5.5" stroke="#c9b97a" stroke-width="1" fill="none"/>
+                </svg>
+                404
+            </div>
+            <h1 class="page-title">This page is not in the directory</h1>
+            <p class="page-subtitle">The link may be old, or the page may have moved.</p>
+        </div>
+    </div>
+
+    <div class="page-content">
+        <div class="page-content-inner">
+            <div class="content-section">
+                <div class="section-eyebrow">Lost the path</div>
+                <h2 class="section-heading">Try another page</h2>
+                <div class="section-body">
+                    <p>The address you opened does not match a page on Witch Weekly. The directory, the guides, and the FAQ are still here.</p>
+                </div>
+                <div class="not-found-actions">
+                    <a class="not-found-btn" href="/">Browse the directory</a>
+                    <a class="not-found-btn not-found-btn-ghost" href="/blog/">Read the blog</a>
+                    <a class="not-found-btn not-found-btn-ghost" href="/faq.html">Read the FAQ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer" id="siteFooter" role="contentinfo"></footer>
+    <script src="/site-footer.js"></script>
+    <script>
+        (function() {
+            var btn = document.getElementById('mobileMenuBtn');
+            var nav = document.getElementById('mobileNav');
+            if (!btn || !nav) return;
+            btn.addEventListener('click', function(e) { e.stopPropagation(); btn.classList.toggle('active'); nav.classList.toggle('active'); });
+            document.addEventListener('click', function(e) { if (nav.classList.contains('active') && !nav.contains(e.target) && !btn.contains(e.target)) { btn.classList.remove('active'); nav.classList.remove('active'); } });
+        })();
+    </script>
+</body>
+</html>

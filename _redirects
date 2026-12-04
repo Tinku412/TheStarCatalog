@@ -8,6 +8,9 @@
 /blog/best-love-spell-caster-online  /blog/best-love-spell-caster-online.html  200
 /blog/best-love-spell-caster-online.html  /blog/best-love-spell-caster-online  301
 
+# Missing paths use /404.html automatically. Do not add a /* catch-all here;
+# Netlify applies redirects before files, so a catch-all would hide real pages.
+
 # Legacy URLs (renamed pages)
 /All-Spellcasters.html  /index.html  301
 /spellcasters.html  /index.html  301

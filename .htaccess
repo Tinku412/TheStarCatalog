@@ -35,6 +35,9 @@
 # Default directory index
 DirectoryIndex index.html index.htm
 
+# Missing pages keep the requested URL and show the site 404
+ErrorDocument 404 /404.html
+
 # Optional: uncomment to force HTTPS
 # <IfModule mod_rewrite.c>
 #     RewriteEngine On

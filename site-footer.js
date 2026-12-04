@@ -199,3 +199,75 @@ window.scBusy = function (on) {
         </div>
     `;
 })();
+
+(function () {
+    var FORM_ID = '05686b29-10be-456f-b0cd-291291d4dc22';
+    var POPUP_KEY = 'ww-subscribe-popup-seen';
+
+    function seen(key) {
+        try { return localStorage.getItem(key) === '1'; } catch (e) { return false; }
+    }
+    function mark(key) {
+        try { localStorage.setItem(key, '1'); } catch (e) {}
+    }
+    function mountForm(slot) {
+        if (!slot || slot.querySelector('script, iframe')) return;
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
+        script.setAttribute('data-beehiiv-form', FORM_ID);
+        slot.appendChild(script);
+    }
+    function pathName() {
+        return (location.pathname || '/').replace(/\/+$/, '') || '/';
+    }
+
+    var path = pathName();
+    var isIndex = path === '/' || path === '/index.html';
+    var isProfile = /\/spellcasters\/[^/]+/.test(path) || /\/profile\.html$/.test(path) || /\/spellcaster-profile\.html$/.test(path);
+
+    if (isIndex) {
+        var section = document.createElement('section');
+        section.className = 'ww-sub-section';
+        section.id = 'wwSubscribe';
+        section.setAttribute('aria-label', 'Subscribe');
+        section.innerHTML = '<div class="ww-sub-slot"></div>';
+        var footer = document.getElementById('siteFooter');
+        if (footer && footer.parentNode) footer.parentNode.insertBefore(section, footer);
+        else document.body.appendChild(section);
+        mountForm(section.querySelector('.ww-sub-slot'));
+    }
+
+    if (isProfile && !seen(POPUP_KEY)) {
+        var pop = document.createElement('div');
+        pop.className = 'ww-sub-pop';
+        pop.hidden = true;
+        pop.innerHTML = '<div class="ww-sub-pop-card" role="dialog" aria-modal="true" aria-label="Subscribe">' +
+            '<button type="button" class="ww-sub-close">Close</button>' +
+            '<div class="ww-sub-slot"></div>' +
+            '<button type="button" class="ww-sub-cancel">Not now</button></div>';
+        document.body.appendChild(pop);
+        var opened = false;
+        function openPop() {
+            if (opened || seen(POPUP_KEY)) return;
+            var y = window.scrollY;
+            var maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+            if (y < 160 && y / maxScroll < 0.45) return;
+            opened = true;
+            mark(POPUP_KEY);
+            pop.hidden = false;
+            mountForm(pop.querySelector('.ww-sub-slot'));
+            window.removeEventListener('scroll', openPop);
+        }
+        function closePop() {
+            mark(POPUP_KEY);
+            pop.hidden = true;
+        }
+        pop.querySelector('.ww-sub-close').addEventListener('click', closePop);
+        pop.querySelector('.ww-sub-cancel').addEventListener('click', closePop);
+        pop.addEventListener('click', function (e) {
+            if (e.target === pop) closePop();
+        });
+        window.addEventListener('scroll', openPop, { passive: true });
+    }
+})();
