@@ -1093,28 +1093,9 @@
                 });
             });
 
-            document.getElementById('subReviewImages')?.addEventListener('change', function() {
-                var input = this;
-                var previews = document.getElementById('subImagePreviews');
-                if (!previews) return;
-                var files = Array.from(input.files || []).slice(0, 2);
-                if ((input.files || []).length > 2) {
-                    var dt = new DataTransfer();
-                    files.forEach(function(file) { dt.items.add(file); });
-                    input.files = dt.files;
-                }
-                previews.innerHTML = '';
-                files.forEach(function(file) {
-                    var reader = new FileReader();
-                    reader.onload = function(ev) {
-                        var img = document.createElement('img');
-                        img.src = ev.target.result;
-                        img.alt = '';
-                        previews.appendChild(img);
-                    };
-                    reader.readAsDataURL(file);
-                });
-            });
+            window.subReviewImagePicker = window.scBindImagePicker
+                ? window.scBindImagePicker(document.getElementById('subReviewImages'), document.getElementById('subImagePreviews'), 2)
+                : null;
 
             function submissionReviewStarted() {
                 var text = (document.getElementById('subReviewText')?.value || '').trim();
@@ -1130,19 +1111,6 @@
 
             function validateStep4() {
                 clearStepBanner('wizardPanel4');
-                if (!submissionReviewStarted()) return true;
-                var missingStars = Object.values(window.subReviewRatings).some(function(v) { return !v; });
-                var name = (document.getElementById('subReviewerName')?.value || '').trim();
-                var email = (document.getElementById('subReviewerEmail')?.value || '').trim();
-                var text = (document.getElementById('subReviewText')?.value || '').trim();
-                var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-                if (missingStars || !name || !emailOk || !text) {
-                    showStepBanner('wizardPanel4', 'To include a review, add your name, a valid email, a rating for communication, accuracy, and value, and the review text. Or clear the review fields to skip this step.');
-                    if (!name) document.getElementById('subReviewerName')?.focus();
-                    else if (!emailOk) document.getElementById('subReviewerEmail')?.focus();
-                    else document.getElementById('subReviewText')?.focus();
-                    return false;
-                }
                 return true;
             }
 
@@ -1150,9 +1118,52 @@
                 window.subReviewRatings = { communication: 0, accuracy: 0, value: 0 };
                 Object.keys(SUB_STAR_IDS).forEach(paintSubStars);
                 refreshSubOverall();
-                var previews = document.getElementById('subImagePreviews');
-                if (previews) previews.innerHTML = '';
+                if (window.subReviewImagePicker) window.subReviewImagePicker.reset();
+                else {
+                    var previews = document.getElementById('subImagePreviews');
+                    if (previews) previews.innerHTML = '';
+                }
             };
+
+            function resetFormSection(section) {
+                section.querySelectorAll('.has-error').forEach(function(el) { el.classList.remove('has-error'); });
+                section.querySelectorAll('.field-error-msg').forEach(function(el) { el.remove(); });
+                section.querySelectorAll('input, textarea, select').forEach(function(el) {
+                    if (el.type === 'radio' || el.type === 'checkbox') el.checked = false;
+                    else if (el.type === 'file') el.value = '';
+                    else if (el.tagName === 'SELECT') el.selectedIndex = 0;
+                    else el.value = '';
+                });
+                var pic = section.querySelector('#picPreview');
+                if (pic) { pic.removeAttribute('src'); pic.style.display = 'none'; }
+                var other = section.querySelector('#spellcasterTypeOtherWrap');
+                if (other) other.style.display = 'none';
+                var custom = section.querySelector('#specialtyCustomTextWrap');
+                if (custom) custom.style.display = 'none';
+                if (section.querySelector('#specialtiesSelect') && window.specialtiesSelectInstance) {
+                    window.specialtiesSelectInstance.clear(true);
+                }
+                var rows = section.querySelector('#offeringRows');
+                if (rows) {
+                    rows.innerHTML = '<div class="offering-row">' +
+                        '<input type="text" name="offeringName[]" placeholder="Offering (e.g. Love Binding)">' +
+                        '<input type="text" name="offeringPrice[]" placeholder="Price (e.g. from $75)">' +
+                        '<button type="button" class="offering-remove-btn" aria-label="Remove offering row">×</button>' +
+                    '</div>';
+                }
+                if (section.querySelector('#subStarCommunication')) window.resetSubmissionReviewUI();
+            }
+
+            document.querySelectorAll('#submitForm .form-section').forEach(function(section) {
+                var title = section.querySelector('.form-section-title');
+                if (!title || title.querySelector('.section-reset-btn')) return;
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'section-reset-btn';
+                btn.textContent = 'Reset';
+                btn.addEventListener('click', function() { resetFormSection(section); });
+                title.appendChild(btn);
+            });
 
             // ── Wizard nav ───────────────────────────────────────────────
             function showStep(n) {

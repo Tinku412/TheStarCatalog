@@ -144,6 +144,15 @@
             font-family: var(--font-tagline); font-size: var(--fs-tagline); font-style: italic; font-weight: 400; color: var(--muted);
             white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px;
         }
+        .ast-views {
+            margin-top: 2px;
+            font-family: var(--font-text);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--navy);
+            white-space: nowrap;
+        }
         .ast-chip {
             display: inline-block; padding: 2px 7px; margin: 1px 3px 1px 0;
             background: rgba(201,185,122,.18); border: 1px solid rgba(201,185,122,.45);
@@ -517,9 +526,11 @@
         }
         .ast-mcard-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
         .ast-mcard-price { font-size: 12px; color: var(--navy); font-weight: 500; white-space: nowrap; }
-        .ast-mcard-rating { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--navy); line-height: 1.2; }
+        .ast-mcard-rating { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--navy); line-height: 1.2; display: flex; align-items: baseline; gap: 0; flex-wrap: wrap; }
         .ast-mcard-rating .ast-star { color: #c4a035; font-size: 13px; margin-right: 2px; }
-        .ast-mcard-rating.norating { color: var(--muted); font-weight: 500; font-style: italic; font-size: 11px; }
+        .ast-mcard-rating.norating { color: var(--muted); font-weight: 500; font-style: italic; font-size: 11px; gap: 0; }
+        .ast-mcard-view-sep { font-style: normal; font-weight: 500; color: var(--muted); margin: 0 0.7em; }
+        .ast-mcard-views { font-style: normal; font-weight: 700; font-size: 11px; color: var(--navy); letter-spacing: 0.02em; white-space: nowrap; }
         .ast-mcard-save {
             background: none; border: none; cursor: pointer; padding: 2px 0 0; line-height: 0;
             color: var(--navy); display: inline-flex; flex-shrink: 0;
@@ -832,7 +843,7 @@
     <script src="r2-upload.js"></script>
     <script src="auth.js"></script>
 
-    <script src="testimonials.js?v=20261124c"></script>
+    <script src="testimonials.js?v=20261213a"></script>
     <script>
     (function () {
         var SUPABASE_URL = 'https://uapjfrxjjpotmvpuidsq.supabase.co';
@@ -843,6 +854,10 @@
         var testimonialCounts = {};
         function feedbackCount(p) {
             return (p.review_count || 0) + (testimonialCounts[p.id] || 0);
+        }
+        function viewLabel(p) {
+            var n = Number(p.views) || 0;
+            return n + ' view' + (n === 1 ? '' : 's');
         }
         var activeProfile = null;
 
@@ -974,7 +989,7 @@
         async function loadProfiles() {
             try {
                 var res = await sc.from('sc_profiles')
-                    .select('id, slug, professional_name, personal_name, one_liner, professional_identity, specialties, service_type, services_offered, offerings, location, delivery_time, response_time, minimum_price, average_rating, review_count, upvotes, profile_picture_url, is_verified, works_online, experience, active_since, languages, provides_proof, refund_policy, provides_complimentary_recast, accepts_emergency, description, website, store_link, instagram_link, reddit_link')
+                    .select('id, slug, professional_name, personal_name, one_liner, professional_identity, specialties, service_type, services_offered, offerings, location, delivery_time, response_time, minimum_price, average_rating, review_count, views, upvotes, profile_picture_url, is_verified, works_online, experience, active_since, languages, provides_proof, refund_policy, provides_complimentary_recast, accepts_emergency, description, website, store_link, instagram_link, reddit_link')
                     .eq('status', 'approved')
                     .eq('is_active', true)
                     .order('created_at', { ascending: false });
@@ -1095,6 +1110,7 @@
                         '<div class="ast-name-txt">' +
                             '<div class="ast-name">' + esc(p.professional_name || '—') + (p.is_verified ? verifiedSvg : '') + '</div>' +
                             (p.one_liner ? '<div class="ast-tagline">' + esc(p.one_liner) + '</div>' : '') +
+                            '<div class="ast-views">' + viewLabel(p) + '</div>' +
                         '</div>' +
                     '</div></td>' +
                     '<td>' + (p.professional_identity ? '<span class="ast-chip ast-chip-type">' + esc(p.professional_identity) + '</span>' : '<span class="ast-td-muted">—</span>') + '</td>' +
@@ -1147,9 +1163,10 @@
                 var hasRating = starCount > 0 && p.average_rating;
                 var saved = (typeof scAuth !== 'undefined') && scAuth.userSaves.has(p.id);
                 var blurb = p.one_liner || [p.professional_identity, p.location].filter(Boolean).join(' · ');
+                var viewsHtml = '<span class="ast-mcard-view-sep" aria-hidden="true">||</span><span class="ast-mcard-views">' + viewLabel(p) + '</span>';
                 var ratingHtml = hasRating
-                    ? '<div class="ast-mcard-rating"><span class="ast-star">★</span>' + parseFloat(p.average_rating).toFixed(1) + ' (' + starCount + ' review' + (starCount === 1 ? '' : 's') + ')</div>'
-                    : '<div class="ast-mcard-rating norating">No ratings yet</div>';
+                    ? '<div class="ast-mcard-rating"><span><span class="ast-star">★</span>' + parseFloat(p.average_rating).toFixed(1) + ' (' + starCount + ' review' + (starCount === 1 ? '' : 's') + ')</span>' + viewsHtml + '</div>'
+                    : '<div class="ast-mcard-rating norating"><span>No ratings yet</span>' + viewsHtml + '</div>';
                 return '<div class="ast-mcard" data-pid="' + p.id + '" data-href="' + profileHref(p) + '">' +
                     '<button class="ast-mcard-save' + (saved ? ' saved' : '') + '" data-save="' + p.id + '" title="Save" aria-label="Save">' + ICON_SAVE + '</button>' +
                     (p.profile_picture_url
@@ -1267,6 +1284,7 @@
                     '</div>' +
                     (p.one_liner ? '<div class="ast-panel-tagline">' + esc(p.one_liner) + '</div>' : '') +
                     ratingLine +
+                    '<div class="ast-views" style="margin-top:4px;">' + viewLabel(p) + '</div>' +
                     (placeBits.length ? '<div class="ast-panel-meta">' + placeBits.join('<span>·</span>') + '</div>' : '') +
                     '<div class="ast-panel-actions">' +
                         '<a class="ast-pa-btn visit" href="' + profileHref(p) + '">Visit Profile</a>' +
@@ -1520,7 +1538,7 @@
                 });
                 phPane.innerHTML = photos.length
                     ? '<div class="ast-photos-grid">' + photos.map(function(u) {
-                        return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Photo" loading="lazy"></a>';
+                        return '<button type="button" class="review-img-btn" data-sc-image="' + esc(u) + '"><img src="' + esc(u) + '" alt="Photo" loading="lazy"></button>';
                     }).join('') + '</div>'
                     : '<div class="ast-none-msg">No photos yet.</div>';
             } catch (e) {
@@ -1638,8 +1656,11 @@
             if (hint) hint.textContent = '';
             document.querySelectorAll('input[name="astHireAgain"], input[name="astResultTime"], input[name="astPurchaseDate"]').forEach(function(r){ r.checked = false; });
             document.getElementById('astReviewForm')?.reset();
-            var previews = document.getElementById('astImagePreviews');
-            if (previews) previews.innerHTML = '';
+            if (window.astReviewImagePicker) window.astReviewImagePicker.reset();
+            else {
+                var previews = document.getElementById('astImagePreviews');
+                if (previews) previews.innerHTML = '';
+            }
         }
         function closeAstReviewModal() {
             document.getElementById('astReviewModal')?.classList.remove('active');
@@ -1685,21 +1706,9 @@
         document.getElementById('astReviewModal')?.addEventListener('click', function(e) {
             if (e.target === this) closeAstReviewModal();
         });
-        document.getElementById('astReviewImages')?.addEventListener('change', function() {
-            var previews = document.getElementById('astImagePreviews');
-            if (!previews) return;
-            previews.innerHTML = '';
-            Array.from(this.files).slice(0, 2).forEach(function(file) {
-                var reader = new FileReader();
-                reader.onload = function(ev) {
-                    var img = document.createElement('img');
-                    img.src = ev.target.result;
-                    img.className = 'image-preview-item';
-                    previews.appendChild(img);
-                };
-                reader.readAsDataURL(file);
-            });
-        });
+        window.astReviewImagePicker = window.scBindImagePicker
+            ? window.scBindImagePicker(document.getElementById('astReviewImages'), document.getElementById('astImagePreviews'), 2)
+            : null;
 
         document.getElementById('astReviewForm')?.addEventListener('submit', async function(e) {
             e.preventDefault();

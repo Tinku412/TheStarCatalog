@@ -201,10 +201,13 @@ function resetReviewFormUI() {
     document.querySelectorAll('input[name="wrHireAgain"], input[name="wrResultTime"], input[name="wrPurchaseDate"]').forEach(r => {
         r.checked = false;
     });
-    const previews = document.getElementById('wrImagePreviews');
-    if (previews) previews.innerHTML = '';
-    const fileInput = document.getElementById('wrReviewImages');
-    if (fileInput) fileInput.value = '';
+    if (window.wrReviewImagePicker) window.wrReviewImagePicker.reset();
+    else {
+        const previews = document.getElementById('wrImagePreviews');
+        if (previews) previews.innerHTML = '';
+        const fileInput = document.getElementById('wrReviewImages');
+        if (fileInput) fileInput.value = '';
+    }
 
     const user = (typeof scAuth !== 'undefined' && scAuth.currentUser) ? scAuth.currentUser : null;
     syncDisplayNameSection(user);
@@ -351,24 +354,9 @@ document.addEventListener('DOMContentLoaded', async function () {
     initStarInputs();
     await loadApprovedProfiles();
 
-    document.getElementById('wrReviewImages')?.addEventListener('change', function () {
-        const previews = document.getElementById('wrImagePreviews');
-        if (!previews) return;
-        previews.innerHTML = '';
-        Array.from(this.files).slice(0, 2).forEach(file => {
-            const reader = new FileReader();
-            reader.onload = ev => {
-                const img = document.createElement('img');
-                img.src = ev.target.result;
-                img.className = 'image-preview-item';
-                previews.appendChild(img);
-            };
-            reader.readAsDataURL(file);
-        });
-        if (this.files.length > 2) {
-            showNotification('Max 2 images allowed. Only the first 2 will be uploaded.', 'info');
-        }
-    });
+    window.wrReviewImagePicker = window.scBindImagePicker
+        ? window.scBindImagePicker(document.getElementById('wrReviewImages'), document.getElementById('wrImagePreviews'), 2)
+        : null;
 
     document.getElementById('writeReviewPageForm')?.addEventListener('submit', handleWriteReviewPageSubmit);
     document.getElementById('wrResetBtn')?.addEventListener('click', () => {

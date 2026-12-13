@@ -102,6 +102,21 @@
     color: var(--navy);
     letter-spacing: 0.05em;
 }
+.section-reset-btn {
+    margin-left: auto;
+    font-family: var(--font-text);
+    font-size: var(--fs-ui);
+    font-weight: var(--fw-section);
+    letter-spacing: var(--ls-ui);
+    text-transform: uppercase;
+    color: var(--navy);
+    background: transparent;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+.section-reset-btn:hover { background: var(--cream3); }
 
 /* Form grid */
 .form-grid {

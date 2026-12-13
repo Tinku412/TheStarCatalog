@@ -804,11 +804,12 @@ function updateRatingSummary() {
         return;
     }
 
-    const avg     = allReviews.length
-        ? allReviews.reduce((s, r) => s + reviewExactScore(r), 0) / allReviews.length
+    const ratedScores = allReviews.map(reviewExactScore).filter(function(n) { return n > 0; });
+    const avg     = ratedScores.length
+        ? ratedScores.reduce((s, n) => s + n, 0) / ratedScores.length
         : 0;
     const shown   = allReviews.length ? formatReviewScore(avg) : '';
-    const starsHtml = allReviews.length ? scoreStarsHtml(avg) : '';
+    const starsHtml = ratedScores.length ? scoreStarsHtml(avg) : '';
     const countLabel = count + ' review' + (count !== 1 ? 's' : '');
 
     if (el) {
@@ -898,7 +899,7 @@ function buildReviewCard(r) {
 
     const imagesHtml = imageUrls.length
         ? `<div class="review-images">${imageUrls.map(u =>
-            `<img src="${u}" alt="Review proof" class="review-img" onclick="openLightbox('${u}')" loading="lazy">`
+            `<button type="button" class="review-img-btn" data-sc-image="${escHtml(u)}"><img src="${escHtml(u)}" alt="Review proof" class="review-img" loading="lazy"></button>`
           ).join('')}</div>`
         : '';
 
@@ -931,9 +932,9 @@ function buildReviewCard(r) {
             ${avatarHtml}
             <div class="reviewer-meta">
                 <div class="reviewer-name-row" style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:nowrap;">
-                    <span class="reviewer-name" style="display:inline;white-space:nowrap;">${escHtml(r.reviewer_name)}</span>
-                    <span class="review-score-stars" title="${scoreLabel} out of 5" style="display:inline-flex;align-items:center;font-size:20px;line-height:1;letter-spacing:1px;color:#8a7010;">${scoreStarsHtml(score)}</span>
-                    <span class="review-score-num" style="font-family:'Source Code Pro', monospace;font-size:18px;font-weight:700;color:#142433;line-height:1;">${scoreLabel}</span>
+                    <span class="reviewer-name" style="display:inline;white-space:nowrap;">${escHtml(r.reviewer_name || 'Guest')}</span>
+                    ${score > 0 ? `<span class="review-score-stars" title="${scoreLabel} out of 5" style="display:inline-flex;align-items:center;font-size:20px;line-height:1;letter-spacing:1px;color:#8a7010;">${scoreStarsHtml(score)}</span>
+                    <span class="review-score-num" style="font-family:'Source Code Pro', monospace;font-size:18px;font-weight:700;color:#142433;line-height:1;">${scoreLabel}</span>` : ''}
                 </div>
                 <span class="review-date">Reviewed on ${date}</span>
             </div>
@@ -1329,24 +1330,9 @@ function initializeReviewInteractions() {
     // Review form submit
     document.getElementById('reviewForm')?.addEventListener('submit', handleReviewSubmit);
 
-    // Image upload preview
-    document.getElementById('reviewImages')?.addEventListener('change', function () {
-        const previews = document.getElementById('imagePreviews');
-        previews.innerHTML = '';
-        Array.from(this.files).slice(0, 2).forEach(file => {
-            const reader = new FileReader();
-            reader.onload = e => {
-                const img = document.createElement('img');
-                img.src = e.target.result;
-                img.className = 'image-preview-item';
-                previews.appendChild(img);
-            };
-            reader.readAsDataURL(file);
-        });
-        if (this.files.length > 2) {
-            showNotification('Max 2 images allowed. Only the first 2 will be uploaded.', 'info');
-        }
-    });
+    if (window.scBindImagePicker) {
+        window.scBindImagePicker(document.getElementById('reviewImages'), document.getElementById('imagePreviews'), 2);
+    }
 
     // Update modal
     document.getElementById('closeUpdate')?.addEventListener('click', closeUpdateModal);

@@ -433,7 +433,12 @@ async function handleFormSubmit(e) {
         let pendingReview = null;
         if (!editProfileId && typeof window.submissionReviewStarted === 'function' && window.submissionReviewStarted()) {
             const ratings = window.subReviewRatings || {};
-            const rating = Math.round(((ratings.communication + ratings.accuracy + ratings.value) / 3) * 10) / 10;
+            const rated = ['communication', 'accuracy', 'value']
+                .map(function(key) { return Number(ratings[key]) || 0; })
+                .filter(function(value) { return value >= 1 && value <= 5; });
+            const rating = rated.length
+                ? Math.round((rated.reduce(function(sum, value) { return sum + value; }, 0) / rated.length) * 10) / 10
+                : null;
             const imageUrls = [];
             const reviewFiles = Array.from(document.getElementById('subReviewImages')?.files || []).slice(0, 2);
             for (const file of reviewFiles) {
@@ -445,12 +450,12 @@ async function handleFormSubmit(e) {
                 }
             }
             pendingReview = {
-                reviewer_name: (document.getElementById('subReviewerName')?.value || '').trim(),
-                reviewer_email: (document.getElementById('subReviewerEmail')?.value || '').trim().toLowerCase(),
+                reviewer_name: (document.getElementById('subReviewerName')?.value || '').trim() || null,
+                reviewer_email: (document.getElementById('subReviewerEmail')?.value || '').trim().toLowerCase() || null,
                 rating,
-                rating_communication: ratings.communication,
-                rating_accuracy: ratings.accuracy,
-                rating_value: ratings.value,
+                rating_communication: ratings.communication || null,
+                rating_accuracy: ratings.accuracy || null,
+                rating_value: ratings.value || null,
                 review_text: (document.getElementById('subReviewText')?.value || '').trim(),
                 services_purchased: (document.getElementById('subServicesPurchased')?.value || '').trim() || null,
                 hire_again: document.querySelector('input[name="subHireAgain"]:checked')?.value || null,

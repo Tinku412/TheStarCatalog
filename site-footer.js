@@ -1,3 +1,87 @@
+window.scOpenImage = function (url) {
+    if (!url) return;
+    var overlay = document.getElementById('scImageModal');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.id = 'scImageModal';
+        overlay.className = 'sc-image-modal';
+        overlay.hidden = true;
+        overlay.innerHTML = '<button type="button" class="sc-image-modal-close" aria-label="Close">×</button><img alt="Attached image">';
+        document.body.appendChild(overlay);
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay || (e.target.closest && e.target.closest('.sc-image-modal-close'))) overlay.hidden = true;
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') overlay.hidden = true;
+        });
+    }
+    overlay.querySelector('img').src = url;
+    overlay.hidden = false;
+};
+
+document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-sc-image]');
+    if (!el) return;
+    e.preventDefault();
+    window.scOpenImage(el.getAttribute('data-sc-image'));
+});
+
+window.scBindImagePicker = function (input, previewEl, max) {
+    var files = [];
+    var limit = max || 2;
+    function sync() {
+        if (!input || typeof DataTransfer === 'undefined') return;
+        var dt = new DataTransfer();
+        files.forEach(function (file) { dt.items.add(file); });
+        input.files = dt.files;
+    }
+    function render() {
+        if (!previewEl) return;
+        previewEl.innerHTML = '';
+        files.forEach(function (file, index) {
+            var item = document.createElement('div');
+            item.className = 'image-preview-item';
+            var img = document.createElement('img');
+            img.alt = '';
+            var reader = new FileReader();
+            reader.onload = function (ev) { img.src = ev.target.result; };
+            reader.readAsDataURL(file);
+            var remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'image-preview-remove';
+            remove.setAttribute('aria-label', 'Remove image');
+            remove.textContent = '×';
+            remove.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                files.splice(index, 1);
+                sync();
+                render();
+            });
+            item.appendChild(img);
+            item.appendChild(remove);
+            previewEl.appendChild(item);
+        });
+    }
+    if (input) {
+        input.addEventListener('change', function () {
+            Array.from(input.files || []).forEach(function (file) {
+                if (files.length < limit) files.push(file);
+            });
+            sync();
+            render();
+        });
+    }
+    return {
+        reset: function () {
+            files = [];
+            if (input) input.value = '';
+            sync();
+            render();
+        }
+    };
+};
+
 window.scBusy = function (on) {
     var el = document.getElementById('scBusy');
     if (!el) {

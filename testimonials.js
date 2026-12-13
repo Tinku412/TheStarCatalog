@@ -155,18 +155,9 @@
             var sel = document.getElementById('testimonialPlatform');
             if (guessed && sel && !sel.value) sel.value = guessed;
         });
-        document.getElementById('testimonialImages').addEventListener('change', function () {
-            if (this.files && this.files.length > 2 && typeof DataTransfer !== 'undefined') {
-                var dt = new DataTransfer();
-                Array.from(this.files).slice(0, 2).forEach(function (file) { dt.items.add(file); });
-                this.files = dt.files;
-            }
-            var note = document.getElementById('testimonialImageNote');
-            var names = Array.from(this.files || []).slice(0, 2).map(function (file) { return file.name; });
-            if (note) note.textContent = names.join(', ');
-            var msg = document.getElementById('testimonialMsg');
-            if (msg && this.files && this.files.length > 2) msg.textContent = 'Only the first 2 images will be saved.';
-        });
+        if (window.scBindImagePicker) {
+            window.scBindImagePicker(document.getElementById('testimonialImages'), document.getElementById('testimonialImageNote'), 2);
+        }
     }
 
     function close() {
@@ -289,7 +280,7 @@
         var images = imageList(t.image_urls);
         var imageHtml = images.length
             ? '<div class="review-images">' + images.map(function (url) {
-                return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(url) + '" alt="Testimonial proof" class="review-img" loading="lazy"></a>';
+                return '<button type="button" class="review-img-btn" data-sc-image="' + esc(url) + '"><img src="' + esc(url) + '" alt="Testimonial proof" class="review-img" loading="lazy"></button>';
             }).join('') + '</div>'
             : '';
         return '<article class="review-card testimonial-card">' +

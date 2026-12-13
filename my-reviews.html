@@ -308,7 +308,7 @@
             try { imageUrls = typeof r.image_urls === 'string' ? JSON.parse(r.image_urls || '[]') : (Array.isArray(r.image_urls) ? r.image_urls : []); }
             catch (_) { imageUrls = []; }
             const imagesHtml = imageUrls.length
-                ? `<div class="review-images">${imageUrls.map(u => `<img src="${u}" alt="Review proof" class="review-img" loading="lazy" onclick="window.open('${u}','_blank')">`).join('')}</div>`
+                ? `<div class="review-images">${imageUrls.map(u => `<button type="button" class="review-img-btn" data-sc-image="${u.replace(/"/g, '&quot;')}"><img src="${u.replace(/"/g, '&quot;')}" alt="Review proof" class="review-img" loading="lazy"></button>`).join('')}</div>`
                 : '';
 
             const pills = [

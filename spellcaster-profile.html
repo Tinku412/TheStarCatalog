@@ -825,7 +825,7 @@
                 document.getElementById('sppTabPhotos').textContent = 'Photos' + (photos.length ? ' (' + photos.length + ')' : '');
                 document.getElementById('sppPhotosGrid').innerHTML = photos.length
                     ? '<div class="spp-photos-grid">' + photos.map(function(u) {
-                        return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Photo" loading="lazy"></a>';
+                        return '<button type="button" class="review-img-btn" data-sc-image="' + esc(u) + '"><img src="' + esc(u) + '" alt="Photo" loading="lazy"></button>';
                     }).join('') + '</div>'
                     : '<div class="spp-none">No photos yet.</div>';
             } catch (e) {
@@ -857,7 +857,7 @@
                 '<div class="spp-review-text">' + esc(r.review_text || '') + '</div>' +
                 (r.review_update ? '<div class="spp-review-update"><strong>Update:</strong> ' + esc(r.review_update) + '</div>' : '') +
                 (imgs.length ? '<div class="spp-review-imgs">' + imgs.map(function(u) {
-                    return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Review photo" loading="lazy"></a>';
+                    return '<button type="button" class="review-img-btn" data-sc-image="' + esc(u) + '"><img src="' + esc(u) + '" alt="Review photo" loading="lazy"></button>';
                 }).join('') + '</div>' : '') +
             '</div>';
         }
