@@ -110,6 +110,11 @@ document.addEventListener('DOMContentLoaded', function () {
         if (this.files[0]?.size > 5 * 1024 * 1024) {
             showNotification('Profile picture must be under 5 MB.', 'error');
             this.value = '';
+            const preview = document.getElementById('picPreview');
+            if (preview) preview.removeAttribute('src');
+            const wrap = document.getElementById('picPreviewWrap');
+            if (wrap) wrap.hidden = true;
+            window.profilePicCleared = true;
         }
     });
 
@@ -211,8 +216,10 @@ async function loadEditMode(profileId) {
         editCurrentPic = p.profile_picture_url;
         const preview = document.getElementById('picPreview');
         if (preview) {
-            preview.src          = p.profile_picture_url;
-            preview.style.display = 'block';
+            preview.src = p.profile_picture_url;
+            const wrap = document.getElementById('picPreviewWrap');
+            if (wrap) wrap.hidden = false;
+            window.profilePicCleared = false;
         }
     }
 
@@ -340,7 +347,10 @@ function resetSubmitForm() {
     if (customInput) customInput.value = '';
 
     const picPreview = document.getElementById('picPreview');
-    if (picPreview) { picPreview.src = ''; picPreview.style.display = 'none'; }
+    if (picPreview) picPreview.removeAttribute('src');
+    const picWrap = document.getElementById('picPreviewWrap');
+    if (picWrap) picWrap.hidden = true;
+    window.profilePicCleared = true;
 
     const picInput = document.getElementById('profilePicInput') || document.querySelector('input[name="profilePic"]');
     if (picInput) picInput.value = '';
@@ -416,9 +426,14 @@ async function handleFormSubmit(e) {
         if (picFile && picFile.size > 0) {
             // New file selected — upload to R2
             picUrl = await r2Upload(picFile, 'profile-pictures');
-        } else if (editProfileId && editCurrentPic) {
-            // Edit mode with no new file — keep existing URL
+        } else if (editProfileId && editCurrentPic && !window.profilePicCleared) {
             picUrl = editCurrentPic;
+        }
+        if (!picUrl) {
+            showSubmitStatusBanner('Please add a profile picture.', 'error');
+            if (submitBtn) { submitBtn.textContent = origText; submitBtn.disabled = false; }
+            if (window.scBusy) window.scBusy(false);
+            return;
         }
 
         // ── Slug (only required for new profiles — kept unchanged on edit) ──────

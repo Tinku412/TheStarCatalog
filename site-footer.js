@@ -1,3 +1,25 @@
+window.scIsAdminSession = async function (client) {
+    var email = '';
+    try {
+        if (window.scAuth && scAuth.currentUser && scAuth.currentUser.email) {
+            email = scAuth.currentUser.email;
+        } else if (client && client.auth && client.auth.getSession) {
+            var res = await client.auth.getSession();
+            var user = res && res.data && res.data.session && res.data.session.user;
+            email = (user && user.email) || '';
+        }
+    } catch (e) {}
+    return String(email).toLowerCase() === 'rkbprashanth123@gmail.com';
+};
+
+window.scTrack = function (client, row) {
+    if (!client || !row) return;
+    window.scIsAdminSession(client).then(function (skip) {
+        if (skip) return;
+        try { client.from('sc_analytics').insert(row).then(function () {}); } catch (e) {}
+    });
+};
+
 window.scOpenImage = function (url) {
     if (!url) return;
     var overlay = document.getElementById('scImageModal');

@@ -948,13 +948,14 @@
         // ── Views + share + contact ──
         async function incrementViews() {
             try {
+                if (window.scIsAdminSession && await window.scIsAdminSession(sc)) return;
                 await sc.from('sc_profiles').update({ views: (profile.views || 0) + 1 }).eq('id', profile.id);
             } catch (_) {}
         }
 
         function share() {
             var url = window.location.href;
-            try { sc.from('sc_analytics').insert({ profile_id: profile.id, event_type: 'share_click' }).then(function(){}); } catch (_) {}
+            if (window.scTrack) window.scTrack(sc, { profile_id: profile.id, event_type: 'share_click' });
             if (navigator.share) {
                 navigator.share({ title: profile.professional_name, url: url }).catch(function(){});
             } else {
@@ -967,7 +968,7 @@
         }
 
         function openContactModal() {
-            try { sc.from('sc_analytics').insert({ profile_id: profile.id, event_type: 'contact_click' }).then(function(){}); } catch (_) {}
+            if (window.scTrack) window.scTrack(sc, { profile_id: profile.id, event_type: 'contact_click' });
             document.getElementById('sppInqMsg').className = 'spp-form-msg';
             document.getElementById('sppInquiryForm').reset();
             document.getElementById('sppContactModal').classList.add('active');
@@ -993,7 +994,7 @@
                     description:   document.getElementById('sppInqDesc').value.trim()
                 });
                 if (res.error) throw res.error;
-                try { sc.from('sc_analytics').insert({ profile_id: profile.id, event_type: 'inquiry_submit' }).then(function(){}); } catch (_) {}
+                if (window.scTrack) window.scTrack(sc, { profile_id: profile.id, event_type: 'inquiry_submit' });
                 msg.className = 'spp-form-msg success';
                 msg.textContent = 'Your inquiry has been sent successfully!';
                 this.reset();

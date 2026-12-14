@@ -456,7 +456,7 @@
 
             card.addEventListener('click', function (e) {
                 if (!e.target.closest('.action-btn')) {
-                    try { sc.from('sc_analytics').insert({ profile_id: p.id, event_type: 'profile_card_click' }).then(function(){}); } catch (_) {}
+                    if (window.scTrack) window.scTrack(sc, { profile_id: p.id, event_type: 'profile_card_click' });
                     const href = p.slug ? ('/spellcasters/' + encodeURIComponent(p.slug)) : ('/profile.html?id=' + encodeURIComponent(p.id));
                     window.location.href = href;
                 }

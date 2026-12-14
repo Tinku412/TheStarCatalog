@@ -211,9 +211,7 @@ function createSavedCard(profile) {
 
     card.addEventListener('click', function (e) {
         if (!e.target.closest('.action-btn')) {
-            try {
-                supabaseClient.from('sc_analytics').insert({ profile_id: profile.id, event_type: 'profile_card_click' }).then(() => {});
-            } catch (_) {}
+            if (window.scTrack) window.scTrack(supabaseClient, { profile_id: profile.id, event_type: 'profile_card_click' });
             const href = profile.slug
                 ? `/spellcasters/${encodeURIComponent(profile.slug)}`
                 : `/profile.html?id=${encodeURIComponent(profile.id)}`;

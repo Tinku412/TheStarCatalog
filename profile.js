@@ -429,6 +429,7 @@ function populateProfile(profile) {
 // ============================================
 async function incrementViews(profileId, currentViews) {
     try {
+        if (window.scIsAdminSession && await window.scIsAdminSession(supabaseClient)) return;
         const { error } = await supabaseClient
             .from('sc_profiles')
             .update({ views: (currentViews || 0) + 1 })
@@ -868,9 +869,7 @@ function scoreStarsHtml(score) {
 // ============================================
 async function trackEvent(profileId, eventType) {
     if (!profileId) return;
-    try {
-        await supabaseClient.from('sc_analytics').insert({ profile_id: profileId, event_type: eventType });
-    } catch (_) { /* non-critical — fail silently */ }
+    if (window.scTrack) window.scTrack(supabaseClient, { profile_id: profileId, event_type: eventType });
 }
 
 function buildReviewCard(r) {

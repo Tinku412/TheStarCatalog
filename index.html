@@ -1237,7 +1237,7 @@
         // ── Detail side panel ──
         function trackProfileCardClick(profileId) {
             if (!profileId || typeof sc === 'undefined' || !sc) return;
-            try { sc.from('sc_analytics').insert({ profile_id: profileId, event_type: 'profile_card_click' }).then(function(){}); } catch (_) {}
+            if (window.scTrack) window.scTrack(sc, { profile_id: profileId, event_type: 'profile_card_click' });
         }
 
         function openPanel(pid, tab) {
@@ -1550,7 +1550,7 @@
         // ── Share ──
         function shareProfile(p) {
             var url = new URL(profileHref(p), window.location.href).href;
-            try { sc.from('sc_analytics').insert({ profile_id: p.id, event_type: 'share_click' }).then(function(){}); } catch (_) {}
+            if (window.scTrack) window.scTrack(sc, { profile_id: p.id, event_type: 'share_click' });
             if (navigator.share) {
                 navigator.share({ title: p.professional_name, url: url }).catch(function(){});
             } else {
@@ -1573,7 +1573,7 @@
             var sub = document.getElementById('astContactSub');
             if (title) title.textContent = 'Contact ' + name;
             if (sub) sub.textContent = 'Send your inquiry to ' + name + '. They will reach out to you.';
-            try { sc.from('sc_analytics').insert({ profile_id: p.id, event_type: 'contact_click' }).then(function(){}); } catch (_) {}
+            if (window.scTrack) window.scTrack(sc, { profile_id: p.id, event_type: 'contact_click' });
             var msg = document.getElementById('astInqMsg');
             msg.className = 'ast-form-msg';
             document.getElementById('astInquiryForm').reset();
@@ -1601,7 +1601,7 @@
                     description:   document.getElementById('astInqDesc').value.trim()
                 });
                 if (res.error) throw res.error;
-                try { sc.from('sc_analytics').insert({ profile_id: contactProfileId, event_type: 'inquiry_submit' }).then(function(){}); } catch (_) {}
+                if (window.scTrack) window.scTrack(sc, { profile_id: contactProfileId, event_type: 'inquiry_submit' });
                 msg.className = 'ast-form-msg success';
                 msg.textContent = 'Your inquiry has been sent successfully!';
                 this.reset();

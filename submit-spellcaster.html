@@ -210,8 +210,14 @@
         }
 
         /* -- Profile picture preview -- */
+        #picPreviewWrap {
+            position: relative;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        #picPreviewWrap[hidden] { display: none !important; }
         #picPreview {
-            display: none; margin-top: 10px;
+            display: block;
             width: 80px; height: 80px;
             border: 1.5px solid var(--border); border-radius: 3px; object-fit: cover;
         }
@@ -336,10 +342,13 @@
                                 <input type="text" name="professionalName" placeholder="e.g. Mystic Rose">
                             </label>
                         </div>
-                        <label class="form-label">
-                            <span class="label-text">Profile Picture</span>
+                        <label class="form-label" id="profilePicLabel">
+                            <span class="label-text">Profile Picture <span style="color:var(--accent)">*</span></span>
                             <input type="file" name="profilePic" id="profilePicInput" accept="image/*">
-                            <img id="picPreview" alt="Profile picture preview">
+                            <div id="picPreviewWrap" hidden>
+                                <img id="picPreview" alt="Profile picture preview">
+                                <button type="button" class="image-preview-remove" id="picRemoveBtn" aria-label="Remove image">×</button>
+                            </div>
                         </label>
                         <label class="form-label">
                             <span class="label-text">One-Liner Tagline</span>
@@ -986,6 +995,16 @@
             function validateStep1() {
                 clearStepBanner('wizardPanel1');
                 var firstBad = validateInput('professionalName', 'Professional / Practice Name');
+                var picLabel = document.getElementById('profilePicLabel');
+                var preview = document.getElementById('picPreview');
+                var wrap = document.getElementById('picPreviewWrap');
+                var hasPic = wrap && !wrap.hidden && preview && preview.getAttribute('src');
+                if (!hasPic) {
+                    if (picLabel) showFieldError(picLabel, 'Profile picture is required.');
+                    if (!firstBad) firstBad = document.getElementById('profilePicInput');
+                } else if (picLabel) {
+                    clearFieldError(picLabel);
+                }
                 if (firstBad) {
                     showStepBanner('wizardPanel1', 'Please fill in the required fields before continuing.');
                     firstBad.focus();
@@ -1135,7 +1154,10 @@
                     else el.value = '';
                 });
                 var pic = section.querySelector('#picPreview');
-                if (pic) { pic.removeAttribute('src'); pic.style.display = 'none'; }
+                if (pic) pic.removeAttribute('src');
+                var picWrap = section.querySelector('#picPreviewWrap');
+                if (picWrap) picWrap.hidden = true;
+                if (picWrap) window.profilePicCleared = true;
                 var other = section.querySelector('#spellcasterTypeOtherWrap');
                 if (other) other.style.display = 'none';
                 var custom = section.querySelector('#specialtyCustomTextWrap');
@@ -1220,19 +1242,45 @@
         // -- Profile picture preview --
         document.getElementById('profilePicInput')?.addEventListener('change', function () {
             var preview = document.getElementById('picPreview');
-            if (!preview) return;
+            var wrap = document.getElementById('picPreviewWrap');
+            if (!preview || !wrap) return;
             var file = this.files && this.files[0];
+            if (file && file.size > 5 * 1024 * 1024) {
+                this.value = '';
+                preview.removeAttribute('src');
+                wrap.hidden = true;
+                window.profilePicCleared = true;
+                return;
+            }
             if (file) {
                 var reader = new FileReader();
                 reader.onload = function (ev) {
                     preview.src = ev.target.result;
-                    preview.style.display = 'block';
+                    wrap.hidden = false;
+                    window.profilePicCleared = false;
+                    var label = document.getElementById('profilePicLabel');
+                    if (label) {
+                        label.classList.remove('has-error');
+                        var msg = label.querySelector('.field-error-msg');
+                        if (msg) msg.remove();
+                    }
                 };
                 reader.readAsDataURL(file);
             } else {
-                preview.src = '';
-                preview.style.display = 'none';
+                preview.removeAttribute('src');
+                wrap.hidden = true;
             }
+        });
+        document.getElementById('picRemoveBtn')?.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var input = document.getElementById('profilePicInput');
+            if (input) input.value = '';
+            var preview = document.getElementById('picPreview');
+            if (preview) preview.removeAttribute('src');
+            var wrap = document.getElementById('picPreviewWrap');
+            if (wrap) wrap.hidden = true;
+            window.profilePicCleared = true;
         });
     </script>
 </body>
