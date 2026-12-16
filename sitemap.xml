@@ -1,130 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/css" href="https://www.xml-sitemaps.com/css/sitemap.css"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:fo="http://www.w3.org/1999/XSL/Format"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://witchweekly.com/</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/index.html</loc>
-  <lastmod>2026-09-06T06:03:06+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/about.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/faq.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/saved.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/submit-spellcaster.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/contact.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/love-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/money-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/protection-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/hex-and-curse-removal.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/reconciliation-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/court-case-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/road-opener-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/fertility-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/banishment-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/obsession-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/revenge-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/cord-cutting-spellcasters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/beauty-spell-casters.html</loc>
-  <lastmod>2026-07-07T06:03:06+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/blog/</loc>
-  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/blog/how-to-find-legit-spell-casters</loc>
-  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://witchweekly.com/blog/best-love-spell-caster-online</loc>
-  <lastmod>2026-12-03T00:00:00+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url><loc>https://witchweekly.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/about.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/faq.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/contact.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/find-spellcaster.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/submit-spellcaster.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/terms.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/privacy-policy.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/disclaimer.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/blog/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/blog/how-to-find-legit-spell-casters</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/blog/best-love-spell-caster-online</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/love-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/money-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/protection-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/reconciliation-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/hex-and-curse-removal.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/cord-cutting-spellcasters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/banishment-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/court-case-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/fertility-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/road-opener-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/obsession-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/revenge-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/beauty-spell-casters.html</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://witchweekly.com/spellcasters/spiritualchaos111</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1797150880897-e83dd895.jpg</image:loc><image:title>spiritualchaos111 profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/cosmic-spell-casting</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://witchweekly.com/spellcasters/mystic-magicks</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1781510837169-26462698.png</image:loc><image:title>Mystic Magicks profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/virgowxtch</loc><lastmod>2026-11-24</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1781356288237-49d0afd5.png</image:loc><image:title>virgowxtch profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/ambient-night-light</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1781243928370-903745f6.png</image:loc><image:title>Ambient Night Light profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/blood-hound-baddie</loc><lastmod>2026-12-11</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1781241244643-f984527f.png</image:loc><image:title>blood hound baddie profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/the-vespertine-oracle</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1793211473732-c67984fa.jpg</image:loc><image:title>The Vespertine Oracle profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/acidalia-kipos</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1781076424343-e62cc6e4.png</image:loc><image:title>Acidalia Kipos profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/crystal-conjure-magic</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1780686693920-f3310a8f.png</image:loc><image:title>crystal conjure magic profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/mystic-spell-casting</loc><lastmod>2026-12-07</lastmod><image:image><image:loc>https://cdn.thestarcatalog.com/profile-pictures/1780651907379-b2196deb.png</image:loc><image:title>mystic spell casting profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/kylinathewitch</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://uapjfrxjjpotmvpuidsq.supabase.co/storage/v1/object/public/profile-pictures/profile-pictures/ChatGPT%20Image%20May%206,%202026,%2012_14_18%20PM.png</image:loc><image:title>Kylinathewitch profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/la-bruja-next-door</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://uapjfrxjjpotmvpuidsq.supabase.co/storage/v1/object/public/profile-pictures/profile-pictures/Gemini_Generated_Image_8e1q128e1q128e1q.png</image:loc><image:title>La Bruja Next Door profile photo</image:title></image:image></url>
+  <url><loc>https://witchweekly.com/spellcasters/nia-lovespells24</loc><lastmod>2026-12-16</lastmod><image:image><image:loc>https://uapjfrxjjpotmvpuidsq.supabase.co/storage/v1/object/public/profile-pictures/profile-pictures/1777876179247-y2df7.jpeg</image:loc><image:title>Nia (lovespells24) profile photo</image:title></image:image></url>
 </urlset>

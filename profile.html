@@ -15,66 +15,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <base href="/">
 
-    <!-- PRIMARY SEO — defaults; updated dynamically by updateProfileSEO() once data loads -->
-    <title>Spell Caster Profile — Reviews &amp; Ratings | Witch Weekly</title>
-    <meta name="description" content="Read verified community reviews for this spell caster on Witch Weekly. See ratings, specialties, and honest feedback from real clients.">
-    <meta name="keywords" content="spell caster reviews, spiritual spellcaster reviews, witch reviews, psychic reviews, spell casting services, verified reviews, Witch Weekly">
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <!--SEO:HEAD-->
+    <title>Spell Caster Profile: Reviews &amp; Ratings | Witch Weekly</title>
+    <meta name="description" content="Read community reviews, ratings, services and prices for this spell caster on Witch Weekly.">
+    <!-- Template only: pages under /spellcasters/ are prerendered by scripts/build_seo.py. This copy stays noindex
+         until profile.js loads a real profile and switches it on (see updateProfileSEO below). -->
+    <meta name="robots" id="seoRobots" content="noindex, follow">
     <meta name="author" content="Witch Weekly">
-    <link rel="canonical" id="seoCanonical" href="https://WitchWeekly.com/index.html">
 
-    <!-- OPEN GRAPH -->
     <meta property="og:type"        content="profile">
     <meta property="og:site_name"   content="Witch Weekly">
-    <meta property="og:url"         id="ogUrl"   content="https://WitchWeekly.com/index.html">
-    <meta property="og:title"       id="ogTitle" content="Spell Caster Profile — Reviews &amp; Ratings | Witch Weekly">
-    <meta property="og:description" id="ogDesc"  content="Read verified community reviews for this spell caster on Witch Weekly. See ratings, specialties, and honest feedback from real clients.">
-    <meta property="og:image"       id="ogImage" content="https://WitchWeekly.com/svgviewer-png-output.png">
+    <meta property="og:url"         id="ogUrl"   content="https://witchweekly.com/">
+    <meta property="og:title"       id="ogTitle" content="Spell Caster Profile: Reviews &amp; Ratings | Witch Weekly">
+    <meta property="og:description" id="ogDesc"  content="Read community reviews, ratings, services and prices for this spell caster on Witch Weekly.">
+    <meta property="og:image"       id="ogImage" content="https://witchweekly.com/svgviewer-png-output.png">
     <meta property="og:image:alt"   id="ogImageAlt" content="Spell caster profile photo">
 
-    <!-- TWITTER CARD -->
     <meta name="twitter:card"        content="summary_large_image">
     <meta name="twitter:site"        content="@WitchWeekly">
-    <meta name="twitter:title"       id="twitterTitle" content="Spell Caster Profile — Reviews &amp; Ratings | Witch Weekly">
-    <meta name="twitter:description" id="twitterDesc"  content="Read verified community reviews for this spell caster on Witch Weekly.">
-    <meta name="twitter:image"       id="twitterImage" content="https://WitchWeekly.com/svgviewer-png-output.png">
+    <meta name="twitter:title"       id="twitterTitle" content="Spell Caster Profile: Reviews &amp; Ratings | Witch Weekly">
+    <meta name="twitter:description" id="twitterDesc"  content="Read community reviews, ratings, services and prices for this spell caster on Witch Weekly.">
+    <meta name="twitter:image"       id="twitterImage" content="https://witchweekly.com/svgviewer-png-output.png">
 
-    <!-- JSON-LD: Person + Breadcrumb — updated dynamically once profile data loads -->
     <script type="application/ld+json" id="profileSchema">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Spell Caster",
-      "description": "A spiritual spellcaster listed on Witch Weekly community directory.",
-      "url": "https://WitchWeekly.com/index.html",
-      "memberOf": {
-        "@type": "WebSite",
-        "name": "Witch Weekly",
-        "url": "https://WitchWeekly.com/"
-      },
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home",          "item": "https://WitchWeekly.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Spell Casters", "item": "https://WitchWeekly.com/index.html" },
-          { "@type": "ListItem", "position": 3, "name": "Profile",       "item": "https://WitchWeekly.com/index.html" }
-        ]
-      }
+      "@type": "WebPage",
+      "name": "Spell Caster Profile | Witch Weekly",
+      "isPartOf": { "@type": "WebSite", "name": "Witch Weekly", "url": "https://witchweekly.com/" }
     }
     </script>
+    <!--/SEO:HEAD-->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css?v=20261127a">
-    <link rel="stylesheet" href="/profile.css?v=20261213a">
+    <link rel="stylesheet" href="/profile.css?v=20261216a">
     <link rel="icon" href="/svgviewer-png-output.png" type="image/png" />
 </head>
 <body>
 
     <!-- Header -->
     <header class="site-header">
-        <a class="logo-wrap" href="index.html">
+        <a class="logo-wrap" href="/">
             <div class="monogram">
                 <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
                     <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
@@ -89,7 +73,7 @@
             </div>
         </a>
         <nav class="site-nav">
-            <a href="index.html">Browse</a>
+            <a href="/">Browse</a>
             <a href="/blog/">Blog</a>
             <a href="about.html">About</a>
             <a href="faq.html">FAQ</a>
@@ -107,7 +91,7 @@
 
     <!-- Mobile Navigation -->
     <div class="mobile-nav" id="mobileNav">
-        <a href="index.html" class="mobile-nav-item">Browse Directory</a>
+        <a href="/" class="mobile-nav-item">Browse Directory</a>
         <a href="/blog/" class="mobile-nav-item">Blog</a>
         <a href="about.html" class="mobile-nav-item">About</a>
         <a href="faq.html" class="mobile-nav-item">FAQ</a>
@@ -119,9 +103,9 @@
 
     <!-- Breadcrumb -->
     <div class="breadcrumb">
-        <a href="/index.html">Home</a>
+        <a href="/">Home</a>
         <span>›</span>
-        <a href="/index.html">Spellcasters</a>
+        <a href="/">Spellcasters</a>
         <span>›</span>
         <span id="breadcrumbName">—</span>
     </div>
@@ -213,7 +197,7 @@
                 <div class="profile-name-header">
                     <div class="profile-name-header-inner">
                         <div class="profile-name-row">
-                            <div class="profile-name" id="profileName"></div>
+                            <h1 class="profile-name" id="profileName"></h1>
                             <!-- Upvote, Bookmark & Contact in header -->
                             <div class="profile-header-actions" id="profileUpvoteSection">
                                 
@@ -313,7 +297,7 @@
                 <div class="profile-section-block" id="reviewsSection">
                     <div class="review-section-header">
                         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                            <div class="profile-section-title" style="margin-bottom:0;">Reviews</div>
+                            <h2 class="profile-section-title" style="margin-bottom:0;">Reviews</h2>
                             <div id="reviewRatingSummary" style="display:none;"></div>
                         </div>
                         <button class="write-review-btn" id="writeReviewBtn">
@@ -332,13 +316,13 @@
 
                 <!-- More Casters Like This -->
                 <div class="profile-section-block similar-casters-section" id="similarCastersSection" style="display:none;">
-                    <div class="profile-section-title" id="similarCastersTitle">More Casters Like This</div>
+                    <h2 class="profile-section-title" id="similarCastersTitle">More Casters Like This</h2>
                     <div class="similar-casters-row" id="similarCastersRow"></div>
                 </div>
 
                 <!-- Back Link -->
                 <div class="profile-section-block" style="border-bottom:none;padding-top:0;">
-                    <a href="index.html" class="back-link">← Back to Directory</a>
+                    <a href="/" class="back-link">← Back to Directory</a>
                 </div>
 
             </div><!-- /profile-main-content -->
@@ -397,7 +381,7 @@
                 <button class="modal-close" id="closeSignIn" aria-label="Close">×</button>
             </div>
             <div class="modal-body">
-                <p style="font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:1.4rem;">Sign in with Google to share your experience with this spellcaster. Reviews help the community find genuine, trustworthy casters.</p>
+                <p style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.4rem;">Sign in with Google to share your experience with this spellcaster. Reviews help the community find genuine, trustworthy casters.</p>
                 <button class="google-signin-btn" id="googleSignInBtn">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>
@@ -617,7 +601,7 @@
 
     <!-- Profile Script -->
     <script src="/testimonials.js?v=20261213a"></script>
-    <script src="/profile.js?v=20261213a"></script>
+    <script src="/profile.js?v=20261216a"></script>
 
     <script>
         // -- Mobile Menu Toggle ----------------------
@@ -650,170 +634,109 @@
         })();
 
         // -- Dynamic SEO updater --
-        // Called by profile.js (or the MutationObserver below) once profile data is ready.
-        // Accepts a plain object with the same shape as the Supabase spellcaster row.
+        // Pages under /spellcasters/ are prerendered by scripts/build_seo.py with all of this already in the HTML,
+        // so this only runs for the dynamic fallback (new profiles that have not been prerendered yet).
+        window.__seoApplied = false;
         window.updateProfileSEO = (function() {
-            var SITE = 'https://WitchWeekly.com';
+            var SITE = 'https://witchweekly.com';
             var DEFAULT_IMG = SITE + '/svgviewer-png-output.png';
 
-            // Resolve the canonical URL for this profile
-            function canonicalUrl(slug) {
-                if (slug) return SITE + '/spellcasters/' + encodeURIComponent(slug);
-                var loc = window.location;
-                if (loc.pathname.startsWith('/spellcasters/')) return SITE + loc.pathname;
-                return SITE + loc.pathname + loc.search;
+            function list(v) {
+                if (Array.isArray(v)) return v.filter(Boolean);
+                return String(v || '').split(',').map(function(s) { return s.trim(); }).filter(Boolean);
             }
-
-            // Build a ≤160-char description from profile fields
-            function buildDesc(name, type, specialties, rating, reviewCount) {
-                var d = 'Read verified reviews for ' + name;
-                if (type && type !== '—') d += ', a ' + type;
-                if (specialties && specialties.length) d += '. Specialties: ' + specialties.slice(0, 4).join(', ') + '.';
-                if (rating && reviewCount > 0) {
-                    d += ' Rated ' + rating + '/5 across ' + reviewCount + ' review' + (reviewCount !== 1 ? 's' : '') + '.';
-                }
-                d += ' Honest community reviews on Witch Weekly.';
-                return d.length > 160 ? d.substring(0, 157) + '\u2026' : d;
+            function trim(s, n) {
+                s = String(s || '').replace(/\s+/g, ' ').trim();
+                if (s.length <= n) return s;
+                return s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[,.;:\- ]+$/, '') + '\u2026';
             }
-
-            function setMeta(selector, attr, val) {
-                var el = document.querySelector(selector) || document.getElementById(selector.replace('#',''));
-                if (el) el[attr] = val;
+            function setMeta(id, val) {
+                var el = document.getElementById(id);
+                if (el) el.setAttribute('content', val);
+            }
+            function setNamed(name, val) {
+                var el = document.querySelector('meta[name="' + name + '"]');
+                if (!el) { el = document.createElement('meta'); el.setAttribute('name', name); document.head.appendChild(el); }
+                el.setAttribute('content', val);
             }
 
             return function(p) {
-                var name        = p.professional_name || p.personal_name || 'Spell Caster';
-                var type        = p.professional_identity || '';
-                var oneLiner    = p.one_liner || '';
-                var specialties = Array.isArray(p.specialties) ? p.specialties : [];
-                var rating      = p.average_rating ? parseFloat(p.average_rating).toFixed(1) : null;
-                var reviewCount = p.review_count || 0;
-                var imgUrl      = p.profile_picture_url || DEFAULT_IMG;
-                var pageUrl     = canonicalUrl(p.slug);
+                if (!p || document.body.dataset.prerendered === '1') return;
+                var name  = p.professional_name || p.personal_name || 'Spell Caster';
+                var type  = p.professional_identity || '';
+                var specs = list(p.specialties);
+                var rc    = Number(p.review_count) || 0;
+                var avg   = parseFloat(p.average_rating);
+                var img   = p.profile_picture_url || DEFAULT_IMG;
+                var url   = p.slug ? SITE + '/spellcasters/' + encodeURIComponent(p.slug) : SITE + window.location.pathname;
 
-                var title = name + ' \u2014 ' + (type || 'Spell Caster') + ' Reviews | Witch Weekly';
-                var desc  = buildDesc(name, type, specialties, rating, reviewCount);
+                var title = name + ' Reviews \u2014 ' + (type || 'Spell Caster') + ' | Witch Weekly';
+                if (title.length > 68) title = name + ' Reviews | Witch Weekly';
+                var article = /^[aeiou]/i.test(type || 'spell caster') ? 'an' : 'a';
+                var desc = name + ' is ' + article + ' ' + (type ? type.toLowerCase() : 'spell caster') + (p.location ? ' based in ' + p.location : '') + '.';
+                if (specs.length) desc += ' Specialties: ' + specs.slice(0, 3).join(', ') + '.';
+                if (rc > 0 && avg > 0) desc += ' Rated ' + avg.toFixed(1) + '/5 from ' + rc + ' review' + (rc === 1 ? '' : 's') + '.';
+                desc += ' Reviews on Witch Weekly.';
+                desc = trim(desc, 158);
 
-                // <title>
                 document.title = title;
-
-                // canonical
-                var canonical = document.getElementById('seoCanonical');
-                if (canonical) canonical.href = pageUrl;
-
-                // meta description
-                setMeta('meta[name="description"]', 'content', desc);
-
-                // meta keywords — build from name + type + top specialties
-                var kw = [name, type].concat(specialties.slice(0, 6)).concat(['spell caster reviews', 'Witch Weekly']).filter(Boolean).join(', ');
-                var metaKw = document.querySelector('meta[name="keywords"]');
-                if (metaKw) metaKw.content = kw;
-
-                // Open Graph
-                setMeta('#ogUrl',   'content', pageUrl);
-                setMeta('#ogTitle', 'content', title);
-                setMeta('#ogDesc',  'content', desc);
-                setMeta('#ogImage', 'content', imgUrl);
-                setMeta('#ogImageAlt', 'content', name + (type ? ' \u2014 ' + type : '') + ' on Witch Weekly');
-
-                // Twitter Card
-                setMeta('#twitterTitle', 'content', title);
-                setMeta('#twitterDesc',  'content', desc);
-                setMeta('#twitterImage', 'content', imgUrl);
-
-                // JSON-LD
-                var schema = {
-                    '@context': 'https://schema.org',
-                    '@type': 'Person',
-                    'name': name,
-                    'url': pageUrl,
-                    'description': oneLiner || (name + ' is a ' + (type || 'spell caster') + ' listed on Witch Weekly.'),
-                    'image': imgUrl,
-                    'memberOf': { '@type': 'WebSite', 'name': 'Witch Weekly', 'url': SITE + '/' }
-                };
-                if (specialties.length) schema['knowsAbout'] = specialties;
-                if (p.location) schema['workLocation'] = p.location;
-                if (rating && reviewCount > 0) {
-                    schema['aggregateRating'] = {
-                        '@type': 'AggregateRating',
-                        'ratingValue': rating,
-                        'reviewCount': reviewCount,
-                        'bestRating': '5',
-                        'worstRating': '1'
-                    };
+                var canonical = document.getElementById('seoCanonical') || document.querySelector('link[rel="canonical"]');
+                if (!canonical) {
+                    canonical = document.createElement('link');
+                    canonical.rel = 'canonical';
+                    canonical.id = 'seoCanonical';
+                    document.head.appendChild(canonical);
                 }
-                schema['breadcrumb'] = {
-                    '@type': 'BreadcrumbList',
-                    'itemListElement': [
-                        { '@type': 'ListItem', 'position': 1, 'name': 'Home',          'item': SITE + '/' },
-                        { '@type': 'ListItem', 'position': 2, 'name': 'Spell Casters', 'item': SITE + '/index.html' },
-                        { '@type': 'ListItem', 'position': 3, 'name': name,             'item': pageUrl }
-                    ]
-                };
-                var schemaEl = document.getElementById('profileSchema');
-                if (schemaEl) schemaEl.textContent = JSON.stringify(schema, null, 2);
+                canonical.href = url;
+                setNamed('description', desc);
+                setNamed('robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+                setMeta('ogUrl', url);
+                setMeta('ogTitle', title);
+                setMeta('ogDesc', desc);
+                setMeta('ogImage', img);
+                setMeta('ogImageAlt', name + (type ? ' \u2014 ' + type : '') + ' on Witch Weekly');
+                setMeta('twitterTitle', title);
+                setMeta('twitterDesc', desc);
+                setMeta('twitterImage', img);
 
-                // Profile image alt text
+                var provider = {
+                    '@type': 'ProfessionalService',
+                    '@id': url + '#provider',
+                    'name': name,
+                    'url': url,
+                    'description': trim(p.one_liner || desc, 300),
+                    'image': img
+                };
+                if (specs.length) provider.knowsAbout = specs;
+                if (p.location) provider.address = { '@type': 'PostalAddress', 'addressLocality': p.location };
+                var same = [p.website, p.instagram_link, p.reddit_link, p.store_link].filter(function(u) { return /^https?:\/\//i.test(u || ''); });
+                if (same.length) provider.sameAs = same;
+                if (rc > 0 && avg > 0) {
+                    provider.aggregateRating = { '@type': 'AggregateRating', 'ratingValue': avg.toFixed(1), 'reviewCount': rc, 'bestRating': '5', 'worstRating': '1' };
+                }
+                var graph = [
+                    {
+                        '@type': 'ProfilePage', '@id': url + '#profilepage', 'url': url, 'name': title, 'description': desc,
+                        'inLanguage': 'en', 'isPartOf': { '@id': SITE + '/#website' },
+                        'breadcrumb': { '@id': url + '#breadcrumb' }, 'mainEntity': { '@id': url + '#provider' }
+                    },
+                    provider,
+                    {
+                        '@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+                        'itemListElement': [
+                            { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': SITE + '/' },
+                            { '@type': 'ListItem', 'position': 2, 'name': 'Spell Casters', 'item': SITE + '/' },
+                            { '@type': 'ListItem', 'position': 3, 'name': name, 'item': url }
+                        ]
+                    }
+                ];
+                var schemaEl = document.getElementById('profileSchema');
+                if (schemaEl) schemaEl.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+
                 var profileImg = document.getElementById('profileImage');
                 if (profileImg) profileImg.alt = name + (type ? ' \u2014 ' + type + ', spell caster on Witch Weekly' : ', spell caster on Witch Weekly');
+                window.__seoApplied = true;
             };
-        })();
-
-        // -- MutationObserver fallback: scrape DOM data if profile.js doesn't call updateProfileSEO() directly --
-        (function() {
-            var nameEl = document.getElementById('profileName');
-            if (!nameEl) return;
-            var _seoDone = false;
-
-            new MutationObserver(function() {
-                if (_seoDone) return;
-                var name = nameEl.textContent.trim();
-                if (!name || name === 'Loading...') return;
-                _seoDone = true;
-
-                var type       = (document.getElementById('detailIdentity') || {}).textContent || '';
-                var oneLiner   = (document.getElementById('profileTagline') || {}).textContent || '';
-                var imgEl      = document.getElementById('profileImage');
-                var imgSrc     = imgEl && imgEl.src && !imgEl.src.endsWith('/') ? imgEl.src : '';
-
-                // Extract rating & review count from visible header rating element
-                var rating = null, reviewCount = 0;
-                var ratingEl = document.getElementById('headerRating');
-                if (ratingEl && ratingEl.style.display !== 'none') {
-                    var rm = ratingEl.textContent.match(/(\d+\.?\d*)/);
-                    var vm = ratingEl.textContent.match(/(\d+)\s+review/);
-                    if (rm) rating = rm[1];
-                    if (vm) reviewCount = parseInt(vm[1], 10);
-                }
-
-                // Extract specialty tags
-                var specialties = [];
-                var tagsEl = document.getElementById('specialtiesTags');
-                if (tagsEl) {
-                    tagsEl.querySelectorAll('[data-specialty], .specialty-tag').forEach(function(t) {
-                        var s = t.dataset.specialty || t.textContent.trim();
-                        if (s) specialties.push(s);
-                    });
-                }
-
-                // Derive slug from URL
-                var slug = null;
-                var pathParts = window.location.pathname.split('/');
-                if (pathParts[1] === 'spellcasters' && pathParts[2]) slug = decodeURIComponent(pathParts[2]);
-
-                if (typeof window.updateProfileSEO === 'function') {
-                    window.updateProfileSEO({
-                        professional_name: name,
-                        professional_identity: type !== '\u2014' ? type : '',
-                        one_liner: oneLiner,
-                        profile_picture_url: imgSrc,
-                        average_rating: rating,
-                        review_count: reviewCount,
-                        specialties: specialties,
-                        slug: slug
-                    });
-                }
-            }).observe(nameEl, { childList: true, characterData: true, subtree: true });
         })();
 
         // -- Sync breadcrumb name from profile.js data --

@@ -14,7 +14,7 @@
     <title>Leads — Witch Weekly</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <link rel="icon" href="svgviewer-png-output.png" type="image/png" />
     <style>
@@ -27,7 +27,7 @@
             font-family: 'Source Code Pro', monospace; font-size: 13px; color: var(--navy);
         }
         .lad-gate button, .lad-btn {
-            font-family: 'Source Code Pro', monospace; font-size: 10.5px;
+            font-family: 'Source Code Pro', monospace; font-size: 11px;
             letter-spacing: .1em; text-transform: uppercase; padding: 9px 14px;
             border: 1.5px solid var(--navy); background: transparent; color: var(--navy); cursor: pointer;
         }
@@ -42,7 +42,7 @@
             gap: 10px; margin-bottom: 14px;
         }
         .lad-title {
-            font-family: 'Source Code Pro', monospace; font-size: 1.4rem; font-weight: 700; color: var(--navy); margin: 0;
+            font-family: 'Source Code Pro', monospace; font-size: 24px; font-weight: 700; color: var(--navy); margin: 0;
         }
         .lad-sub {
             font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--muted); margin-top: 3px;
@@ -58,11 +58,11 @@
         .lad-card.today { border-color: var(--accent); background: rgba(201,185,122,.16); }
         .lad-card.warn { border-color: #8a3b2a; }
         .lad-card-label {
-            font-family: 'Source Code Pro', monospace; font-size: 9px; letter-spacing: .12em;
+            font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: .12em;
             text-transform: uppercase; color: var(--muted);
         }
         .lad-card-val {
-            font-family: 'Source Code Pro', monospace; font-size: 1.55rem; font-weight: 700; color: var(--navy); margin-top: 2px;
+            font-family: 'Source Code Pro', monospace; font-size: 24px; font-weight: 700; color: var(--navy); margin-top: 2px;
             line-height: 1.1;
         }
         .lad-card-sub {
@@ -90,7 +90,7 @@
         .lad-chip.active { background: var(--navy); color: var(--cream); border-color: var(--navy); }
         .lad-filter {
             display: flex; flex-direction: column; gap: 3px;
-            font-family: 'Source Code Pro', monospace; font-size: 9px;
+            font-family: 'Source Code Pro', monospace; font-size: 10px;
             letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
         }
         .lad-filter input, .lad-filter select {
@@ -122,7 +122,7 @@
         .lad-lead-when small { display: block; font-weight: 400; color: var(--muted); font-size: 10px; margin-top: 1px; }
         .lad-badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
         .lad-badge {
-            display: inline-block; padding: 2px 7px; font-size: 9px; letter-spacing: .08em;
+            display: inline-block; padding: 2px 7px; font-size: 10px; letter-spacing: .08em;
             text-transform: uppercase; border: 1px solid var(--border); background: var(--cream2);
             font-family: 'Source Code Pro', monospace; white-space: nowrap;
         }
@@ -132,7 +132,7 @@
         .lad-badge.wait { background: rgba(138,59,42,.1); border-color: #8a3b2a; color: #8a3b2a; }
 
         .lad-name {
-            font-family: 'Source Code Pro', monospace; font-size: 1.05rem; font-weight: 700; color: var(--navy);
+            font-family: 'Source Code Pro', monospace; font-size: 16px; font-weight: 700; color: var(--navy);
             margin: 8px 0 4px;
         }
         .lad-meta {
@@ -145,7 +145,7 @@
             white-space: pre-wrap; word-break: break-word;
         }
         .lad-asked {
-            margin-top: 8px; font-family: 'Source Code Pro', monospace; font-size: 11.5px; color: var(--navy);
+            margin-top: 8px; font-family: 'Source Code Pro', monospace; font-size: 12px; color: var(--navy);
         }
         .lad-asked a { font-weight: 600; color: var(--navy); }
 
@@ -157,7 +157,7 @@
         }
         .lad-check {
             display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
-            font-family: 'Source Code Pro', monospace; font-size: 11.5px; font-weight: 600; color: var(--navy);
+            font-family: 'Source Code Pro', monospace; font-size: 12px; font-weight: 600; color: var(--navy);
         }
         .lad-check input { width: 16px; height: 16px; accent-color: var(--navy); }
         .lad-share-meta { font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--muted); }
@@ -165,13 +165,13 @@
         .lad-chips-casters { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; min-height: 0; }
         .lad-caster-chip {
             display: inline-flex; align-items: center; gap: 5px;
-            font-family: 'Source Code Pro', monospace; font-size: 10.5px;
+            font-family: 'Source Code Pro', monospace; font-size: 11px;
             padding: 4px 8px; background: var(--cream); border: 1px solid var(--border); color: var(--navy);
         }
         .lad-caster-chip button {
             border: none; background: none; cursor: pointer; color: var(--muted); font-size: 13px; line-height: 1; padding: 0;
         }
-        .lad-caster-chip small { color: var(--muted); font-size: 9px; }
+        .lad-caster-chip small { color: var(--muted); font-size: 10px; }
 
         .lad-picker { position: relative; }
         .lad-picker-panel {
@@ -214,7 +214,7 @@
         @media (max-width: 720px) {
             .lad-wrap { padding: 12px 10px 40px; }
             .lad-glance { grid-template-columns: 1fr 1fr; }
-            .lad-title { font-size: 1.2rem; }
+            .lad-title { font-size: 20px; }
             .lad-filter input[type="search"] { min-width: 0; width: 100%; }
             .lad-filters { flex-direction: column; align-items: stretch; }
             .lad-picker-panel { position: fixed; left: 10px; right: 10px; top: auto; bottom: 10px; max-height: 55vh; }
@@ -225,7 +225,7 @@
 <body>
 
     <header class="site-header">
-        <a class="logo-wrap" href="index.html">
+        <a class="logo-wrap" href="/">
             <div class="monogram">
                 <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
                     <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
@@ -238,7 +238,7 @@
             </div>
         </a>
         <nav class="site-nav">
-            <a href="index.html">Directory</a>
+            <a href="/">Directory</a>
             <a href="/blog/">Blog</a>
             <a href="find-spellcaster.html">Find Spellcaster</a>
             <a href="leads-analytics.html" class="nav-active">Leads</a>
@@ -249,7 +249,7 @@
         </button>
     </header>
     <div class="mobile-nav" id="mobileNav">
-        <a href="index.html" class="mobile-nav-item">Directory</a>
+        <a href="/" class="mobile-nav-item">Directory</a>
         <a href="/blog/" class="mobile-nav-item">Blog</a>
         <a href="find-spellcaster.html" class="mobile-nav-item">Find Spellcaster</a>
         <a href="leads-analytics.html" class="mobile-nav-item">Leads</a>
@@ -257,7 +257,7 @@
 
     <div class="lad-wrap" id="ladApp">
         <div class="lad-gate" id="ladGate">
-            <div style="font-family:'Source Code Pro', monospace;font-size:1.2rem;font-weight:700;margin-bottom:8px;">Sign in required</div>
+            <div style="font-family:'Source Code Pro', monospace;font-size:20px;font-weight:700;margin-bottom:8px;">Sign in required</div>
             Sign in with the authorized account to manage leads.
             <br>
             <button type="button" id="ladSignInBtn">Sign In</button>

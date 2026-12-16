@@ -258,7 +258,7 @@ const scAuth = {
                     <button class="modal-close" id="authModalClose">×</button>
                 </div>
                 <div class="modal-body">
-                    <p class="auth-modal-msg" style="font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:1.4rem;">Please sign in to recommend, save, and review spellcasters.</p>
+                    <p class="auth-modal-msg" style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:1.4rem;">Please sign in to recommend, save, and review spellcasters.</p>
                     <button class="google-signin-btn" id="authGoogleBtn">
                         <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
                             <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.875 2.684-6.615z" fill="#4285F4"/>

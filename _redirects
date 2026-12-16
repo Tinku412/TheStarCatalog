@@ -1,18 +1,45 @@
-# Netlify rewrites — maps pretty profile URLs to profile.html?slug=...
-# This allows direct navigation to /spellcasters/la-bruja-next-door to work.
+# Netlify / Cloudflare Pages style redirects for https://witchweekly.com
+# Do not add a /* catch-all: redirects are applied before files, so it would hide real pages.
+# Missing paths use /404.html automatically.
+
+# ── One host ──────────────────────────────────────────────────────────
+https://www.witchweekly.com/*  https://witchweekly.com/:splat  301!
+
+# ── Duplicate and legacy URLs -> canonical ones (forced, so old files are never served) ──
+/index.html                     /                                  301!
+/landing.html                   /                                  301!
+/spellcasters.html              /                                  301!
+/All-Spellcasters.html          /                                  301!
+/spellcasters                   /                                  301!
+/spellcasters/                  /                                  301!
+/spellcaster-profile.html       /                                  301!
+/career-spell-casters.html      /road-opener-spell-casters.html    301!
+/cord-cutting-spell-casters.html /cord-cutting-spellcasters.html   301!
+
+# ── Blog posts live at extensionless URLs ─────────────────────────────
+/blog/how-to-find-legit-spell-casters.html  /blog/how-to-find-legit-spell-casters  301!
+/blog/best-love-spell-caster-online.html    /blog/best-love-spell-caster-online    301!
+/blog/how-to-find-legit-spell-casters       /blog/how-to-find-legit-spell-casters.html  200
+/blog/best-love-spell-caster-online         /blog/best-love-spell-caster-online.html    200
+
+# ── Profile URLs ──────────────────────────────────────────────────────
+/profile.html  slug=:slug  /spellcasters/:slug  301!
+
+# BEGIN GENERATED PROFILE ROUTES (scripts/build_seo.py rewrites this block)
+/spellcasters/acidalia-kipos  /spellcasters/acidalia-kipos.html  200
+/spellcasters/ambient-night-light  /spellcasters/ambient-night-light.html  200
+/spellcasters/blood-hound-baddie  /spellcasters/blood-hound-baddie.html  200
+/spellcasters/cosmic-spell-casting  /spellcasters/cosmic-spell-casting.html  200
+/spellcasters/crystal-conjure-magic  /spellcasters/crystal-conjure-magic.html  200
+/spellcasters/kylinathewitch  /spellcasters/kylinathewitch.html  200
+/spellcasters/la-bruja-next-door  /spellcasters/la-bruja-next-door.html  200
+/spellcasters/mystic-magicks  /spellcasters/mystic-magicks.html  200
+/spellcasters/mystic-spell-casting  /spellcasters/mystic-spell-casting.html  200
+/spellcasters/nia-lovespells24  /spellcasters/nia-lovespells24.html  200
+/spellcasters/spiritualchaos111  /spellcasters/spiritualchaos111.html  200
+/spellcasters/the-vespertine-oracle  /spellcasters/the-vespertine-oracle.html  200
+/spellcasters/virgowxtch  /spellcasters/virgowxtch.html  200
+# END GENERATED PROFILE ROUTES
+
+# Profiles approved after the last build fall back to the dynamic page.
 /spellcasters/:slug  /profile.html?slug=:slug  200
-
-# Blog guide
-/blog/how-to-find-legit-spell-casters  /blog/how-to-find-legit-spell-casters.html  200
-/blog/how-to-find-legit-spell-casters.html  /blog/how-to-find-legit-spell-casters  301
-/blog/best-love-spell-caster-online  /blog/best-love-spell-caster-online.html  200
-/blog/best-love-spell-caster-online.html  /blog/best-love-spell-caster-online  301
-
-# Missing paths use /404.html automatically. Do not add a /* catch-all here;
-# Netlify applies redirects before files, so a catch-all would hide real pages.
-
-# Legacy URLs (renamed pages)
-/All-Spellcasters.html  /index.html  301
-/spellcasters.html  /index.html  301
-/career-spell-casters.html  /road-opener-spell-casters.html  301
-/cord-cutting-spell-casters.html  /cord-cutting-practitioners.html  301

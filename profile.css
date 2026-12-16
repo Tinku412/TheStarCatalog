@@ -104,7 +104,7 @@
     background: var(--navy);
     color: var(--cream);
     font-family: 'Source Code Pro', monospace;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     padding: 6px 10px;
@@ -118,7 +118,7 @@
     align-items: center;
     gap: 4px;
     color: var(--green);
-    font-size: 8px;
+    font-size: 10px;
     letter-spacing: 0.1em;
     flex-shrink: 0;
 }
@@ -222,6 +222,7 @@
     min-width: 0;
 }
 .profile-name {
+    margin: 0;
     font-family: var(--font-display);
     font-size: var(--fs-display);
     font-weight: var(--fw-display);
@@ -409,7 +410,7 @@
     display: inline-flex;
     align-items: center;
     font-family: 'Source Code Pro', monospace;
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
@@ -445,7 +446,7 @@
     align-items: center;
     gap: 10px;
     font-family: 'Source Code Pro', monospace;
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--navy);
@@ -469,7 +470,7 @@
     font-family: 'Source Code Pro', monospace;
     /* display set by JS */
 }
-.header-rating-stars { font-size: 15px; letter-spacing: 1px; color: var(--accent); }
+.header-rating-stars { font-size: 16px; letter-spacing: 1px; color: var(--accent); }
 .header-rating-stars .star-full { color: var(--accent); }
 .header-rating-stars .star-empty,
 .header-rating-stars .star-partial { color: rgba(232, 224, 204, 0.32); }
@@ -550,7 +551,7 @@
     background: transparent;
     /* border-color: var(--border);
     color: var(--muted); */
-    font-size: 9.5px;
+    font-size: 10px;
 }
 .edit-profile-btn:hover {
     background: rgba(201,185,122,0.15);
@@ -605,7 +606,7 @@
 }
 .inquiry-card-name {
     font-family: 'Source Code Pro', monospace;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: var(--navy);
 }
@@ -620,7 +621,7 @@
 .inquiry-card-body {
     margin-top: 8px;
     font-family: 'Source Code Pro', monospace;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.55;
     color: var(--text);
     white-space: pre-wrap;
@@ -629,7 +630,7 @@
 
 .no-tab-content {
     font-family: 'Source Code Pro', monospace;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--muted);
     font-style: italic;
     padding: 0.4rem 0;
@@ -856,7 +857,7 @@
         object-fit: cover;
         object-position: top center;
     }
-    .breadcrumb { padding: 0.7rem 1rem; font-size: 9px; }
+    .breadcrumb { padding: 0.7rem 1rem; font-size: 10px; }
     .profile-name-header { padding: 1rem; }
     .profile-name { font-size: clamp(1.1rem, 4.5vw, 1.4rem); }
     .profile-section-block { padding: 1rem; }
@@ -904,7 +905,7 @@
         flex: 1 1 calc(50% - 3px);
         min-width: 0;
         justify-content: center;
-        font-size: 9px;
+        font-size: 10px;
         padding: 9px 8px;
         white-space: normal;
         text-align: center;
@@ -965,7 +966,7 @@
     align-items: center;
     gap: 5px;
     font-family: 'Source Code Pro', monospace;
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #8b6e00;
@@ -973,15 +974,14 @@
     margin-bottom: 7px;
 }
 .review-update-text {
-    /* font-family: 'IM Fell English', serif; */
-    font-size: 0.9rem;
+    /* font-family: 'Source Code Pro',monospace;font-size:13px; */
     color: var(--navy, #1b2d3e);
     line-height: 1.65;
     margin: 0 0 6px;
 }
 .review-update-date {
     font-family: 'Source Code Pro', monospace;
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.05em;
     color: var(--muted, #5a7a8a);
     display: block;
@@ -1033,8 +1033,7 @@
     line-height: 1.25;
 }
 .mr-subtitle {
-    font-family: 'IM Fell English', serif;
-    font-size: 1rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: rgba(232,224,204,.65);
     max-width: 520px;
     margin: 0 auto;
@@ -1047,7 +1046,7 @@
 }
 .mr-count {
     font-family: 'Source Code Pro', monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--muted, #5a7a8a);
@@ -1071,7 +1070,7 @@
 .mr-practitioner-header:hover { border-color: var(--accent, #c9b97a); }
 .mr-practitioner-name {
     font-family: 'Source Code Pro', monospace;
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.05em;
     color: var(--navy, #1b2d3e);
@@ -1090,8 +1089,7 @@
 .mr-empty {
     text-align: center;
     padding: 60px 20px;
-    font-family: 'IM Fell English', serif;
-    font-size: 1rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: var(--muted, #5a7a8a);
     line-height: 1.7;
 }
@@ -1141,3 +1139,28 @@
 .review-card .review-overall-rating {
     display: none;
 }
+
+
+/* SEO additions */
+h2.profile-section-title { margin-top: 0; }
+.profile-summary {
+    font-family: var(--font-text);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    line-height: 1.65;
+    color: var(--text);
+    margin: 0 0 1em;
+}
+.profile-cat-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.profile-cat-links a {
+    font-family: var(--font-text);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--border);
+    color: var(--navy);
+    background: var(--cream);
+    padding: 7px 14px;
+    text-decoration: none;
+}
+.profile-cat-links a:hover { border-color: var(--accent); background: var(--cream2); }

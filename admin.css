@@ -404,7 +404,7 @@
     .form-section { padding: 1.2rem; }
     .form-grid.two-columns,
     .form-grid.three-columns { grid-template-columns: 1fr; }
-    .admin-title { font-size: 1.5rem; }
+    .admin-title { font-size: 24px; }
     .form-actions { flex-direction: column; }
     .submit-btn, .reset-btn { width: 100%; text-align: center; }
     .offering-row { grid-template-columns: 1fr; }

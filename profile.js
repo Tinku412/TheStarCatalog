@@ -59,7 +59,7 @@ function resolveProfileFromUrl() {
     const parts = window.location.pathname.replace(/\/$/, '').split('/').filter(Boolean);
     const idx   = parts.findIndex(p => p.toLowerCase() === 'spellcasters');
     if (idx >= 0 && parts[idx + 1]) {
-        const segment = decodeURIComponent(parts[idx + 1]).toLowerCase();
+        const segment = decodeURIComponent(parts[idx + 1]).toLowerCase().replace(/\.html$/, '');
         if (segment && segment !== 'spellcasters.html') {
             return { id: null, slug: segment };
         }
@@ -157,7 +157,8 @@ async function attachOwnerIds(profile) {
 
 async function loadProfile(identifier, bySlug = false) {
     const container = document.querySelector('.profile-container');
-    if (container) container.style.opacity = '0';
+    // Prerendered pages are already visible; only hide the empty shell on the dynamic fallback
+    if (container && document.body.dataset.prerendered !== '1') container.style.opacity = '0';
 
     try {
         const lookupValue = bySlug ? String(identifier).trim().toLowerCase() : identifier;
@@ -276,12 +277,12 @@ function parseOfferingsText(offerings) {
 
 // ============================================
 function populateProfile(profile) {
-    // Update page title
-    document.title = `${profile.professional_name} - THE STAR CATALOG`;
+    // Title, canonical, meta tags and structured data (no-op on prerendered pages)
+    if (typeof window.updateProfileSEO === 'function') window.updateProfileSEO(profile);
     
     // Basic info
     document.getElementById('profileImage').src = profile.profile_picture_url || 'placeholder.jpg';
-    document.getElementById('profileImage').alt = profile.professional_name;
+    if (!window.__seoApplied && document.body.dataset.prerendered !== '1') document.getElementById('profileImage').alt = profile.professional_name; // prerendered / SEO alt text is kept
     document.getElementById('profileName').textContent = profile.professional_name;
     document.getElementById('profileTagline').textContent = profile.one_liner || '';
     document.getElementById('profileUpvoteCount').textContent = profile.upvotes || 0;
@@ -395,7 +396,7 @@ function populateProfile(profile) {
         }
         if (links.length) {
             socialEl.innerHTML = links.map(l => `
-                <a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="social-link-btn" title="${l.label}">
+                <a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow ugc" class="social-link-btn" title="${l.label}">
                     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                         ${socialIconSvg(l.kind)}
                     </svg>
@@ -594,12 +595,25 @@ function showNotification(message, type = 'success') {
 // ============================================
 function showError(message) {
     const container = document.querySelector('.profile-container');
+    const notFound = /not found/i.test(message);
+    // Keep the prerendered content on temporary load errors; only replace it when the profile is gone
+    if (document.body.dataset.prerendered === '1' && !notFound) {
+        console.warn(message);
+        return;
+    }
+    if (notFound) {
+        // A missing profile must never be indexed
+        const robots = document.querySelector('meta[name="robots"]');
+        if (robots) robots.setAttribute('content', 'noindex, follow');
+        const canon = document.querySelector('link[rel="canonical"]');
+        if (canon) canon.remove();
+    }
     if (container) {
         container.style.opacity = '1';
         container.innerHTML = `
             <div style="text-align: center; padding: 60px 20px;">
                 <h2 style="font-size: 24px; margin-bottom: 20px; color: #e14b22;">${message}</h2>
-                <a href="/index.html" class="back-button">← Back to Directory</a>
+                <a href="/" class="back-button">← Back to Directory</a>
             </div>
         `;
     }
@@ -1624,8 +1638,8 @@ async function handleContactSubmit(e) {
 // ============================================
 function buildSimilarCard(c) {
     const href    = c.slug
-        ? 'profile.html?slug=' + encodeURIComponent(c.slug)
-        : 'profile.html?id=' + c.id;
+        ? '/spellcasters/' + encodeURIComponent(c.slug)
+        : '/profile.html?id=' + c.id;
     const name    = (c.professional_name || 'Unknown').replace(/"/g, '&quot;');
     const imgSrc  = c.profile_picture_url || 'placeholder.jpg';
     const desc    = c.one_liner
@@ -1687,6 +1701,7 @@ async function loadSimilarCasters(profile) {
         .ilike('professional_identity', type)
         .neq('id', profile.id)
         .order('upvotes', { ascending: false })
+        .order('created_at', { ascending: false })
         .limit(5);
 
     if (error || !data || data.length === 0) return;

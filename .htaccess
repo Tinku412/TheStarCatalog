@@ -1,5 +1,6 @@
-# The Star Catalog — Apache URL rewrites
+# Witch Weekly — Apache rules
 # Requires mod_rewrite (enabled on most shared hosting / cPanel).
+# Canonical site:  https://witchweekly.com   (HTTPS, no www, no /index.html)
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
@@ -8,28 +9,60 @@
     # RewriteBase /catalog/
     RewriteBase /
 
-    # ── 1. Leave real files and folders alone ─────────────────────────────
+    # ── 1. One host, always HTTPS ──────────────────────────────────────
+    # www -> non-www
+    RewriteCond %{HTTP_HOST} ^www\.witchweekly\.com$ [NC]
+    RewriteRule ^(.*)$ https://witchweekly.com/$1 [R=301,L]
+
+    # http -> https (also honours a proxy/CDN that terminates TLS)
+    RewriteCond %{HTTP_HOST} ^witchweekly\.com$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^(.*)$ https://witchweekly.com/$1 [R=301,L]
+
+    # ── 2. Duplicate and legacy URLs -> canonical ones ─────────────────
+    # These run BEFORE the "real files" rule so old files can't be served.
+    RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+    RewriteRule ^index\.html$ / [R=301,L]
+
+    RewriteRule ^(landing|spellcasters|All-Spellcasters)\.html$ / [R=301,L,NC]
+    RewriteRule ^spellcasters/?$ / [R=301,L]
+    RewriteRule ^spellcasters/index\.html$ / [R=301,L]
+    RewriteRule ^career-spell-casters\.html$ /road-opener-spell-casters.html [R=301,L,NC]
+    RewriteRule ^cord-cutting-spell-casters\.html$ /cord-cutting-spellcasters.html [R=301,L,NC]
+    RewriteRule ^spellcaster-profile\.html$ / [R=301,L,NC]
+
+    # /profile.html?slug=abc  ->  /spellcasters/abc
+    RewriteCond %{THE_REQUEST} \s/profile\.html\?slug=([a-z0-9-]+)[\s&] [NC]
+    RewriteRule ^profile\.html$ /spellcasters/%1? [R=301,L]
+
+    # Blog posts live at extensionless URLs
+    RewriteCond %{THE_REQUEST} \s/blog/(how-to-find-legit-spell-casters|best-love-spell-caster-online)\.html[\s?] [NC]
+    RewriteRule ^blog/(.+)\.html$ /blog/$1 [R=301,L,NC]
+
+    # /spellcasters/abc.html and /spellcasters/abc/  ->  /spellcasters/abc
+    RewriteCond %{THE_REQUEST} \s/spellcasters/([a-z0-9-]+)\.html[\s?] [NC]
+    RewriteRule ^spellcasters/([a-z0-9-]+)\.html$ /spellcasters/$1 [R=301,L,NC]
+    RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/$ /spellcasters/$1 [R=301,L,NC]
+
+    # ── 3. Leave real files and folders alone ──────────────────────────
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
-    # ── 2. Legacy page rename ───────────────────────────────────────────
-    # landing.html is now index.html (home); directory is spellcasters.html
-    RewriteRule ^landing\.html$ /index.html [R=301,L,NC]
-
-    # Legacy specialty URLs → canonical pages
-    RewriteRule ^career-spell-casters\.html$ /road-opener-spell-casters.html [R=301,L,NC]
-    RewriteRule ^cord-cutting-spell-casters\.html$ /cord-cutting-practitioners.html [R=301,L,NC]
-
-    # ── 3. Blog guide ───────────────────────────────────────────────────
+    # ── 4. Blog guides ─────────────────────────────────────────────────
     RewriteRule ^blog/how-to-find-legit-spell-casters/?$ /blog/how-to-find-legit-spell-casters.html [L,NC]
     RewriteRule ^blog/best-love-spell-caster-online/?$ /blog/best-love-spell-caster-online.html [L,NC]
 
-    # ── 4. Pretty practitioner URLs ─────────────────────────────────────
-    # /spellcasters/la-bruja-next-door  →  profile.html?slug=la-bruja-next-door
-    # Browser address bar stays on /spellcasters/... (internal rewrite, not 302).
-    RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/?$ /profile.html?slug=$1 [L,QSA,NC]
+    # ── 5. Practitioner profile URLs ───────────────────────────────────
+    # Pre-rendered page (written by scripts/build_seo.py) when it exists:
+    #   /spellcasters/la-bruja-next-door -> /spellcasters/la-bruja-next-door.html
+    RewriteCond %{DOCUMENT_ROOT}/spellcasters/$1.html -f
+    RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)$ /spellcasters/$1.html [L,NC]
 
+    # Fallback for profiles approved after the last build: the dynamic page.
+    # The address bar stays on /spellcasters/... (internal rewrite, not 302).
+    RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/?$ /profile.html?slug=$1 [L,QSA,NC]
 </IfModule>
 
 # Default directory index
@@ -38,9 +71,29 @@ DirectoryIndex index.html index.htm
 # Missing pages keep the requested URL and show the site 404
 ErrorDocument 404 /404.html
 
-# Optional: uncomment to force HTTPS
-# <IfModule mod_rewrite.c>
-#     RewriteEngine On
-#     RewriteCond %{HTTPS} !=on
-#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
-# </IfModule>
+# ── Performance and basic hardening ────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/ttf "access plus 365 days"
+    ExpiresByType font/otf "access plus 365 days"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Never let search engines index source files or SQL that may sit in the web root
+    <FilesMatch "\.(sql|md|ps1|mjs|toml)$">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
+</IfModule>

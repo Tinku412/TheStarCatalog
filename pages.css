@@ -12,7 +12,7 @@
 }
 
 .page-title {
-    font-size: 42px;
+    font-size: 40px;
     font-weight: 700;
     letter-spacing: 3px;
     margin-bottom: 40px;
@@ -39,7 +39,7 @@
     letter-spacing: 2px;
     margin-bottom: 15px;
     color: var(--wine-red);
-    font-family: 'HelveticaLight', Georgia, serif;
+    font-family: 'Source Code Pro',monospace;
 }
 
 .content-block h3 {
@@ -51,11 +51,11 @@
 }
 
 .content-block p {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
     margin-bottom: 15px;
     color: var(--text-muted);
-    font-family: 'HelveticaLight', Georgia, serif;
+    font-family: 'Source Code Pro',monospace;
 }
 
 .content-block p:last-child {
@@ -71,10 +71,10 @@
 
 .content-block ul li,
 .content-block ol li {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
     margin-bottom: 10px;
-    font-family: 'HelveticaLight', Georgia, serif;
+    font-family: 'Source Code Pro',monospace;
 }
 
 .content-block strong {
@@ -121,7 +121,7 @@
     color: var(--cream-text);
     padding: 12px 15px;
     font-size: 14px;
-    font-family: 'HelveticaLight', Georgia, serif;
+    font-family: 'Source Code Pro',monospace;
 }
 
 .form-input-page:focus,
@@ -147,7 +147,7 @@
     cursor: pointer;
     text-transform: uppercase;
     transition: all 0.3s ease;
-    font-family: 'HelveticaLight', Georgia, serif;
+    font-family: 'Source Code Pro',monospace;
     align-self: flex-start;
 }
 
@@ -167,7 +167,7 @@
 }
 
 .faq-question {
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: 0.5px;
     margin-bottom: 12px;
@@ -175,7 +175,7 @@
 }
 
 .faq-answer {
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.8;
     color: var(--text-muted);
 }
@@ -217,7 +217,7 @@
 
 @media (max-width: 480px) {
     .page-title {
-        font-size: 26px;
+        font-size: 28px;
         letter-spacing: 1px;
     }
 

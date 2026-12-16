@@ -1,0 +1,19 @@
+# Witch Weekly — https://witchweekly.com/
+User-agent: *
+Allow: /
+
+# Private / back-office pages (also marked noindex in their own markup)
+Disallow: /admin.html
+Disallow: /admin-seed-review.html
+Disallow: /leads-analytics.html
+
+# Source files and project docs that are not meant to be crawled
+Disallow: /scripts/
+Disallow: /migrations/
+Disallow: /cloudflare-worker/
+Disallow: /*.sql$
+Disallow: /*.md$
+Disallow: /*.ps1$
+Disallow: /*.mjs$
+
+Sitemap: https://witchweekly.com/sitemap.xml

@@ -32,12 +32,7 @@
 }
 
 
-@font-face{
-  font-family: Staatliches;
-  src: url('Staatliches-Regular.ttf');   
-  font-weight: normal;
-  font-style: normal;
-} 
+ 
 
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,6 +43,11 @@ img, video { max-width: 100%; height: auto; display: block; }
 html {
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
+}
+
+/* One typeface sitewide: Source Code Pro (form controls included) */
+html, body, button, input, select, textarea, option, optgroup, label {
+  font-family: var(--font-text);
 }
 
 .sc-busy {
@@ -195,7 +195,7 @@ body {
 
 .logo-text { display: flex; flex-direction: column; line-height: 1; }
 .logo-main { font-family: var(--font-display); font-size: 14px; font-weight: var(--fw-display); letter-spacing: 0.14em; text-transform: uppercase; }
-.logo-sub  { font-family: 'Source Code Pro', monospace; font-size: 8.5px; letter-spacing: 0.24em; color: var(--accent); text-transform: uppercase; margin-top: 3px; }
+.logo-sub  { font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 0.24em; color: var(--accent); text-transform: uppercase; margin-top: 3px; }
 
 .site-nav { display: flex; align-items: center; }
 .site-nav a {
@@ -413,7 +413,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 .site-ticker-sep {
   color: var(--accent);
   opacity: 0.55;
-  font-size: 8px;
+  font-size: 10px;
   padding: 0 28px 0 0;
   flex-shrink: 0;
 }
@@ -423,7 +423,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 @media (max-width: 768px) {
   .site-ticker-item {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 0.08em;
     padding-left: 20px;
   }
@@ -507,8 +507,8 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .stat { padding: 10px 24px; border-right: 1.5px solid #2c3f52; text-align: center; }
 .stat:last-child { border-right: none; }
-.stat-num   { font-family: 'Source Code Pro', monospace; font-size: 1.3rem; font-weight: 600; display: block; color: var(--cream); }
-.stat-label { font-family: 'Source Code Pro', monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(232,224,204,0.6); display: block; margin-top: 3px; }
+.stat-num   { font-family: 'Source Code Pro', monospace; font-size: 20px; font-weight: 600; display: block; color: var(--cream); }
+.stat-label { font-family: 'Source Code Pro', monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(232,224,204,0.6); display: block; margin-top: 3px; }
 
 /* ========== FILTER + SORT PANEL ========== */
 
@@ -525,7 +525,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .fp-label {
     font-family: 'Source Code Pro', monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--navy);
@@ -622,7 +622,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .fp-mobile-toggle:hover { background: var(--cream); }
 .fp-mobile-toggle-icon {
-    font-size: 9px;
+    font-size: 10px;
     opacity: 0.7;
     transition: transform 0.2s;
 }
@@ -778,7 +778,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 
 .featured-card-rating-val.rating-val-compact {
-  font-size: 7.5px;
+  font-size: 10px;
   letter-spacing: 0.02em;
 }
 
@@ -837,7 +837,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
   background: var(--navy);
   color: var(--cream);
   font-family: 'Source Code Pro', monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 4px 8px;
@@ -939,7 +939,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .tag {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: var(--navy);
@@ -952,7 +952,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 /* Specialty tags (profile page) */
 .specialty-tag {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: var(--navy);
@@ -977,16 +977,153 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
   align-items: center;
   gap: 4px;
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--text);
 }
 .card-price {
   font-family: 'Source Code Pro', monospace;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--navy);
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* ========== CATEGORY PAGE CARD (.lsc-card, built by category-card.js) ========== */
+.lsc-card .card-image-wrap { overflow: hidden; }
+.lsc-c-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  z-index: 1;
+  pointer-events: none;
+}
+.lsc-c-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--cream);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  padding: 4px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lsc-c-badge.verified { background: var(--green); border-color: var(--green); color: #fff; }
+
+.lsc-card .featured-card-body { padding: 12px 14px 14px; gap: 0; }
+.lsc-c-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.lsc-c-rate { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.lsc-stars { display: inline-flex; gap: 1px; flex-shrink: 0; }
+.lsc-star { display: inline-flex; color: #cdc69b; }
+.lsc-star.on { color: #e0a526; }
+.lsc-c-rate-text {
+  font-size: 12px;
+  color: var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.lsc-c-rate-text strong { font-weight: 700; }
+.lsc-c-count { color: var(--muted); }
+.lsc-c-title {
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--navy);
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.lsc-card .featured-card-name.lsc-c-by {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--navy);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lsc-c-by svg { flex-shrink: 0; }
+.lsc-c-by .lsc-card-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lsc-c-loc {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lsc-c-pill {
+  align-self: flex-start;
+  max-width: 100%;
+  background: #ecebd9;
+  color: var(--navy);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 5px 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lsc-c-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.lsc-c-list li {
+  position: relative;
+  padding-left: 14px;
+  overflow-wrap: anywhere;
+}
+.lsc-c-list li::before { content: "\2022"; position: absolute; left: 3px; top: 0; }
+.lsc-c-price {
+  margin-top: auto;
+  text-align: right;
+  font-size: 12px;
+  color: var(--navy);
+}
+.lsc-c-price strong { font-size: 14px; font-weight: 700; }
 
 /* Desktop: uniform card rows */
 @media (min-width: 769px) {
@@ -1296,7 +1433,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .callout-box p {
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 16px;
   line-height: 1.75;
   margin: 0;
   color: rgba(232,224,204,0.9);
@@ -1317,14 +1454,14 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .info-cell-label {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 6px;
 }
 .info-cell-val {
-  font-size: 0.95rem;
+  font-size: 16px;
   line-height: 1.65;
   color: var(--navy);
 }
@@ -1341,7 +1478,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 .step-list li:last-child { border-bottom: none; }
 .step-num {
   font-family: 'Source Code Pro', monospace;
-  font-size: 1.2rem;
+  font-size: 20px;
   font-weight: 700;
   color: var(--accent);
   flex-shrink: 0;
@@ -1351,13 +1488,13 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 .step-content { flex: 1; }
 .step-title {
   font-family: 'Source Code Pro', monospace;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--navy);
   margin-bottom: 4px;
 }
 .step-desc {
-  font-size: 0.95rem;
+  font-size: 16px;
   line-height: 1.75;
   color: var(--text);
 }
@@ -1378,7 +1515,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
   border-bottom: 1.5px solid var(--border);
 }
 .verify-item:last-child { border-right: none; }
-.verify-icon { color: var(--green); margin-bottom: 6px; font-size: 1.1rem; }
+.verify-icon { color: var(--green); margin-bottom: 6px; font-size: 18px; }
 .verify-item-title {
   font-family: 'Source Code Pro', monospace;
   font-size: 10px;
@@ -1387,7 +1524,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
   color: var(--navy);
   margin-bottom: 4px;
 }
-.verify-item-desc { font-size: 12.5px; line-height: 1.6; color: var(--text); }
+.verify-item-desc { font-size: 13px; line-height: 1.6; color: var(--text); }
 
 /* FAQ accordion */
 .faq-item {
@@ -1405,7 +1542,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
   justify-content: space-between;
   gap: 1rem;
   font-family: 'Source Code Pro', monospace;
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   color: var(--navy);
   line-height: 1.3;
@@ -1431,7 +1568,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 .faq-answer {
   display: none;
   padding: 0 0 1.1rem;
-  font-size: 0.95rem;
+  font-size: 16px;
   line-height: 1.85;
   color: var(--text);
 }
@@ -1520,14 +1657,14 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 .contact-info-card:last-child { border-right: none; }
 .contact-info-label {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 8px;
 }
 .contact-info-val {
-  font-size: 0.95rem;
+  font-size: 16px;
   line-height: 1.65;
   color: var(--navy);
 }
@@ -1542,7 +1679,7 @@ a.mobile-nav-item { color: rgba(232,224,204,0.7); }
 }
 .legal-toc-title {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -1734,10 +1871,10 @@ body { width: 100%; max-width: 100vw; overflow-x: hidden; }
     gap: 10px;
   }
   .hero h1 { font-size: var(--fs-display); }
-  .hero-eyebrow { font-size: 9.5px; }
-  .hero-desc { font-size: 0.95rem; }
+  .hero-eyebrow { font-size: 10px; }
+  .hero-desc { font-size: 16px; }
   .hero-stats .stat { padding: 8px 14px; }
-  .stat-num { font-size: 1.1rem; }
+  .stat-num { font-size: 18px; }
   .callout-box { padding: 1.2rem 1.4rem; }
 }
 
@@ -1746,7 +1883,7 @@ body { width: 100%; max-width: 100vw; overflow-x: hidden; }
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  .card-profession { font-size: 8px; padding: 3px 6px; }
+  .card-profession { font-size: 10px; padding: 3px 6px; }
   .fp-select { flex: 1 1 100%; max-width: 100%; }
 
   .footer-top { grid-template-columns: 1fr; }
@@ -1833,7 +1970,7 @@ body { width: 100%; max-width: 100vw; overflow-x: hidden; }
   background: transparent;
   border: none;
   color: var(--cream);
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
   cursor: pointer;
   opacity: 0.6;
@@ -1855,7 +1992,7 @@ body { width: 100%; max-width: 100vw; overflow-x: hidden; }
 .star-btn {
   background: none;
   border: none;
-  font-size: 30px;
+  font-size: 32px;
   color: var(--cream3);
   cursor: pointer;
   transition: color 0.1s, transform 0.1s;
@@ -1868,7 +2005,7 @@ body { width: 100%; max-width: 100vw; overflow-x: hidden; }
 
 .star-hint {
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
@@ -2028,7 +2165,7 @@ img.image-preview-item { width: 80px; height: 80px; }
   border: 1.5px solid var(--cream);
   background: transparent;
   color: var(--cream);
-  font-size: 22px;
+  font-size: 24px;
   line-height: 1;
   cursor: pointer;
 }
@@ -2058,7 +2195,7 @@ img.image-preview-item { width: 80px; height: 80px; }
 /* Modal submit button */
 .modal-submit {
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   background: var(--navy);
@@ -2358,7 +2495,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
   margin-top: 1px;
 }
 .review-stars {
-  font-size: 15px;
+  font-size: 16px;
   color: #cda403;
   letter-spacing: 2px;
   flex-shrink: 0;
@@ -2421,7 +2558,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
   gap: 4px;
 }
 .sub-star-input .star-btn {
-  font-size: 22px;
+  font-size: 24px;
   padding: 2px 3px;
   background: none;
   border: none;
@@ -2456,7 +2593,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .review-overall-label {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2526,7 +2663,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 /* Sign-in button in nav */
 .nav-sign-in-btn {
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   background: transparent;
@@ -2585,7 +2722,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .nav-user-name {
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(232,224,204,0.8);
@@ -2623,7 +2760,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
   width: 100%;
   padding: 11px 16px;
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: rgba(232,224,204,0.75);
@@ -2673,7 +2810,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .saved-empty-title {
   font-family: 'Source Code Pro', monospace;
-  font-size: 1.1rem;
+  font-size: 18px;
   font-weight: 600;
   color: var(--navy);
   margin-bottom: 10px;
@@ -2688,7 +2825,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .saved-browse-btn {
   font-family: 'Source Code Pro', monospace;
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   background: var(--navy);
@@ -2715,7 +2852,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .prompt-title {
   font-family: 'Source Code Pro', monospace;
-  font-size: 1.15rem;
+  font-size: 18px;
   font-weight: 600;
   color: var(--navy);
   margin-bottom: 10px;
@@ -2790,7 +2927,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .saved-card-discipline {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2847,7 +2984,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 
 .saved-view-btn {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   background: var(--navy);
@@ -2863,7 +3000,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 
 .saved-remove-btn {
   font-family: 'Source Code Pro', monospace;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   background: transparent;
@@ -3033,7 +3170,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 .review-field-hint {
     display: block;
     font-family: 'Source Code Pro', monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.04em;
     color: var(--muted);
     margin-top: 6px;
@@ -3048,7 +3185,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
     font-weight: 400;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    font-size: 10.5px;
+    font-size: 11px;
 }
 
 .review-radio-group {
@@ -3120,7 +3257,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 
 .landing-eyebrow {
     font-family: 'Source Code Pro', monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: #786000;
@@ -3140,8 +3277,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .landing-h2.light { color: var(--cream); }
 .landing-desc {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.05rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: var(--muted);
     /* max-width: 600px; */
     line-height: 1.7;
@@ -3219,15 +3355,14 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .landing-card-title {
     font-family: 'Source Code Pro', monospace;
-    font-size: 1rem;
+    font-size: 16px;
     font-weight: 600;
     color: var(--navy);
     letter-spacing: 0.06em;
     margin-bottom: 10px;
 }
 .landing-card-body {
-    font-family: 'IM Fell English', serif;
-    font-size: 0.95rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: var(--muted);
     line-height: 1.65;
 }
@@ -3250,7 +3385,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 .landing-step::before {
     content: counter(step-counter, decimal-leading-zero);
     font-family: 'Source Code Pro', monospace;
-    font-size: 2rem;
+    font-size: 32px;
     font-weight: 700;
     color: #7e6500;
     opacity: 0.25;
@@ -3261,15 +3396,14 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .landing-step-title {
     font-family: 'Source Code Pro', monospace;
-    font-size: 0.9rem;
+    font-size: 14px;
     font-weight: 600;
     color: var(--navy);
     letter-spacing: 0.06em;
     margin-bottom: 8px;
 }
 .landing-step-body {
-    font-family: 'IM Fell English', serif;
-    font-size: 0.92rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: var(--muted);
     line-height: 1.6;
 }
@@ -3283,7 +3417,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 .landing-faq-item:last-child { border-bottom: 1.5px solid var(--border); }
 .landing-faq-q {
     font-family: 'Source Code Pro', monospace;
-    font-size: 0.95rem;
+    font-size: 16px;
     font-weight: 600;
     color: var(--navy);
     letter-spacing: 0.04em;
@@ -3305,8 +3439,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 .landing-faq-item.open .landing-faq-q::after { transform: rotate(45deg); }
 .landing-faq-a {
-    font-family: 'IM Fell English', serif;
-    font-size: 0.95rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: var(--muted);
     line-height: 1.65;
     padding-top: 10px;
@@ -3331,7 +3464,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 .landing-stat:last-child { border-right: none; }
 .landing-stat-num {
     font-family: 'Source Code Pro', monospace;
-    font-size: 2rem;
+    font-size: 32px;
     font-weight: 700;
     color: var(--accent);
     display: block;
@@ -3372,7 +3505,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 .landing-hero-inner { max-width: 1200px; position: relative; }
 .landing-hero-eyebrow {
     font-family: 'Source Code Pro', monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--accent);
@@ -3393,8 +3526,7 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
     margin-bottom: 20px;
 }
 .landing-hero-desc {
-    font-family: 'IM Fell English', serif;
-    font-size: 1.12rem;
+    font-family: 'Source Code Pro',monospace;font-size:13px;
     color: rgba(232,224,204,0.78);
     line-height: 1.7;
     margin-bottom: 32px;
@@ -3445,5 +3577,5 @@ a.testimonial-source:hover .testimonial-user { text-decoration: underline; }
 }
 @media (max-width: 480px) {
     .landing-steps { grid-template-columns: 1fr; }
-    .landing-hero-h1 { font-size: 1.7rem; }
+    .landing-hero-h1 { font-size: 28px; }
 }

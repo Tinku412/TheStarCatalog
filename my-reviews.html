@@ -21,7 +21,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
     <link rel="stylesheet" href="/profile.css">
     <link rel="icon" href="/svgviewer-png-output.png" type="image/png">
@@ -30,7 +30,7 @@
 
     <!-- Header -->
     <header class="site-header">
-        <a class="logo-wrap" href="index.html">
+        <a class="logo-wrap" href="/">
             <div class="monogram">
                 <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
                     <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
@@ -45,7 +45,7 @@
             </div>
         </a>
         <nav class="site-nav">
-            <a href="index.html">Browse</a>
+            <a href="/">Browse</a>
             <a href="/blog/">Blog</a>
             <a href="about.html">About</a>
             <a href="faq.html">FAQ</a>
@@ -61,7 +61,7 @@
 
     <!-- Mobile Navigation -->
     <div class="mobile-nav" id="mobileNav">
-        <a href="index.html" class="mobile-nav-item">Browse Directory</a>
+        <a href="/" class="mobile-nav-item">Browse Directory</a>
         <a href="/blog/" class="mobile-nav-item">Blog</a>
         <a href="about.html" class="mobile-nav-item">About</a>
         <a href="faq.html" class="mobile-nav-item">FAQ</a>
@@ -146,7 +146,7 @@
             n.style.cssText = [
                 'position:fixed;bottom:24px;right:24px;z-index:9999',
                 'padding:12px 20px',
-                'font-family:"Source Code Pro",monospace;font-size:11.5px;letter-spacing:.04em',
+                'font-family:"Source Code Pro",monospace;font-size:12px;letter-spacing:.04em',
                 'border-radius:2px;box-shadow:0 4px 18px rgba(0,0,0,.18)',
                 type === 'error'
                     ? 'background:#2a1a1a;color:#e8a8a8;border:1px solid #8b3a3a'
@@ -349,7 +349,7 @@
                 list.innerHTML = `
                     <div class="mr-empty">
                         <p>You haven't written any reviews yet.</p>
-                        <p style="margin-top:10px;"><a href="index.html" style="color:var(--accent);">Browse spellcasters</a> and share your experience with the community.</p>
+                        <p style="margin-top:10px;"><a href="/" style="color:var(--accent);">Browse spellcasters</a> and share your experience with the community.</p>
                     </div>`;
                 return;
             }
@@ -389,7 +389,7 @@
             const list = document.getElementById('mrList');
             list.innerHTML = `
                 <div class="mr-signin-prompt">
-                    <p style="font-family:'IM Fell English',serif;font-size:1.05rem;color:var(--muted);line-height:1.7;">
+                    <p style="font-family:'Source Code Pro',monospace;font-size:16px;color:var(--muted);line-height:1.7;">
                         Sign in to see the reviews you've written.
                     </p>
                     <button class="mr-signin-btn" id="mrSignInBtn">
