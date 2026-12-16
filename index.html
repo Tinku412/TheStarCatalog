@@ -1161,12 +1161,15 @@
             list.innerHTML = viewProfiles.map(function(p) {
                 var starCount = Number(p.review_count) || 0;
                 var hasRating = starCount > 0 && p.average_rating;
+                var testimonialCount = testimonialCounts[p.id] || 0;
                 var saved = (typeof scAuth !== 'undefined') && scAuth.userSaves.has(p.id);
                 var blurb = p.one_liner || [p.professional_identity, p.location].filter(Boolean).join(' · ');
                 var viewsHtml = '<span class="ast-mcard-view-sep" aria-hidden="true">||</span><span class="ast-mcard-views">' + viewLabel(p) + '</span>';
                 var ratingHtml = hasRating
                     ? '<div class="ast-mcard-rating"><span><span class="ast-star">★</span>' + parseFloat(p.average_rating).toFixed(1) + ' (' + starCount + ' review' + (starCount === 1 ? '' : 's') + ')</span>' + viewsHtml + '</div>'
-                    : '<div class="ast-mcard-rating norating"><span>No ratings yet</span>' + viewsHtml + '</div>';
+                    : testimonialCount > 0
+                        ? '<div class="ast-mcard-rating"><span>' + testimonialCount + ' testimonial' + (testimonialCount === 1 ? '' : 's') + '</span>' + viewsHtml + '</div>'
+                        : '<div class="ast-mcard-rating norating"><span>No ratings yet</span>' + viewsHtml + '</div>';
                 return '<div class="ast-mcard" data-pid="' + p.id + '" data-href="' + profileHref(p) + '">' +
                     '<button class="ast-mcard-save' + (saved ? ' saved' : '') + '" data-save="' + p.id + '" title="Save" aria-label="Save">' + ICON_SAVE + '</button>' +
                     (p.profile_picture_url
