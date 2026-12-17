@@ -303,7 +303,7 @@
             <a href="saved.html">Saved</a>
             <span id="navAuthArea" class="nav-auth-area"></span>
         </nav>
-        <a class="nav-cta" href="submit-spellcaster.html" style="text-decoration:none;">Submit Spellcaster</a>
+        <a class="nav-cta" href="submit-spellcaster.html" style="text-decoration:none;">Add a Spellcaster</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
             <span></span>
             <span></span>
@@ -319,7 +319,7 @@
         <a href="faq.html" class="mobile-nav-item">FAQ</a>
         <a href="contact.html" class="mobile-nav-item">Contact</a>
         <a href="saved.html" class="mobile-nav-item">Saved Profiles</a>
-        <a href="submit-spellcaster.html" class="mobile-nav-item">Submit spellcaster</a>
+        <a href="submit-spellcaster.html" class="mobile-nav-item">Add a Spellcaster</a>
     </div>
 
     <!-- Top breadcrumb bar -->
@@ -976,9 +976,6 @@
         }
         document.getElementById('sppContactClose').addEventListener('click', function() {
             document.getElementById('sppContactModal').classList.remove('active');
-        });
-        document.getElementById('sppContactModal').addEventListener('click', function(e) {
-            if (e.target === this) this.classList.remove('active');
         });
         document.getElementById('sppInquiryForm').addEventListener('submit', async function(e) {
             e.preventDefault();

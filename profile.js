@@ -1302,15 +1302,9 @@ function initializeReviewInteractions() {
     // Sign-in modal
     document.getElementById('closeSignIn')?.addEventListener('click', closeSignInModalFn);
     document.getElementById('googleSignInBtn')?.addEventListener('click', handleGoogleSignIn);
-    document.getElementById('signInModal')?.addEventListener('click', e => {
-        if (e.target === e.currentTarget) closeSignInModalFn();
-    });
 
-    // Review modal
+    // Review modal — stay open until the close button is used
     document.getElementById('closeReview')?.addEventListener('click', closeReviewModalFn);
-    document.getElementById('reviewModal')?.addEventListener('click', e => {
-        if (e.target === e.currentTarget) closeReviewModalFn();
-    });
 
     // Sub-star rating interactions
     Object.entries(SUB_RATING_IDS).forEach(([key, groupId]) => {
@@ -1349,20 +1343,11 @@ function initializeReviewInteractions() {
 
     // Update modal
     document.getElementById('closeUpdate')?.addEventListener('click', closeUpdateModal);
-    document.getElementById('updateModal')?.addEventListener('click', e => {
-        if (e.target === e.currentTarget) closeUpdateModal();
-    });
     document.getElementById('updateForm')?.addEventListener('submit', handleUpdateSubmit);
 
     // Close modals on Escape key
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-            closeReviewModalFn();
-            closeSignInModalFn();
-            closeUpdateModal();
-            document.getElementById('contactModal')?.classList.remove('active');
-            document.body.style.overflow = '';
-        }
+        if (e.key === 'Escape') closeSignInModalFn();
     });
 
     // Contact / Inquiry modal — with analytics tracking
@@ -1385,12 +1370,6 @@ function initializeReviewInteractions() {
     document.getElementById('closeContact')?.addEventListener('click', () => {
         document.getElementById('contactModal')?.classList.remove('active');
         document.body.style.overflow = '';
-    });
-    document.getElementById('contactModal')?.addEventListener('click', e => {
-        if (e.target === e.currentTarget) {
-            e.currentTarget.classList.remove('active');
-            document.body.style.overflow = '';
-        }
     });
     document.getElementById('inquiryForm')?.addEventListener('submit', handleContactSubmit);
 

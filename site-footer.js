@@ -244,7 +244,7 @@ window.scBusy = function (on, label) {
                     <li><a href="/contact.html">Contact</a></li>
                     <li><a href="/saved.html">Saved Profiles</a></li>
                     <li><a href="/my-reviews.html">My Reviews</a></li>
-                    <li><a href="/submit-spellcaster.html">Submit a spellcaster</a></li>
+                    <li><a href="/submit-spellcaster.html">Add a Spellcaster</a></li>
                     <li><a href="/log-spellcaster.html">Log a Spellcaster</a></li>
                 </ul>
             </div>
@@ -270,7 +270,7 @@ window.scBusy = function (on, label) {
                 <ul class="footer-links">
                     <li><a href="/index.html">All Spell Casters</a></li>
                     <li><a href="/find-spellcaster.html">Find a Spellcaster</a></li>
-                    <li><a href="/submit-spellcaster.html">Submit a spellcaster</a></li>
+                    <li><a href="/submit-spellcaster.html">Add a Spellcaster</a></li>
                     <li><a href="/log-spellcaster.html">Log a Spellcaster</a></li>
                     <li><a href="/faq.html">FAQ</a></li>
                 </ul>

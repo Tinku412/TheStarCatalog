@@ -149,7 +149,6 @@
             '</div>';
         document.body.appendChild(wrap);
         document.getElementById('testimonialClose').addEventListener('click', close);
-        wrap.addEventListener('click', function (e) { if (e.target === wrap) close(); });
         document.getElementById('testimonialUrl').addEventListener('input', function () {
             var guessed = detectPlatform(this.value);
             var sel = document.getElementById('testimonialPlatform');

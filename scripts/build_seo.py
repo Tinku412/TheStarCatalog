@@ -274,10 +274,20 @@ def feedback_count(p, tcount):
     return int(p.get("review_count") or 0) + tcount
 
 
+def index_feedback(p, tcount):
+    star_count = int(p.get("review_count") or 0)
+    avg = to_float(p.get("average_rating"))
+    bits = []
+    if star_count > 0 and avg:
+        bits.append('<span class="ast-star">\u2605</span><span class="ast-rating-val">%.1f</span> (%d review%s)' % (avg, star_count, "" if star_count == 1 else "s"))
+    if tcount > 0:
+        bits.append("%d testimonial%s" % (tcount, "" if tcount == 1 else "s"))
+    if not bits:
+        return '<span class="ast-td-muted">No ratings yet</span>'
+    return '<span class="ast-feedback">%s</span>' % " \u00b7 ".join(bits)
+
+
 def index_row(p, i, tcount):
-    fc = feedback_count(p, tcount)
-    review_cell = ('<span class="ast-td-muted">%d</span>' % fc) if fc > 0 else \
-        '<button type="button" class="ast-review-btn" data-write-review="%s">Write a Review</button>' % esc(p["id"])
     avatar = ('<img class="ast-avatar" src="%s" alt="%s" loading="lazy">' % (esc(p["profile_picture_url"]), esc(p["professional_name"]))) \
         if p.get("profile_picture_url") else '<div class="ast-avatar-ph">\u2726</div>'
     return (
@@ -287,14 +297,13 @@ def index_row(p, i, tcount):
         '<td><div class="ast-name-cell">' + avatar +
         '<div class="ast-name-txt">' +
         '<div class="ast-name"><a class="ast-name-link" href="%s">%s</a>%s</div>' % (esc(profile_href(p)), esc(p.get("professional_name") or "\u2014"), VERIFIED_SVG if p.get("is_verified") else "") +
-        ('<div class="ast-tagline">%s</div>' % esc(p["one_liner"]) if p.get("one_liner") else "") +
         '<div class="ast-views">%s</div>' % view_label(p) +
         '</div></div></td>' +
         '<td>%s</td>' % ('<span class="ast-chip ast-chip-type">%s</span>' % esc(p["professional_identity"]) if p.get("professional_identity") else '<span class="ast-td-muted">\u2014</span>') +
-        '<td class="ast-td-clip" style="max-width:200px;">%s</td>' % chips(p.get("specialties"), 2) +
+        '<td class="ast-td-specs">%s</td>' % chips(p.get("specialties"), 2) +
         '<td class="ast-td-muted">%s</td>' % esc(p.get("response_time") or "\u2014") +
         '<td class="ast-td-muted">%s</td>' % esc(p.get("minimum_price") or "\u2014") +
-        '<td style="text-align:center;">%s</td>' % review_cell +
+        '<td>%s</td>' % index_feedback(p, tcount) +
         '<td class="ast-actions-cell"><button type="button" class="ast-review-btn" data-contact="%s">Contact</button></td>' % esc(p["id"]) +
         '</tr>'
     )

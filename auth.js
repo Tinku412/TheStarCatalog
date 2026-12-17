@@ -271,7 +271,6 @@ const scAuth = {
                 </div>
             </div>
         `;
-        div.addEventListener('click', e => { if (e.target === div) this.closeSignInModal(); });
         div.querySelector('#authModalClose').addEventListener('click', () => this.closeSignInModal());
         div.querySelector('#authGoogleBtn').addEventListener('click', async () => {
             await this._supabase.auth.signInWithOAuth({

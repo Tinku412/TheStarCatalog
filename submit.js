@@ -98,7 +98,137 @@ async function insertProfileWithUniqueSlug(profileData, baseSlug) {
     throw lastError || new Error('Could not generate a unique profile URL slug.');
 }
 
-document.addEventListener('DOMContentLoaded', function () {
+const SUBMIT_DRAFT_KEY = 'addSpellcasterDraft';
+
+function readSubmitDraft() {
+    try { return JSON.parse(sessionStorage.getItem(SUBMIT_DRAFT_KEY) || 'null'); }
+    catch (e) { return null; }
+}
+
+function dataUrlToFile(item) {
+    const parts = String(item && item.data || '').split(',');
+    if (parts.length < 2) return null;
+    const mime = (parts[0].match(/:(.*?);/) || [])[1] || item.type || 'image/jpeg';
+    const binary = atob(parts[1]);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new File([bytes], item.name || 'image.jpg', { type: mime });
+}
+
+function fileToDataUrl(file, maxBytes) {
+    return new Promise(function (resolve) {
+        if (!file || !file.size || file.size > maxBytes) { resolve(null); return; }
+        const reader = new FileReader();
+        reader.onload = function () { resolve({ name: file.name, type: file.type, data: reader.result }); };
+        reader.onerror = function () { resolve(null); };
+        reader.readAsDataURL(file);
+    });
+}
+
+async function saveSubmitDraft() {
+    const form = document.getElementById('submitForm');
+    const fields = {};
+    new FormData(form).forEach(function (value, key) {
+        if (value instanceof File) return;
+        if (key.slice(-2) === '[]') {
+            fields[key] = fields[key] || [];
+            fields[key].push(value);
+        } else {
+            fields[key] = value;
+        }
+    });
+    const pic = document.getElementById('profilePicInput')?.files?.[0];
+    const reviewFiles = Array.from(document.getElementById('subReviewImages')?.files || []).slice(0, 2);
+    const draft = {
+        fields: fields,
+        specialties: Array.from(document.getElementById('specialtiesSelect')?.selectedOptions || []).map(function (o) { return o.value; }),
+        specialtyCustom: document.getElementById('specialtyCustomTextInput')?.value || '',
+        reviewText: document.getElementById('subReviewText')?.value || '',
+        servicesPurchased: document.getElementById('subServicesPurchased')?.value || '',
+        ratings: window.subReviewRatings || {},
+        profilePic: await fileToDataUrl(pic, 1200000),
+        reviewImages: (await Promise.all(reviewFiles.map(function (file) { return fileToDataUrl(file, 900000); }))).filter(Boolean),
+        publishAfterAuth: true
+    };
+    try {
+        sessionStorage.setItem(SUBMIT_DRAFT_KEY, JSON.stringify(draft));
+        return true;
+    } catch (e) {
+        draft.profilePic = null;
+        draft.reviewImages = [];
+        try {
+            sessionStorage.setItem(SUBMIT_DRAFT_KEY, JSON.stringify(draft));
+            return 'partial';
+        } catch (err) {
+            return false;
+        }
+    }
+}
+
+function restoreSubmitDraft(draft) {
+    const form = document.getElementById('submitForm');
+    if (!form || !draft) return;
+    const fields = draft.fields || {};
+    const radioNames = new Set(Array.from(form.querySelectorAll('input[type="radio"]')).map(function (r) { return r.name; }));
+    Object.keys(fields).forEach(function (key) {
+        if (key.slice(-2) === '[]' || radioNames.has(key)) return;
+        const el = form.elements.namedItem(key);
+        if (!el || el.type === 'file') return;
+        el.value = fields[key] == null ? '' : fields[key];
+    });
+    radioNames.forEach(function (name) {
+        const value = fields[name];
+        if (!value) return;
+        const match = Array.from(form.querySelectorAll('input[name="' + name + '"]')).find(function (r) { return r.value === value; });
+        if (match) match.checked = true;
+    });
+
+    const names = fields['offeringName[]'] || [];
+    const prices = fields['offeringPrice[]'] || [];
+    const rowsWrap = document.getElementById('offeringRows');
+    if (rowsWrap && names.length) {
+        rowsWrap.innerHTML = '';
+        names.forEach(function (name, i) {
+            const row = buildOfferingRow();
+            row.querySelector('input[name="offeringName[]"]').value = name || '';
+            row.querySelector('input[name="offeringPrice[]"]').value = prices[i] || '';
+            rowsWrap.appendChild(row);
+        });
+    }
+
+    if (window.specialtiesSelectInstance && draft.specialties) {
+        window.specialtiesSelectInstance.setValue(draft.specialties, true);
+    }
+    const custom = document.getElementById('specialtyCustomTextInput');
+    if (custom && draft.specialtyCustom) custom.value = draft.specialtyCustom;
+    const customWrap = document.getElementById('specialtyCustomTextWrap');
+    if (customWrap && draft.specialties && draft.specialties.indexOf('Custom / Other') !== -1) customWrap.style.display = 'block';
+
+    const otherWrap = document.getElementById('spellcasterTypeOtherWrap');
+    if (otherWrap) otherWrap.style.display = fields.professionalIdentity === 'Other' ? 'block' : 'none';
+
+    if (typeof window.applySubmissionRatings === 'function') window.applySubmissionRatings(draft.ratings);
+    const reviewText = document.getElementById('subReviewText');
+    if (reviewText) reviewText.value = draft.reviewText || '';
+    const servicesPurchased = document.getElementById('subServicesPurchased');
+    if (servicesPurchased) servicesPurchased.value = draft.servicesPurchased || '';
+
+    if (draft.profilePic && draft.profilePic.data) {
+        window.restoredProfilePicFile = dataUrlToFile(draft.profilePic);
+        const preview = document.getElementById('picPreview');
+        const wrap = document.getElementById('picPreviewWrap');
+        if (preview && wrap) {
+            preview.src = draft.profilePic.data;
+            wrap.hidden = false;
+            window.profilePicCleared = false;
+        }
+    }
+    if (draft.reviewImages && draft.reviewImages.length) {
+        window.restoredReviewFiles = draft.reviewImages.map(dataUrlToFile).filter(Boolean);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', async function () {
     const { createClient } = supabase;
     supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -151,6 +281,21 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
         loadEditMode(editId);
+    }
+
+    if (typeof scAuth !== 'undefined') {
+        try { await scAuth.init(supabaseClient, {}); } catch (e) { console.warn(e); }
+    }
+    const pendingDraft = readSubmitDraft();
+    if (pendingDraft && !editId) {
+        restoreSubmitDraft(pendingDraft);
+        const sessionUser = (typeof scAuth !== 'undefined' && scAuth.currentUser) || null;
+        const authRes = sessionUser ? { data: { user: sessionUser } } : await supabaseClient.auth.getUser();
+        const signedIn = authRes && authRes.data && authRes.data.user;
+        if (pendingDraft.publishAfterAuth && signedIn && form) {
+            sessionStorage.removeItem(SUBMIT_DRAFT_KEY);
+            handleFormSubmit({ preventDefault: function () {}, target: form });
+        }
     }
 });
 
@@ -375,9 +520,30 @@ async function handleFormSubmit(e) {
     e.preventDefault();
 
     const submitBtn  = document.querySelector('.submit-btn');
-    const origText   = submitBtn?.textContent || 'Submit spellcaster';
+    const origText   = submitBtn?.textContent || 'Add a Spellcaster';
     const statusBanner = document.getElementById('submitStatusBanner');
     if (statusBanner) statusBanner.style.display = 'none';
+
+    if (!editProfileId) {
+        const { data: authData } = await supabaseClient.auth.getUser();
+        const signedIn = authData && authData.user;
+        if (!signedIn) {
+            if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Saving…'; }
+            const saved = await saveSubmitDraft();
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origText; }
+            if (!saved) {
+                showSubmitStatusBanner('Please sign in with Google, then submit again. The browser could not keep a copy of this form.', 'error');
+                return;
+            }
+            if (typeof scAuth !== 'undefined') {
+                scAuth.openSignInModal(saved === 'partial'
+                    ? 'Sign in with Google to add this spellcaster. Large images could not be kept, so add those again after you sign in.'
+                    : 'Sign in with Google to add this spellcaster. Your answers stay on this page and are saved after you sign in.');
+            }
+            return;
+        }
+    }
+
     if (submitBtn) { submitBtn.textContent = 'Submitting…'; submitBtn.disabled = true; }
     if (window.scBusy) window.scBusy(true);
 
@@ -424,22 +590,17 @@ async function handleFormSubmit(e) {
         let picUrl = null;
         const picFile = formData.get('profilePic');
         if (picFile && picFile.size > 0) {
-            // New file selected — upload to R2
             picUrl = await r2Upload(picFile, 'profile-pictures');
+        } else if (window.restoredProfilePicFile) {
+            picUrl = await r2Upload(window.restoredProfilePicFile, 'profile-pictures');
         } else if (editProfileId && editCurrentPic && !window.profilePicCleared) {
             picUrl = editCurrentPic;
-        }
-        if (!picUrl) {
-            showSubmitStatusBanner('Please add a profile picture.', 'error');
-            if (submitBtn) { submitBtn.textContent = origText; submitBtn.disabled = false; }
-            if (window.scBusy) window.scBusy(false);
-            return;
         }
 
         // ── Slug (only required for new profiles — kept unchanged on edit) ──────
         const baseSlug = slugFromFormData(formData);
         if (!baseSlug && !editProfileId) {
-            showSubmitStatusBanner('Please enter a Professional / Practice Name so we can create a profile page URL.', 'error');
+            showSubmitStatusBanner('Please enter a spellcaster name so we can create a profile page URL.', 'error');
             if (submitBtn) { submitBtn.textContent = origText; submitBtn.disabled = false; }
             return;
         }
@@ -455,7 +616,10 @@ async function handleFormSubmit(e) {
                 ? Math.round((rated.reduce(function(sum, value) { return sum + value; }, 0) / rated.length) * 10) / 10
                 : null;
             const imageUrls = [];
-            const reviewFiles = Array.from(document.getElementById('subReviewImages')?.files || []).slice(0, 2);
+            let reviewFiles = Array.from(document.getElementById('subReviewImages')?.files || []).slice(0, 2);
+            if (!reviewFiles.length && window.restoredReviewFiles && window.restoredReviewFiles.length) {
+                reviewFiles = window.restoredReviewFiles.slice(0, 2);
+            }
             for (const file of reviewFiles) {
                 if (typeof r2Upload !== 'function') break;
                 try {
@@ -481,21 +645,25 @@ async function handleFormSubmit(e) {
         }
 
         // ── Build data payload ─────────────────────────────────────────────────
+        const personalName = (formData.get('personalName') || '').trim();
+        const practiceName = (formData.get('professionalName') || '').trim();
+        // These columns are NOT NULL in sc_profiles. Empty string is allowed; null is not.
+        const text = function (value) { return String(value || '').trim(); };
         const profileData = {
-            personal_name:         formData.get('personalName')     || null,
-            professional_name:     formData.get('professionalName') || null,
+            personal_name:         personalName,
+            professional_name:     practiceName || personalName,
             profile_picture_url:   picUrl,
-            one_liner:             formData.get('oneLiner')         || null,
-            description:           formData.get('description')      || null,
-            specialties:           specialties                      || null,
-            professional_identity: professionalIdentity             || null,
-            service_type:          formData.get('serviceType')      || null,
-            experience:            formData.get('experience')       || null,
+            one_liner:             text(formData.get('oneLiner')),
+            description:           text(formData.get('description')),
+            specialties:           text(specialties),
+            professional_identity: text(professionalIdentity),
+            service_type:          text(formData.get('serviceType')) || null,
+            experience:            text(formData.get('experience')),
             provides_proof:        formData.get('providesProof')    === 'Yes',
             refund_policy:         formData.get('refund')           === 'Yes',
             provides_complimentary_recast: formData.get('complimentaryRecast') || null,
-            delivery_time:         formData.get('deliveryTime')     || null,
-            minimum_price:         formData.get('priceRange')       || null,
+            delivery_time:         text(formData.get('deliveryTime')),
+            minimum_price:         text(formData.get('priceRange')),
             email:                 formData.get('email')            || null,
             website:               formData.get('website')          || null,
             store_link:            formData.get('storeLink')        || null,
@@ -521,6 +689,7 @@ async function handleFormSubmit(e) {
 
             if (updateErr) throw updateErr;
 
+            sessionStorage.removeItem(SUBMIT_DRAFT_KEY);
             showSubmitStatusBanner('Your changes have been saved successfully.', 'success');
             if (submitBtn) { submitBtn.textContent = '✦ Save Changes'; submitBtn.disabled = false; }
             if (typeof window.resetSubmitWizard === 'function') window.resetSubmitWizard();
@@ -545,6 +714,9 @@ async function handleFormSubmit(e) {
                 }
             }
 
+            sessionStorage.removeItem(SUBMIT_DRAFT_KEY);
+            window.restoredProfilePicFile = null;
+            window.restoredReviewFiles = null;
             showSubmitStatusBanner(
                 pendingReview
                     ? 'Thank you! Your spellcaster and review have been submitted. Both appear on the site after the spellcaster is approved. Sign in later with the same email to find the review under My Reviews.'
