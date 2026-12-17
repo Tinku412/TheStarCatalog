@@ -250,7 +250,7 @@ async function loadEditMode(profileId) {
             typeSelect.value = 'Other';
             setField('professionalIdentityOther', p.professional_identity);
             const wrap = document.getElementById('spellcasterTypeOtherWrap');
-            if (wrap) wrap.style.display = '';
+            if (wrap) wrap.style.display = 'block';
         }
     }
 
@@ -395,7 +395,7 @@ async function handleFormSubmit(e) {
 
         // ── spellcaster type — handle "Other (please specify)" ───────────────
         let professionalIdentity = formData.get('professionalIdentity') || '';
-        if (professionalIdentity === 'Other (please specify)') {
+        if (professionalIdentity === 'Other') {
             professionalIdentity = (formData.get('professionalIdentityOther') || '').trim() || 'Other';
         }
 

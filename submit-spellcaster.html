@@ -389,7 +389,7 @@
                         </div>
                         <div class="form-grid two-columns">
                             <label class="form-label">
-                                <span class="label-text">Personal Name</span>
+                                <span class="label-text">Spellcaster Name</span>
                                 <input type="text" name="personalName" placeholder="e.g. Sarah Johnson">
                             </label>
                             <label class="form-label">
@@ -941,6 +941,12 @@
     <script src="submit.js"></script>
 
     <script>
+        (function () {
+            var preset = new URLSearchParams(window.location.search).get('name');
+            var nameInput = document.querySelector('input[name="professionalName"]');
+            if (preset && nameInput && !nameInput.value) nameInput.value = preset;
+        })();
+
         // Mobile menu
         (function() {
             var btn = document.getElementById('mobileMenuBtn');
@@ -963,7 +969,7 @@
         // spellcaster Type | show/hide "Other" text input
         document.getElementById('professionalIdentitySelect')?.addEventListener('change', function () {
             const wrap = document.getElementById('spellcasterTypeOtherWrap');
-            if (wrap) wrap.style.display = this.value === 'Other' ? '' : 'none';
+            if (wrap) wrap.style.display = this.value === 'Other' ? 'block' : 'none';
         });
 
         // Tom Select for specialties
@@ -974,7 +980,7 @@
             closeAfterSelect: false,
             onItemAdd: function(value) {
                 if (value === 'Custom / Other') {
-                    document.getElementById('specialtyCustomTextWrap').style.display = '';
+                    document.getElementById('specialtyCustomTextWrap').style.display = 'block';
                 }
             },
             onItemRemove: function(value) {
@@ -1091,6 +1097,7 @@
                 if (typeSelect && typeSelect.value === 'Other') {
                     var otherInput = document.querySelector('input[name="professionalIdentityOther"]');
                     var otherWrap  = otherInput && otherInput.closest('.other-input-wrap');
+                    if (otherWrap) otherWrap.style.display = 'block';
                     if (!otherInput || !otherInput.value.trim()) {
                         if (otherInput && otherInput.closest('.form-label')) {
                             showFieldError(otherInput.closest('.form-label'), 'Please describe the practice type.');

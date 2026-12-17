@@ -104,7 +104,7 @@ window.scBindImagePicker = function (input, previewEl, max) {
     };
 };
 
-window.scBusy = function (on) {
+window.scBusy = function (on, label) {
     var el = document.getElementById('scBusy');
     if (!el) {
         el = document.createElement('div');
@@ -113,9 +113,11 @@ window.scBusy = function (on) {
         el.hidden = true;
         el.setAttribute('role', 'status');
         el.setAttribute('aria-live', 'polite');
-        el.innerHTML = '<div class="sc-busy-spinner" aria-hidden="true"></div><span class="sc-busy-label">Please wait</span>';
+        el.innerHTML = '<div class="sc-busy-spinner" aria-hidden="true"></div><span class="sc-busy-label">Processing</span>';
         document.body.appendChild(el);
     }
+    var text = el.querySelector('.sc-busy-label');
+    if (text) text.textContent = label || 'Processing';
     el.hidden = !on;
 };
 
@@ -243,6 +245,7 @@ window.scBusy = function (on) {
                     <li><a href="/saved.html">Saved Profiles</a></li>
                     <li><a href="/my-reviews.html">My Reviews</a></li>
                     <li><a href="/submit-spellcaster.html">Submit a spellcaster</a></li>
+                    <li><a href="/log-spellcaster.html">Log a Spellcaster</a></li>
                 </ul>
             </div>
             <div class="footer-col">
@@ -268,6 +271,7 @@ window.scBusy = function (on) {
                     <li><a href="/index.html">All Spell Casters</a></li>
                     <li><a href="/find-spellcaster.html">Find a Spellcaster</a></li>
                     <li><a href="/submit-spellcaster.html">Submit a spellcaster</a></li>
+                    <li><a href="/log-spellcaster.html">Log a Spellcaster</a></li>
                     <li><a href="/faq.html">FAQ</a></li>
                 </ul>
             </div>

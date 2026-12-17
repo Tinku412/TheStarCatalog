@@ -56,6 +56,7 @@ STATIC_PAGES = [  # (path, file)  — public pages that belong in the sitemap
     ("/contact.html", "contact.html"),
     ("/find-spellcaster.html", "find-spellcaster.html"),
     ("/submit-spellcaster.html", "submit-spellcaster.html"),
+    ("/log-spellcaster.html", "log-spellcaster.html"),
     ("/terms.html", "terms.html"),
     ("/privacy-policy.html", "privacy-policy.html"),
     ("/disclaimer.html", "disclaimer.html"),

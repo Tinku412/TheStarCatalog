@@ -345,6 +345,7 @@
         // ── Render reviews list ───────────────────────────────────
         function renderList(reviews, profilesMap) {
             const list = document.getElementById('mrList');
+            list.innerHTML = '';
             if (!reviews.length) {
                 list.innerHTML = `
                     <div class="mr-empty">
@@ -410,51 +411,108 @@
             });
         }
 
+        const REVIEW_COLUMNS = 'id, profile_id, reviewer_id, reviewer_name, reviewer_avatar, rating, rating_communication, rating_accuracy, rating_value, review_text, services_purchased, hire_again, result_time, purchase_date, image_urls, review_update, review_updated_at, created_at';
+        let reviewsLoadedFor = null;
+        let showedSignIn = false;
+
+        function accountNames(user) {
+            const names = [];
+            const full = (user.user_metadata && user.user_metadata.full_name) || '';
+            const local = user.email ? user.email.split('@')[0] : '';
+            if (full) names.push(full);
+            if (local && names.indexOf(local) === -1) names.push(local);
+            return names;
+        }
+
+        async function loadMyReviews(user) {
+            if (!user || reviewsLoadedFor === user.id) return;
+            reviewsLoadedFor = user.id;
+            currentUser = user;
+            if (window.scBusy) window.scBusy(true, 'Processing');
+            try {
+                try { await sc.rpc('sc_claim_guest_reviews'); } catch (_) {}
+
+                const owned = await sc
+                    .from('sc_reviews')
+                    .select(REVIEW_COLUMNS)
+                    .eq('reviewer_id', user.id)
+                    .order('created_at', { ascending: false });
+                if (owned.error) throw owned.error;
+
+                // Reviews logged before they were tied to the account (reviewer_id left empty).
+                const names = accountNames(user);
+                let unclaimed = { data: [] };
+                if (names.length) {
+                    unclaimed = await sc
+                        .from('sc_reviews')
+                        .select(REVIEW_COLUMNS)
+                        .is('reviewer_id', null)
+                        .in('reviewer_name', names);
+                    if (unclaimed.error) unclaimed = { data: [] };
+                }
+
+                const byId = {};
+                (owned.data || []).concat(unclaimed.data || []).forEach(function (row) {
+                    byId[row.id] = row;
+                });
+                const reviews = Object.keys(byId).map(function (id) { return byId[id]; });
+                reviews.sort(function (a, b) {
+                    return String(b.created_at || '').localeCompare(String(a.created_at || ''));
+                });
+
+                if (!reviews.length) {
+                    renderList([], {});
+                    return;
+                }
+
+                const profileIds = [...new Set(reviews.map(r => r.profile_id).filter(Boolean))];
+                const { data: profiles } = await sc
+                    .from('sc_profiles')
+                    .select('id, professional_name, personal_name, slug')
+                    .in('id', profileIds);
+
+                const profilesMap = {};
+                (profiles || []).forEach(p => { profilesMap[p.id] = p; });
+                renderList(reviews, profilesMap);
+            } catch (err) {
+                console.error('My reviews load error:', err);
+                reviewsLoadedFor = null;
+                document.getElementById('mrList').innerHTML = '<div class="mr-empty"><p>Could not load your reviews. Refresh and try again.</p></div>';
+            } finally {
+                if (window.scBusy) window.scBusy(false);
+            }
+        }
+
         // ── Main init ─────────────────────────────────────────────
-        document.addEventListener('DOMContentLoaded', async function() {
-            // Auth init (for nav area + sign-in state)
+        async function startMyReviews() {
+            if (window.scBusy) window.scBusy(true, 'Processing');
             try {
                 if (typeof scAuth !== 'undefined') {
-                    scAuth.init(sc, {}).catch(function(){});
+                    await scAuth.init(sc, {
+                        onSignIn: function (user) { if (showedSignIn) loadMyReviews(user); }
+                    });
                 }
-            } catch(_) {}
 
-            const { data: { user } } = await sc.auth.getUser();
-            currentUser = user;
+                const sessionUser = (typeof scAuth !== 'undefined' && scAuth.currentUser) || null;
+                const authRes = sessionUser ? { data: { user: sessionUser } } : await sc.auth.getUser();
+                const user = authRes && authRes.data ? authRes.data.user : null;
 
-            if (!user) {
-                showSignInPrompt();
-                return;
+                if (!user) {
+                    if (window.scBusy) window.scBusy(false);
+                    showedSignIn = true;
+                    showSignInPrompt();
+                    return;
+                }
+
+                await loadMyReviews(user);
+            } catch (err) {
+                console.error('My reviews start error:', err);
+                if (window.scBusy) window.scBusy(false);
+                document.getElementById('mrList').innerHTML = '<div class="mr-empty"><p>Could not load your reviews. Refresh and try again.</p></div>';
             }
-
-            try {
-                await sc.rpc('sc_claim_guest_reviews');
-            } catch (_) {}
-
-            // Fetch all reviews by this user, newest first
-            const { data: reviews, error } = await sc
-                .from('sc_reviews')
-                .select('id, profile_id, reviewer_name, reviewer_avatar, rating, rating_communication, rating_accuracy, rating_value, review_text, services_purchased, hire_again, result_time, purchase_date, image_urls, review_update, review_updated_at, created_at')
-                .eq('reviewer_id', user.id)
-                .order('created_at', { ascending: false });
-
-            if (error || !reviews || !reviews.length) {
-                renderList([], {});
-                return;
-            }
-
-            // Batch-fetch associated profiles
-            const profileIds = [...new Set(reviews.map(r => r.profile_id))];
-            const { data: profiles } = await sc
-                .from('sc_profiles')
-                .select('id, professional_name, personal_name, slug')
-                .in('id', profileIds);
-
-            const profilesMap = {};
-            (profiles || []).forEach(p => { profilesMap[p.id] = p; });
-
-            renderList(reviews, profilesMap);
-        });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startMyReviews);
+        else startMyReviews();
 
         // ── Mobile menu ───────────────────────────────────────────
         (function() {

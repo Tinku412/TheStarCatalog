@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6Y2WCMPHF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R6Y2WCMPHF');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Log a Spellcaster: Find a Listing and Write a Review | Witch Weekly</title>
+    <meta name="description" content="Search Witch Weekly for a spellcaster you worked with and log a review. If they are not listed yet, add them and then write the review.">
+    <link rel="canonical" href="https://witchweekly.com/log-spellcaster.html">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Witch Weekly">
+    <meta property="og:title" content="Log a Spellcaster | Witch Weekly">
+    <meta property="og:description" content="Search for a spellcaster you worked with and log a review on their listing.">
+    <meta property="og:url" content="https://witchweekly.com/log-spellcaster.html">
+    <meta property="og:image" content="https://witchweekly.com/svgviewer-png-output.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Log a Spellcaster | Witch Weekly">
+    <meta name="twitter:description" content="Search for a spellcaster you worked with and log a review on their listing.">
+    <meta name="theme-color" content="#1b2d3e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="svgviewer-png-output.png" type="image/png" />
+    <style>
+        .log-main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 48px 20px 80px;
+            font-family: 'Source Code Pro', monospace;
+            color: var(--navy);
+        }
+        .log-main h1 {
+            margin: 0;
+            text-align: center;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .log-lead {
+            margin: 14px auto 0;
+            max-width: 420px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+        .log-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 22px 0 18px;
+        }
+        .log-tab {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 16px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            color: var(--navy);
+            cursor: pointer;
+        }
+        .log-tab + .log-tab { margin-left: -1px; }
+        .log-tab.is-active { background: var(--navy); color: var(--cream); }
+        .log-tab:disabled { color: var(--muted); cursor: default; }
+        .log-card {
+            border: 1px solid var(--border);
+            background: #fffdf6;
+            padding: 16px 16px 14px;
+        }
+        .log-card label,
+        .log-field-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .log-field-label span {
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 11px;
+        }
+        #logQuery, .log-input, .log-select, .log-text {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--navy);
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+        }
+        #logQuery::placeholder, .log-text::placeholder { color: #9aa6b0; }
+        .log-note {
+            margin: 12px 0 0;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+        .log-results { margin: 12px -16px -14px; border-top: 1px solid var(--border); }
+        .log-row, .log-add {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            padding: 12px 16px;
+            border: 0;
+            border-bottom: 1px solid #e4e0cc;
+            background: transparent;
+            color: inherit;
+            font-family: inherit;
+            cursor: pointer;
+        }
+        .log-row:hover, .log-add:hover { background: #f7f4e4; }
+        .log-row:last-child, .log-add { border-bottom: 0; }
+        .log-avatar {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--navy);
+            color: var(--cream);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .log-avatar.add { background: #1f7a45; font-size: 20px; line-height: 1; }
+        .log-row-name { font-size: 14px; font-weight: 700; }
+        .log-row-meta { margin-top: 2px; font-size: 12px; color: var(--muted); }
+        .log-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .log-tag {
+            font-size: 11px;
+            padding: 2px 8px;
+            border: 1px solid #d9d3b8;
+            background: #f3f0df;
+            border-radius: 2px;
+        }
+        .log-add-title { color: #1f7a45; font-size: 14px; font-weight: 700; }
+        .log-add-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
+        .log-empty { padding: 14px 16px; font-size: 13px; color: var(--muted); border-bottom: 1px solid #e4e0cc; }
+        .log-picked {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #e4e0cc;
+        }
+        .log-picked-name { font-size: 15px; font-weight: 700; }
+        .log-picked-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+        .log-rate {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px dotted #d5d0ba;
+            font-size: 13px;
+        }
+        .log-stars { display: flex; gap: 2px; }
+        .log-stars .star-btn {
+            font-size: 18px;
+            padding: 0 2px;
+            color: #c8c3a4;
+        }
+        .log-stars .star-btn.lit { color: #c9a227; }
+        .log-overall-val { color: var(--muted); font-weight: 700; }
+        .log-overall-val.has-score { color: var(--navy); }
+        .log-block { margin-top: 16px; }
+        .log-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .log-hire { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+        .log-hire button {
+            font-family: inherit;
+            font-size: 13px;
+            padding: 10px 8px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            color: var(--navy);
+            cursor: pointer;
+            margin-left: -1px;
+        }
+        .log-hire button:first-child { margin-left: 0; }
+        .log-hire button.is-on { background: var(--navy); color: var(--cream); }
+        .log-text { min-height: 110px; resize: vertical; }
+        .log-actions { display: flex; gap: 10px; margin-top: 16px; }
+        .log-publish, .log-back {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 12px 18px;
+            cursor: pointer;
+        }
+        .log-publish { background: #9ec3ae; color: var(--navy); border: 1px solid #7eaa92; }
+        .log-publish:disabled { opacity: 0.6; cursor: default; }
+        .log-back { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+        .log-foot { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+        .log-file { font-family: inherit; font-size: 12px; }
+        .log-previews { display: flex; gap: 8px; margin-top: 8px; }
+        .log-previews img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--border); }
+        .log-status {
+            margin: 0 0 14px;
+            padding: 10px 12px;
+            border: 1px solid #7eaa92;
+            background: #eef6f1;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .log-status a { color: var(--navy); font-weight: 700; text-decoration: underline; }
+        @media (max-width: 640px) {
+            .log-main h1 { font-size: 22px; }
+            .log-split { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo-wrap" href="/">
+            <div class="monogram">
+                <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+                    <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
+                    <circle cx="13" cy="13" r="3" fill="none" stroke="#c9b97a" stroke-width="1"/>
+                    <line x1="11.5" y1="13" x2="14.5" y2="13" stroke="#c9b97a" stroke-width="1"/>
+                    <line x1="13" y1="11.5" x2="13" y2="14.5" stroke="#c9b97a" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-main">Witch Weekly</span>
+                <span class="logo-sub">Est. MMXXVI — Seeker's Guide</span>
+            </div>
+        </a>
+        <nav class="site-nav">
+            <a href="/">Browse</a>
+            <a href="/blog/">Blog</a>
+            <a href="log-spellcaster.html" class="nav-active">Log Spellcaster</a>
+            <a href="about.html">About</a>
+            <span id="navAuthArea" class="nav-auth-area"></span>
+        </nav>
+        <a class="nav-cta" href="submit-spellcaster.html" style="text-decoration:none;">Submit Spellcaster</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/" class="mobile-nav-item">Browse Directory</a>
+        <a href="/blog/" class="mobile-nav-item">Blog</a>
+        <a href="log-spellcaster.html" class="mobile-nav-item">Log Spellcaster</a>
+        <a href="about.html" class="mobile-nav-item">About</a>
+        <a href="submit-spellcaster.html" class="mobile-nav-item">Submit Spellcaster</a>
+    </div>
+
+    <main class="log-main">
+        <h1>Log a Spellcaster</h1>
+        <p class="log-lead">Search for who you worked with. If they’re not listed yet, add them with a contact link, then write your review.</p>
+
+        <div class="log-tabs" role="tablist">
+            <button type="button" class="log-tab is-active" id="tabFind" role="tab" aria-selected="true" aria-controls="findPanel">Find</button>
+            <button type="button" class="log-tab" id="tabReview" role="tab" aria-selected="false" aria-controls="reviewPanel" disabled>Review</button>
+        </div>
+
+        <p class="log-status" id="logStatus" hidden></p>
+
+        <section id="findPanel">
+            <div class="log-card">
+                <label for="logQuery">Spellcaster name or specialty</label>
+                <input id="logQuery" type="search" placeholder="Start typing a name..." autocomplete="off" enterkeyhint="search">
+                <div class="log-results" id="logResults" hidden></div>
+                <p class="log-note" id="logNoteInside">Every review is tied to one listing, so check the list before adding someone new.</p>
+            </div>
+            <p class="log-note" id="logNoteOutside" hidden>Every review is tied to one listing, so check the list before adding someone new.</p>
+        </section>
+
+        <section id="reviewPanel" hidden>
+            <div class="log-card">
+                <div class="log-picked" id="logPicked"></div>
+
+                <div class="log-rate">
+                    <span>Communication</span>
+                    <div class="log-stars sub-star-input" id="logStarCommunication" data-key="communication" role="group" aria-label="Communication rating"></div>
+                </div>
+                <div class="log-rate">
+                    <span>Accuracy</span>
+                    <div class="log-stars sub-star-input" id="logStarAccuracy" data-key="accuracy" role="group" aria-label="Accuracy rating"></div>
+                </div>
+                <div class="log-rate">
+                    <span>Value for money</span>
+                    <div class="log-stars sub-star-input" id="logStarValue" data-key="value" role="group" aria-label="Value for money rating"></div>
+                </div>
+                <div class="log-rate">
+                    <span>Overall</span>
+                    <span class="log-overall-val" id="logOverall">– / 5</span>
+                </div>
+
+                <div class="log-block">
+                    <label class="log-field-label" for="logServices">Services you bought <span>comma-separated</span></label>
+                    <input class="log-input" id="logServices" type="text" placeholder="e.g. Reconciliation ritual, tarot reading" autocomplete="off">
+                </div>
+
+                <div class="log-split log-block">
+                    <div>
+                        <label class="log-field-label" for="logWhen">When</label>
+                        <select class="log-select" id="logWhen">
+                            <option value="">Choose</option>
+                            <option value="&lt; 1 week ago">&lt; 1 week ago</option>
+                            <option value="&lt; 1 month ago">&lt; 1 month ago</option>
+                            <option value="2–3 months ago">2–3 months ago</option>
+                            <option value="3–6 months ago">3–6 months ago</option>
+                            <option value="&gt; 6 months ago">&gt; 6 months ago</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="log-field-label" for="logResult">How long did results take?</label>
+                        <select class="log-select" id="logResult">
+                            <option value="">Choose</option>
+                            <option value="1 month">1 month</option>
+                            <option value="1–3 months">1–3 months</option>
+                            <option value="3–6 months">3–6 months</option>
+                            <option value="Still waiting">Still waiting</option>
+                            <option value="N/A - I only got a reading">N/A - I only got a reading</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="log-block">
+                    <div class="log-field-label">Would you hire again?</div>
+                    <div class="log-hire" id="logHire" role="group" aria-label="Would you hire again?">
+                        <button type="button" data-value="Yes">Yes</button>
+                        <button type="button" data-value="Maybe">Maybe</button>
+                        <button type="button" data-value="No">No</button>
+                    </div>
+                </div>
+
+                <div class="log-block">
+                    <label class="log-field-label" for="logText">Your review</label>
+                    <textarea class="log-text" id="logText" placeholder="What did you ask for, how did they communicate, and what happened?"></textarea>
+                </div>
+
+                <div class="log-block">
+                    <label class="log-field-label" for="logImages">Proof / screenshots <span>optional, max 2</span></label>
+                    <input class="log-file" id="logImages" type="file" accept="image/*" multiple>
+                    <div class="log-previews" id="logPreviews"></div>
+                </div>
+
+                <div class="log-actions">
+                    <button type="button" class="log-publish" id="logPublish">Publish review</button>
+                    <button type="button" class="log-back" id="logBack">Back</button>
+                </div>
+                <p class="log-foot">Rate all three scores and write at least 40 characters. Reviews with specific details are the most useful.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="siteFooter" role="contentinfo"></footer>
+    <script src="site-footer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth.js"></script>
+    <script src="r2-upload.js"></script>
+    <script src="log-spellcaster.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var btn = document.getElementById('mobileMenuBtn');
+            var nav = document.getElementById('mobileNav');
+            if (!btn || !nav) return;
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                btn.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+            document.addEventListener('click', function (e) {
+                if (nav.classList.contains('active') && !nav.contains(e.target) && !btn.contains(e.target)) {
+                    btn.classList.remove('active');
+                    nav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
