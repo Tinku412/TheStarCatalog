@@ -916,12 +916,11 @@
     <!-- About the directory (static copy for readers and search engines) -->
     <section class="home-seo" aria-labelledby="homeSeoTitle">
         <div class="home-seo-inner">
-            <h2 id="homeSeoTitle">An independent spell caster directory</h2>
+            <h2 id="homeSeoTitle">An independent spell caster review directory</h2>
             <p>Witch Weekly is a community-run directory of spell casters, tarot readers, root workers and other spiritual practitioners. Every listing shows what the practitioner offers, what they charge to start, how quickly they usually reply and what past clients said about the work. We are not affiliated with any spell caster, so the reviews here are not written by the people being reviewed.</p>
             <p>The table above is sorted by newest listing first. You can search by name or specialty, filter by type or response time, and re-sort by rating, review count or price. Open any row to see a short summary, or visit the full profile for services, prices and every review.</p>
 
-            <h2>Browse spell casters by what you need</h2>
-            <p>Most people come to the directory with one specific situation in mind. Each page below collects the practitioners who list that specialty, along with a plain-language guide to what that kind of work involves and what to ask before you pay.</p>
+            <h2>Browse spell casters by what you need</h2>            
             <div class="home-cat-grid">
                 <a class="home-cat-tile" href="/love-spell-casters.html"><span class="home-cat-label">Love Spell Casters</span><span class="home-cat-sub">Attraction, commitment and relationship work</span></a>
                 <a class="home-cat-tile" href="/money-spell-casters.html"><span class="home-cat-label">Money Spell Casters</span><span class="home-cat-sub">Prosperity, work and business luck</span></a>
@@ -959,11 +958,11 @@
             <h3>How much does a spell caster cost?</h3>
             <p>Prices vary a lot. Simple one-off workings often start at a modest fee, while ongoing or complex work can cost several hundred dollars. Each profile lists the practitioner's starting price and a services table, so you can compare before you get in touch.</p>
             <h3>Can a spell caster guarantee results?</h3>
-            <p>No. Spellwork is a spiritual practice and outcomes depend on many things outside anyone's control. Treat any absolute guarantee as a warning sign, and look for practitioners who explain their process, set realistic expectations and offer clear terms.</p>
+            <p>Spellwork is a spiritual practice and outcomes depend on many things outside anyone's control. Treat any absolute guarantee as a warning sign, and look for practitioners who explain their process, set realistic expectations and offer clear terms.</p>
             <h3>How do I get my own listing on the directory?</h3>
             <p>Use the Add a Spellcaster page to add your profile for free. A name and one contact link are enough. Add more detail if you have it. New listings are checked for spam and duplicates before they go live.</p>
 
-            <p class="home-note">Witch Weekly is operated by Challa Technologies. Listings and reviews reflect the opinions of individual users and are not endorsements. Please read the <a href="/terms.html">terms of service</a> and <a href="/privacy-policy.html">privacy policy</a>.</p>
+            <!-- <p class="home-note">Witch Weekly is operated by Challa Technologies. Listings and reviews reflect the opinions of individual users and are not endorsements. Please read the <a href="/terms.html">terms of service</a> and <a href="/privacy-policy.html">privacy policy</a>.</p> -->
         </div>
     </section>
     <script type="application/ld+json">
@@ -1393,7 +1392,7 @@
                 }
                 var reviewCell = feedbackBits.length
                     ? '<span class="ast-feedback">' + feedbackBits.join(' · ') + '</span>'
-                    : '<span class="ast-td-muted">No ratings yet</span>';
+                    : '<button type="button" class="ast-review-btn" data-write-review="' + p.id + '">Write a Review</button>';
                 return '<tr data-pid="' + p.id + '">' +
                     '<td class="ast-td-num">' + (i + 1) + '</td>' +
                     '<td><button class="ast-save-btn' + (saved ? ' saved' : '') + '" data-save="' + p.id + '" title="Save" aria-label="Save">' + ICON_SAVE + '</button></td>' +

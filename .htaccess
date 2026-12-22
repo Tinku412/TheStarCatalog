@@ -31,6 +31,7 @@
     RewriteRule ^career-spell-casters\.html$ /road-opener-spell-casters.html [R=301,L,NC]
     RewriteRule ^cord-cutting-spell-casters\.html$ /cord-cutting-spellcasters.html [R=301,L,NC]
     RewriteRule ^spellcaster-profile\.html$ / [R=301,L,NC]
+    RewriteRule ^log-spellcaster\.html$ /log-review.html [R=301,L,NC]
 
     # /profile.html?slug=abc  ->  /spellcasters/abc
     RewriteCond %{THE_REQUEST} \s/profile\.html\?slug=([a-z0-9-]+)[\s&] [NC]

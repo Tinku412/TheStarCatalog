@@ -56,7 +56,7 @@ STATIC_PAGES = [  # (path, file)  — public pages that belong in the sitemap
     ("/contact.html", "contact.html"),
     ("/find-spellcaster.html", "find-spellcaster.html"),
     ("/submit-spellcaster.html", "submit-spellcaster.html"),
-    ("/log-spellcaster.html", "log-spellcaster.html"),
+    ("/log-review.html", "log-review.html"),
     ("/terms.html", "terms.html"),
     ("/privacy-policy.html", "privacy-policy.html"),
     ("/disclaimer.html", "disclaimer.html"),
@@ -283,7 +283,7 @@ def index_feedback(p, tcount):
     if tcount > 0:
         bits.append("%d testimonial%s" % (tcount, "" if tcount == 1 else "s"))
     if not bits:
-        return '<span class="ast-td-muted">No ratings yet</span>'
+        return '<button type="button" class="ast-review-btn" data-write-review="%s">Write a Review</button>' % esc(p["id"])
     return '<span class="ast-feedback">%s</span>' % " \u00b7 ".join(bits)
 
 

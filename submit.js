@@ -628,9 +628,11 @@ async function handleFormSubmit(e) {
                     console.warn('Submission review image upload failed:', uploadErr);
                 }
             }
+            const { data: reviewAuth } = await supabaseClient.auth.getUser();
+            const reviewUser = reviewAuth && reviewAuth.user;
             pendingReview = {
-                reviewer_name: (document.getElementById('subReviewerName')?.value || '').trim() || null,
-                reviewer_email: (document.getElementById('subReviewerEmail')?.value || '').trim().toLowerCase() || null,
+                reviewer_name: (reviewUser && ((reviewUser.user_metadata && reviewUser.user_metadata.full_name) || (reviewUser.email || '').split('@')[0])) || 'Anonymous',
+                reviewer_email: (reviewUser && reviewUser.email) ? String(reviewUser.email).trim().toLowerCase() : null,
                 rating,
                 rating_communication: ratings.communication || null,
                 rating_accuracy: ratings.accuracy || null,

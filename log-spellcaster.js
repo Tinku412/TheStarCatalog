@@ -1,4 +1,4 @@
-// Log a Spellcaster — search a listing and publish a review on the page.
+// Log a review — search a listing and publish a review on the page.
 (function () {
     'use strict';
 
@@ -233,7 +233,7 @@
         html += '<a class="log-add" href="submit-spellcaster.html?name=' + encodeURIComponent(q) + '">' +
             '<span class="log-avatar add">+</span><span>' +
             '<span class="log-add-title">Can’t find them? Add “' + esc(q) + '”</span>' +
-            '<span class="log-add-sub">You’ll add a contact link, then write your review.</span></span></a>';
+            '<span class="log-add-sub"></span></span></a>';
 
         box.innerHTML = html;
         box.hidden = false;

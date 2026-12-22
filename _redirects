@@ -15,6 +15,7 @@ https://www.witchweekly.com/*  https://witchweekly.com/:splat  301!
 /spellcaster-profile.html       /                                  301!
 /career-spell-casters.html      /road-opener-spell-casters.html    301!
 /cord-cutting-spell-casters.html /cord-cutting-spellcasters.html   301!
+/log-spellcaster.html           /log-review.html                   301!
 
 # ── Blog posts live at extensionless URLs ─────────────────────────────
 /blog/how-to-find-legit-spell-casters.html  /blog/how-to-find-legit-spell-casters  301!

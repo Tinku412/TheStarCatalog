@@ -791,17 +791,6 @@
                             If you have already worked with this spellcaster, leave a review now. You can skip this step. The review is published only after the spellcaster is approved.
                         </p>
 
-                        <div class="form-grid two-columns">
-                            <label class="form-label">
-                                <span class="label-text">Your Name</span>
-                                <input type="text" id="subReviewerName" name="subReviewerName" placeholder="Name shown on the review" autocomplete="name">
-                            </label>
-                            <label class="form-label">
-                                <span class="label-text">Your Email</span>
-                                <input type="email" id="subReviewerEmail" name="subReviewerEmail" placeholder="you@example.com" autocomplete="email">
-                            </label>
-                        </div>
-
                         <div>
                             <label class="review-label">Rate Your Experience</label>
                             <div class="sub-ratings-group">
@@ -1104,13 +1093,11 @@
 
             function submissionReviewStarted() {
                 var text = (document.getElementById('subReviewText')?.value || '').trim();
-                var name = (document.getElementById('subReviewerName')?.value || '').trim();
-                var email = (document.getElementById('subReviewerEmail')?.value || '').trim();
                 var services = (document.getElementById('subServicesPurchased')?.value || '').trim();
                 var files = document.getElementById('subReviewImages')?.files?.length || 0;
                 var radios = document.querySelector('input[name="subHireAgain"]:checked, input[name="subResultTime"]:checked, input[name="subPurchaseDate"]:checked');
                 var stars = Object.values(window.subReviewRatings).some(function(v) { return v > 0; });
-                return !!(text || name || email || services || files || radios || stars);
+                return !!(text || services || files || radios || stars);
             }
             window.submissionReviewStarted = submissionReviewStarted;
 
