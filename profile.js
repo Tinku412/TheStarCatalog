@@ -1340,7 +1340,7 @@ function ensureAskForReviewUi() {
             '<div class="modal">' +
                 '<div class="modal-header">' +
                     '<div class="modal-title" id="askReviewTitle">Ask for Review</div>' +
-                    '<div class="modal-subtitle">Share this link so clients can leave a review for this spellcaster.</div>' +
+                    '<div class="modal-subtitle">Share this link to ask for a review.</div>' +
                     '<button class="modal-close" id="closeAskReview" aria-label="Close">×</button>' +
                 '</div>' +
                 '<div class="modal-body">' +

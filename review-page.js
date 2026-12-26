@@ -216,7 +216,7 @@
         }
         var text = document.getElementById('rvText').value.trim();
         if (text.length < 40) {
-            notify('Write at least 40 characters so the review is useful to the next person.', 'error');
+            notify('Please write at least 40 characters so the review is useful to others.', 'error');
             return;
         }
 
