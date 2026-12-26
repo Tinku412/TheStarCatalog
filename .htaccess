@@ -45,6 +45,7 @@
     RewriteCond %{THE_REQUEST} \s/spellcasters/([a-z0-9-]+)\.html[\s?] [NC]
     RewriteRule ^spellcasters/([a-z0-9-]+)\.html$ /spellcasters/$1 [R=301,L,NC]
     RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/$ /spellcasters/$1 [R=301,L,NC]
+    RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/review/$ /spellcasters/$1/review [R=301,L,NC]
 
     # ── 3. Leave real files and folders alone ──────────────────────────
     RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -55,7 +56,11 @@
     RewriteRule ^blog/how-to-find-legit-spell-casters/?$ /blog/how-to-find-legit-spell-casters.html [L,NC]
     RewriteRule ^blog/best-love-spell-caster-online/?$ /blog/best-love-spell-caster-online.html [L,NC]
 
-    # ── 5. Practitioner profile URLs ───────────────────────────────────
+    # ── 5. Practitioner review pages and profile URLs ──────────────────
+    # One shared template: /spellcasters/la-bruja-next-door/review
+    RewriteRule ^spellcasters/([a-z0-9][a-z0-9-]*)/review$ /review.html?slug=$1 [L,QSA,NC]
+
+    # ── 6. Practitioner profile URLs ───────────────────────────────────
     # Pre-rendered page (written by scripts/build_seo.py) when it exists:
     #   /spellcasters/la-bruja-next-door -> /spellcasters/la-bruja-next-door.html
     RewriteCond %{DOCUMENT_ROOT}/spellcasters/$1.html -f

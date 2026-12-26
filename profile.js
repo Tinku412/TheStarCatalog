@@ -189,7 +189,14 @@ async function loadProfile(identifier, bySlug = false) {
 
         if (profile.slug) {
             try {
-                history.replaceState(null, '', '/spellcasters/' + profile.slug);
+                // python -m http.server cannot reload /spellcasters/{slug}.
+                // Keep a URL that static localhost can open again after refresh.
+                var local = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+                if (!local) {
+                    history.replaceState(null, '', '/spellcasters/' + profile.slug);
+                } else if (!/\.html$/i.test(window.location.pathname)) {
+                    history.replaceState(null, '', '/profile.html?slug=' + encodeURIComponent(profile.slug));
+                }
             } catch (_) { /* safe to ignore on local file:// */ }
         }
 
@@ -1294,10 +1301,128 @@ function recalcOverallDisplay() {
 // ============================================
 // REVIEWS — Interactions + Event Listeners
 // ============================================
+function reviewShareUrl() {
+    const slug = currentProfile && currentProfile.slug;
+    const local = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname);
+    if (slug) {
+        if (local) return window.location.origin + '/review.html?slug=' + encodeURIComponent(slug);
+        return 'https://witchweekly.com/spellcasters/' + encodeURIComponent(slug) + '/review';
+    }
+    const id = currentProfile && currentProfile.id;
+    if (!id) return '';
+    if (local) return window.location.origin + '/review.html?id=' + encodeURIComponent(id);
+    return 'https://witchweekly.com/review.html?id=' + encodeURIComponent(id);
+}
+
+function ensureAskForReviewUi() {
+    const bar = document.querySelector('.header-cta-buttons');
+    if (bar) {
+        let btn = document.getElementById('headerAskReviewBtn');
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'header-cta-btn ask-review-btn';
+            btn.id = 'headerAskReviewBtn';
+            btn.textContent = 'Ask for Review';
+        }
+        bar.appendChild(btn);
+        document.getElementById('headerShareBtn')?.remove();
+    }
+
+    if (!document.getElementById('askReviewModal')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay ask-review-modal';
+        overlay.id = 'askReviewModal';
+        overlay.setAttribute('role', 'dialog');
+        overlay.setAttribute('aria-modal', 'true');
+        overlay.setAttribute('aria-labelledby', 'askReviewTitle');
+        overlay.innerHTML =
+            '<div class="modal">' +
+                '<div class="modal-header">' +
+                    '<div class="modal-title" id="askReviewTitle">Ask for Review</div>' +
+                    '<div class="modal-subtitle">Share this link so clients can leave a review for this spellcaster.</div>' +
+                    '<button class="modal-close" id="closeAskReview" aria-label="Close">×</button>' +
+                '</div>' +
+                '<div class="modal-body">' +
+                    '<div class="ask-review-link-row">' +
+                        '<a class="ask-review-link" id="askReviewLink" href="#"></a>' +
+                        '<button type="button" class="ask-review-copy" id="askReviewCopy" aria-label="Copy review link">' +
+                            '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+                                '<rect x="5.5" y="5.5" width="8" height="8" stroke="currentColor" stroke-width="1.3"/>' +
+                                '<path d="M10.5 5.5V3.5H2.5v8h2" stroke="currentColor" stroke-width="1.3"/>' +
+                            '</svg>' +
+                            '<span class="ask-review-copied" id="askReviewCopied">Copied!</span>' +
+                        '</button>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        document.body.appendChild(overlay);
+    }
+}
+
+function closeAskReviewModal() {
+    document.getElementById('askReviewModal')?.classList.remove('active');
+    document.body.style.overflow = '';
+}
+
+async function copyAskReviewLink() {
+    const url = reviewShareUrl();
+    if (!url) return;
+    try {
+        await navigator.clipboard.writeText(url);
+    } catch (_) {
+        const area = document.createElement('textarea');
+        area.value = url;
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); } catch (__) {}
+        area.remove();
+    }
+    const note = document.getElementById('askReviewCopied');
+    if (note) {
+        note.classList.remove('is-on');
+        void note.offsetWidth;
+        note.classList.add('is-on');
+    }
+}
+
+function openAskReviewModal() {
+    ensureAskForReviewUi();
+    const url = reviewShareUrl();
+    const link = document.getElementById('askReviewLink');
+    if (link) {
+        link.href = url;
+        link.textContent = url;
+    }
+    document.getElementById('askReviewModal')?.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function bindAskForReview() {
+    ensureAskForReviewUi();
+    document.getElementById('headerAskReviewBtn')?.addEventListener('click', openAskReviewModal);
+    document.getElementById('closeAskReview')?.addEventListener('click', closeAskReviewModal);
+    document.getElementById('askReviewCopy')?.addEventListener('click', function (e) {
+        e.preventDefault();
+        copyAskReviewLink();
+    });
+    document.getElementById('askReviewLink')?.addEventListener('click', function (e) {
+        e.preventDefault();
+        copyAskReviewLink();
+        const link = e.currentTarget;
+        const range = document.createRange();
+        range.selectNodeContents(link);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+    });
+}
+
 function initializeReviewInteractions() {
     // Write review buttons (in reviews section and in header)
     document.getElementById('writeReviewBtn')?.addEventListener('click', handleWriteReview);
     document.getElementById('headerReviewBtn')?.addEventListener('click', handleWriteReview);
+    bindAskForReview();
 
     // Sign-in modal
     document.getElementById('closeSignIn')?.addEventListener('click', closeSignInModalFn);

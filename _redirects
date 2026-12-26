@@ -25,6 +25,8 @@ https://www.witchweekly.com/*  https://witchweekly.com/:splat  301!
 
 # ── Profile URLs ──────────────────────────────────────────────────────
 /profile.html  slug=:slug  /spellcasters/:slug  301!
+/spellcasters/:slug/review/  /spellcasters/:slug/review  301!
+/spellcasters/:slug/review   /review.html?slug=:slug     200
 
 # BEGIN GENERATED PROFILE ROUTES (scripts/build_seo.py rewrites this block)
 /spellcasters/acidalia-kipos  /spellcasters/acidalia-kipos.html  200

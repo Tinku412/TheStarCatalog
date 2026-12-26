@@ -27,8 +27,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         p = urllib.parse.unquote(parsed.path)
 
         if p.startswith("/spellcasters/") and not p.endswith(".html") and len(p) > len("/spellcasters/"):
-            slug = p[len("/spellcasters/"):].strip("/")
-            if self._exists("spellcasters/%s.html" % slug):
+            rest = p[len("/spellcasters/"):].strip("/")
+            parts = rest.split("/")
+            slug = parts[0]
+            if len(parts) == 2 and parts[1].lower() == "review":
+                p = "/review.html"  # JS reads the slug from the pretty URL
+            elif self._exists("spellcasters/%s.html" % slug):
                 p = "/spellcasters/%s.html" % slug
             else:
                 p = "/profile.html"  # JS resolves the slug from the URL

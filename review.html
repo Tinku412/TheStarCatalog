@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R6Y2WCMPHF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-R6Y2WCMPHF');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <base href="/">
+    <title>Write a Review | Witch Weekly</title>
+    <meta name="description" content="Share your experience with this spellcaster on Witch Weekly.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#1b2d3e">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/svgviewer-png-output.png" type="image/png" />
+    <style>
+        .rv-main {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+            font-family: 'Source Code Pro', monospace;
+            color: var(--navy);
+        }
+        .rv-identity {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .rv-photo, .rv-photo-ph {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 14px;
+            object-fit: cover;
+            border: 1.5px solid var(--navy);
+            background: var(--navy);
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .rv-photo { display: block; }
+        .rv-photo[hidden], .rv-photo-ph[hidden],
+        #rvApp[hidden], #rvMissing[hidden], #rvStep1[hidden], #rvStep2[hidden],
+        #rvPractice[hidden], #rvStatus[hidden] { display: none; }
+        .rv-name {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.25;
+        }
+        .rv-practice {
+            margin: 6px 0 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .rv-step-label {
+            margin: 0 0 8px;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .rv-title {
+            margin: 0;
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .rv-lead {
+            margin: 10px auto 0;
+            max-width: 400px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.55;
+            color: var(--muted);
+        }
+        .rv-card {
+            margin-top: 22px;
+            border: 1px solid var(--border);
+            background: #fffdf6;
+            padding: 8px 16px 18px;
+        }
+        .rv-rate {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px dotted #d5d0ba;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .rv-rate:last-of-type { border-bottom: 0; }
+        .rv-stars { display: flex; gap: 4px; }
+        .rv-stars .star-btn {
+            font-size: 26px;
+            line-height: 1;
+            padding: 0 1px;
+            border: 0;
+            background: transparent;
+            color: #c8c3a4;
+            cursor: pointer;
+        }
+        .rv-stars .star-btn.lit { color: #c9a227; }
+        .rv-field-label {
+            display: block;
+            margin: 16px 0 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .rv-field-label span {
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 11px;
+        }
+        .rv-input, .rv-select, .rv-text {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--navy);
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+        }
+        .rv-text { min-height: 120px; resize: vertical; }
+        .rv-split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .rv-hire { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+        .rv-hire button {
+            font-family: inherit;
+            font-size: 13px;
+            padding: 10px 8px;
+            border: 1px solid var(--border);
+            background: var(--cream);
+            color: var(--navy);
+            cursor: pointer;
+            margin-left: -1px;
+        }
+        .rv-hire button:first-child { margin-left: 0; }
+        .rv-hire button.is-on { background: var(--navy); color: var(--cream); }
+        .rv-file { font-family: inherit; font-size: 12px; }
+        .rv-previews { display: flex; gap: 8px; margin-top: 8px; }
+        .rv-previews img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--border); }
+        .rv-actions { display: flex; gap: 10px; margin-top: 20px; }
+        .rv-continue, .rv-back {
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 13px 18px;
+            cursor: pointer;
+        }
+        .rv-continue {
+            flex: 1;
+            background: var(--navy);
+            color: var(--cream);
+            border: 1.5px solid var(--navy);
+        }
+        .rv-continue:hover { background: var(--navy2); }
+        .rv-continue:disabled { opacity: 0.55; cursor: default; }
+        .rv-back {
+            background: #fff;
+            color: var(--navy);
+            border: 1px solid var(--border);
+        }
+        .rv-foot {
+            margin: 12px 0 0;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+            text-align: center;
+        }
+        .rv-status {
+            margin: 22px 0 0;
+            padding: 12px 14px;
+            border: 1px solid #7eaa92;
+            background: #eef6f1;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .rv-status a { color: var(--navy); font-weight: 700; }
+        .rv-missing {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .rv-missing a { color: var(--navy); font-weight: 700; }
+        @media (max-width: 640px) {
+            .rv-name { font-size: 22px; }
+            .rv-title { font-size: 20px; }
+            .rv-split { grid-template-columns: 1fr; }
+            .rv-stars .star-btn { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo-wrap" href="/">
+            <div class="monogram">
+                <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+                    <polygon points="13,2 15,10 23,8 17,14 23,20 15,18 13,26 11,18 3,20 9,14 3,8 11,10" stroke="#c9b97a" stroke-width="1" fill="none"/>
+                    <circle cx="13" cy="13" r="3" fill="none" stroke="#c9b97a" stroke-width="1"/>
+                    <line x1="11.5" y1="13" x2="14.5" y2="13" stroke="#c9b97a" stroke-width="1"/>
+                    <line x1="13" y1="11.5" x2="13" y2="14.5" stroke="#c9b97a" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-main">Witch Weekly</span>
+                <span class="logo-sub">Est. MMXXVI — Seeker's Guide</span>
+            </div>
+        </a>
+        <nav class="site-nav">
+            <a href="/">Browse</a>
+            <a href="/blog/">Blog</a>
+            <a href="/log-review.html">Log a review</a>
+            <a href="/about.html">About</a>
+            <span id="navAuthArea" class="nav-auth-area"></span>
+        </nav>
+        <a class="nav-cta" href="/submit-spellcaster.html" style="text-decoration:none;">Add a Spellcaster</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </header>
+    <div class="mobile-nav" id="mobileNav">
+        <a href="/" class="mobile-nav-item">Browse Directory</a>
+        <a href="/blog/" class="mobile-nav-item">Blog</a>
+        <a href="/log-review.html" class="mobile-nav-item">Log a review</a>
+        <a href="/about.html" class="mobile-nav-item">About</a>
+        <a href="/submit-spellcaster.html" class="mobile-nav-item">Add a Spellcaster</a>
+    </div>
+
+    <main class="rv-main">
+        <div id="rvMissing" class="rv-missing" hidden>
+            This review page could not be found. <a href="/">Return to the directory</a>.
+        </div>
+
+        <div id="rvApp" hidden>
+            <div class="rv-identity">
+                <img class="rv-photo" id="rvPhoto" alt="" hidden>
+                <div class="rv-photo-ph" id="rvPhotoPh" hidden>✦</div>
+                <h1 class="rv-name" id="rvName"></h1>
+                <p class="rv-practice" id="rvPractice" hidden></p>
+            </div>
+
+            <p class="rv-status" id="rvStatus" hidden></p>
+
+            <section id="rvStep1">
+                <p class="rv-step-label">Step 1 of 2</p>
+                <h2 class="rv-title" id="rvStep1Title">How was your experience?</h2>
+                <p class="rv-lead">Rate communication, accuracy, and value for money.</p>
+                <div class="rv-card">
+                    <div class="rv-rate">
+                        <span>Communication</span>
+                        <div class="rv-stars" id="rvStarCommunication" data-key="communication" role="group" aria-label="Communication rating"></div>
+                    </div>
+                    <div class="rv-rate">
+                        <span>Accuracy</span>
+                        <div class="rv-stars" id="rvStarAccuracy" data-key="accuracy" role="group" aria-label="Accuracy rating"></div>
+                    </div>
+                    <div class="rv-rate">
+                        <span>Value for money</span>
+                        <div class="rv-stars" id="rvStarValue" data-key="value" role="group" aria-label="Value for money rating"></div>
+                    </div>
+                    <div class="rv-actions">
+                        <button type="button" class="rv-continue" id="rvContinue">Continue</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rvStep2" hidden>
+                <p class="rv-step-label">Step 2 of 2</p>
+                <h2 class="rv-title">Share what happened</h2>
+                <p class="rv-lead">A few details helps others decide.</p>
+                <div class="rv-card">
+                    <label class="rv-field-label" for="rvServices">Services you bought <span>comma-separated</span></label>
+                    <input class="rv-input" id="rvServices" type="text" placeholder="e.g. Reconciliation ritual, tarot reading" autocomplete="off">
+
+                    <div class="rv-split">
+                        <div>
+                            <label class="rv-field-label" for="rvWhen">When</label>
+                            <select class="rv-select" id="rvWhen">
+                                <option value="">Choose</option>
+                                <option value="&lt; 1 week ago">&lt; 1 week ago</option>
+                                <option value="&lt; 1 month ago">&lt; 1 month ago</option>
+                                <option value="2–3 months ago">2–3 months ago</option>
+                                <option value="3–6 months ago">3–6 months ago</option>
+                                <option value="&gt; 6 months ago">&gt; 6 months ago</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="rv-field-label" for="rvResult">How long did results take?</label>
+                            <select class="rv-select" id="rvResult">
+                                <option value="">Choose</option>
+                                <option value="1 month">1 month</option>
+                                <option value="1–3 months">1–3 months</option>
+                                <option value="3–6 months">3–6 months</option>
+                                <option value="Still waiting">Still waiting</option>
+                                <option value="N/A - I only got a reading">N/A - I only got a reading</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="rv-field-label">Would you hire again?</div>
+                    <div class="rv-hire" id="rvHire" role="group" aria-label="Would you hire again?">
+                        <button type="button" data-value="Yes">Yes</button>
+                        <button type="button" data-value="Maybe">Maybe</button>
+                        <button type="button" data-value="No">No</button>
+                    </div>
+
+                    <label class="rv-field-label" for="rvText">Your review</label>
+                    <textarea class="rv-text" id="rvText" placeholder="What did you ask for, how did they communicate, and what happened?"></textarea>
+
+                    <label class="rv-field-label" for="rvImages">Photos <span>optional, max 2</span></label>
+                    <input class="rv-file" id="rvImages" type="file" accept="image/*" multiple>
+                    <div class="rv-previews" id="rvPreviews"></div>
+
+                    <div class="rv-actions">
+                        <button type="button" class="rv-back" id="rvBack">Back</button>
+                        <button type="button" class="rv-continue" id="rvSubmit">Submit review</button>
+                    </div>
+                    <p class="rv-foot">Please write at least 40 characters. Reviews with specific details are the most useful.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer" id="siteFooter" role="contentinfo"></footer>
+    <script src="/site-footer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/auth.js"></script>
+    <script src="/r2-upload.js"></script>
+    <script src="/review-page.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var btn = document.getElementById('mobileMenuBtn');
+            var nav = document.getElementById('mobileNav');
+            if (!btn || !nav) return;
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                btn.classList.toggle('active');
+                nav.classList.toggle('active');
+            });
+            document.addEventListener('click', function (e) {
+                if (nav.classList.contains('active') && !nav.contains(e.target) && !btn.contains(e.target)) {
+                    btn.classList.remove('active');
+                    nav.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

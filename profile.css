@@ -265,8 +265,9 @@
     white-space: nowrap;
 }
 .profile-action-btn:first-child { margin-left: 0; }
-/* Share action button: mobile-only icon — hidden on desktop */
-.share-action-btn { display: none; }
+/* Share sits with Recommend and Save on every screen size */
+.share-action-btn { display: inline-flex; }
+.share-header-btn { display: none; }
 .profile-action-btn:hover {
     background: rgba(255, 255, 255, 0.1);
     border-color: rgba(201, 185, 122, 0.6);
@@ -542,10 +543,71 @@
     background: #d4c884;
     border-color: #d4c884;
 }
-.share-header-btn:hover {
+.ask-review-btn:hover {
     background: rgba(201,185,122,0.15);
     border-color: var(--accent);
     color: var(--accent);
+}
+
+.ask-review-modal .modal {
+    max-width: 460px;
+}
+.ask-review-link-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    border: 1.5px solid var(--border);
+    background: #fffdf6;
+}
+.ask-review-link {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    padding: 12px 12px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--navy);
+    text-decoration: none;
+    word-break: break-all;
+    cursor: pointer;
+}
+.ask-review-copy {
+    flex: 0 0 46px;
+    border: 0;
+    border-left: 1.5px solid var(--border);
+    background: var(--navy);
+    color: var(--cream);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.ask-review-copy:hover { background: var(--navy2); }
+.ask-review-copied {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    padding: 4px 8px;
+    background: var(--navy);
+    color: var(--cream);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+}
+.ask-review-copied.is-on {
+    animation: askReviewCopied 1.4s ease forwards;
+}
+@keyframes askReviewCopied {
+    0% { opacity: 0; transform: translateY(4px); }
+    18% { opacity: 1; transform: translateY(0); }
+    72% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-4px); }
 }
 .edit-profile-btn {
     background: transparent;
@@ -925,15 +987,10 @@
     .notice-strip { padding: 10px 1rem; }
     .profile-tab-btn { padding: 9px 10px; font-size: var(--fs-ui); }
 
-    /* Desktop Share button hidden on mobile — share-action-btn in icon row covers it */
-    .share-header-btn { display: none; }
-
     /* Icon-only action buttons on mobile: hide labels, compact padding */
     .profile-action-btn .pab-label { display: none; }
     .profile-action-btn { padding: 7px 9px; gap: 3px; }
     #profileUpvoteCount { font-size: 10px; }
-    /* Show the share icon button inside the action cluster */
-    .share-action-btn { display: inline-flex; }
 
     /* Reviews */
     .review-card { padding: 0.9rem 1rem; }
