@@ -39,7 +39,7 @@ CATEGORY_FILES = [
     ("protection-spell-casters.html", "Protection Spell Casters"),
     ("reconciliation-spell-casters.html", "Reconciliation Spell Casters"),
     ("hex-and-curse-removal.html", "Hex & Curse Removal"),
-    ("cord-cutting-spellcasters.html", "Cord Cutting Spellcasters"),
+    ("cord-cutting-spellcasters.html", "Cord Cutting Spell Casters"),
     ("banishment-spell-casters.html", "Banishment Spell Casters"),
     ("court-case-spell-casters.html", "Court Case Spell Casters"),
     ("fertility-spell-casters.html", "Fertility Spell Casters"),
@@ -61,6 +61,9 @@ STATIC_PAGES = [  # (path, file)  — public pages that belong in the sitemap
     ("/privacy-policy.html", "privacy-policy.html"),
     ("/disclaimer.html", "disclaimer.html"),
     ("/blog/", "blog/index.html"),
+    ("/blog/love-spells-that-work", "blog/love-spells-that-work.html"),
+    ("/blog/how-much-does-a-spell-cost", "blog/how-much-does-a-spell-cost.html"),
+    ("/authors/chandra", "authors/chandra.html"),
     ("/blog/how-to-find-legit-spell-casters", "blog/how-to-find-legit-spell-casters.html"),
     ("/blog/best-love-spell-caster-online", "blog/best-love-spell-caster-online.html"),
 ] + [("/" + f, f) for f, _ in CATEGORY_FILES]
@@ -106,7 +109,11 @@ def read(p):
 
 
 def write(p, text):
-    Path(p).write_text(text, encoding="utf-8", newline="\n")
+    p = Path(p)
+    # leave unchanged files alone, so sitemap <lastmod> only moves when a page really changes
+    if p.exists() and p.read_text(encoding="utf-8-sig") == text:
+        return
+    p.write_text(text, encoding="utf-8", newline="\n")
 
 
 def truthy(v):
@@ -474,7 +481,44 @@ def category_keywords():
     return out
 
 
-def build_categories(profiles, cats):
+def price_point(p):
+    """(amount, is_upper_bound) from values like '< $25' or 'from $50'."""
+    raw = str(p.get("minimum_price") or "").strip()
+    num = price_number(raw)
+    return (float(num), raw.startswith("<")) if num else None
+
+
+def listing_snapshot(matched, tes):
+    """Per-category facts from real listing data, so no two category pages read the same."""
+    n = len(matched)
+    if not n:
+        return ""
+    reviewed = sum(1 for p in matched if int(p.get("review_count") or 0) > 0)
+    quoted = sum(1 for p in matched if tes.get(p["id"]))
+    out = ["%d %s on Witch Weekly currently %s this specialty." % (n, "listing" if n == 1 else "listings", "matches" if n == 1 else "match")]
+    if reviewed or quoted:
+        bits = []
+        if reviewed:
+            bits.append("%d %s written reviews" % (reviewed, "has" if reviewed == 1 else "have"))
+        if quoted:
+            bits.append("%d %s testimonials collected from other sites" % (quoted, "has" if quoted == 1 else "have"))
+        out.append(" and ".join(bits) + ".")
+    else:
+        out.append("None has a review or testimonial yet.")
+    prices = sorted((x for x in (price_point(p) for p in matched) if x), key=lambda x: (x[0], not x[1]))
+    if prices:
+        money = lambda a: "$%g" % a
+        low, high = prices[0], prices[-1]
+        start = ("under " if low[1] else "") + money(low[0])
+        if low[0] == high[0]:
+            out.append("Listed starting prices are %s." % (start if low[1] else "from " + start))
+        else:
+            out.append("Listed starting prices run from %s to %s." % (start, money(high[0])))
+    return ('<p class="lsc-snapshot" style="font-family:\'Source Code Pro\',monospace;font-size:12px;line-height:1.6;'
+            'color:var(--muted);margin:0 0 20px;max-width:780px">%s</p>' % esc(" ".join(out)))
+
+
+def build_categories(profiles, tes, cats):
     for f, label in CATEGORY_FILES:
         keywords = cats[f][1]
         p = ROOT / f
@@ -494,6 +538,7 @@ def build_categories(profiles, cats):
             t = t.replace("</head>", "    <!--SSR:ITEMLIST--><!--/SSR:ITEMLIST-->\n</head>", 1)
         schema = item_list_schema("%s listed on Witch Weekly" % label, "%s/%s" % (SITE, f), matched) if matched else ""
         t = replace_marker(t, "ITEMLIST", schema)
+        t = replace_marker(t, "SNAPSHOT", listing_snapshot(matched, tes))
         # the "Load more" button is only needed when there is more than one page
         t = re.sub(r'(<div class="lsc-load-more-wrap" id="lscLoadMoreWrap" style="display:)(?:none|block)(;">)',
                    lambda m: m.group(1) + ("block" if total > 12 else "none") + m.group(2), t, count=1)
@@ -797,9 +842,7 @@ def profile_schema(p, name, title, desc, reviews, testimonials, cat_pages):
     crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"}]
     if cat_pages:
         crumbs.append({"@type": "ListItem", "position": 2, "name": cat_pages[0][1], "item": "%s/%s" % (SITE, cat_pages[0][0])})
-    else:
-        crumbs.append({"@type": "ListItem", "position": 2, "name": "Spell Casters", "item": SITE + "/"})
-    crumbs.append({"@type": "ListItem", "position": 3, "name": name, "item": url})
+    crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": name, "item": url})
     page = {
         "@type": "ProfilePage", "@id": url + "#profilepage", "url": url, "name": title, "description": desc,
         "inLanguage": "en", "isPartOf": {"@id": SITE + "/#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
@@ -813,6 +856,15 @@ def profile_schema(p, name, title, desc, reviews, testimonials, cat_pages):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2, ensure_ascii=False)
 
 
+def profile_keywords(p, name):
+    words = [name, name + " reviews"]
+    if p.get("professional_identity"):
+        words.append(p["professional_identity"].lower() + " reviews")
+    words += ["%s spell caster" % s.lower() for s in csv_items(p.get("specialties"))[:4]]
+    words.append("spell caster reviews")
+    return ", ".join(words)
+
+
 def profile_head(p, name, title, desc, schema):
     url, img = profile_url(p), img_url(p)
     alt = "%s%s on Witch Weekly" % (name, (" \u2014 " + p["professional_identity"]) if p.get("professional_identity") else "")
@@ -820,6 +872,7 @@ def profile_head(p, name, title, desc, schema):
         "<!--SEO:HEAD-->",
         "    <title>%s</title>" % html.escape(title, quote=False),
         '    <meta name="description" content="%s">' % esc(desc),
+        '    <meta name="keywords" content="%s">' % esc(profile_keywords(p, name)),
         '    <link rel="canonical" id="seoCanonical" href="%s">' % url,
         '    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">',
         '    <meta name="author" content="Witch Weekly">',
@@ -939,7 +992,7 @@ def build_profile_page(template, p, reviews, testimonials, profiles, cats):
         t = set_inner(t, "similarCastersRow", "".join(similar_card(c) for c in same[:5]))
         t = set_style(t, "similarCastersSection", "")
     links = ['<a href="/%s">%s</a>' % (f, esc(label)) for f, label in cat_pages[:5]]
-    links += ['<a href="/">All spell casters</a>', '<a href="/blog/how-to-find-legit-spell-casters">How to find a legit spell caster</a>']
+    links += ['<a href="/">All spell casters</a>', '<a href="/blog/how-to-find-legit-spell-casters">How to find a legit spell caster</a>', '<a href="/blog/how-much-does-a-spell-cost">How much a spell costs</a>', '<a href="/blog/love-spells-that-work">Love spells that work</a>']
     related = ('\n                <div class="profile-section-block" id="relatedPagesSection">\n'
                '                    <h2 class="profile-section-title">Related Directory Pages</h2>\n'
                '                    <nav class="profile-cat-links" aria-label="Related directory pages">%s</nav>\n                </div>\n\n' % "".join(links))
@@ -1022,7 +1075,7 @@ def main():
     print("Rendering \u2026")
     slugs = build_profiles(profiles, by_rev, by_tes, cats)
     build_index(profiles, by_tes)
-    build_categories(profiles, cats)
+    build_categories(profiles, by_tes, cats)
     build_sitemap(profiles, by_rev, by_tes)
     build_redirects({n[:-5] for n in slugs})
     print("Done.")

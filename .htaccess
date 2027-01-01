@@ -20,6 +20,11 @@
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^(.*)$ https://witchweekly.com/$1 [R=301,L]
 
+    # ── Never serve tooling, source or database files ──────────────────
+    RewriteRule (^|/)\.(agents|cursor|git)(/|$) - [R=404,L]
+    RewriteRule ^(scripts|migrations|cloudflare-worker)(/|$) - [R=404,L]
+    RewriteRule \.(sql|md|ps1|mjs|py|toml)$ - [R=404,L,NC]
+
     # ── 2. Duplicate and legacy URLs -> canonical ones ─────────────────
     # These run BEFORE the "real files" rule so old files can't be served.
     RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
@@ -38,8 +43,11 @@
     RewriteRule ^profile\.html$ /spellcasters/%1? [R=301,L]
 
     # Blog posts live at extensionless URLs
-    RewriteCond %{THE_REQUEST} \s/blog/(how-to-find-legit-spell-casters|best-love-spell-caster-online)\.html[\s?] [NC]
+    RewriteCond %{THE_REQUEST} \s/blog/(how-to-find-legit-spell-casters|best-love-spell-caster-online|how-much-does-a-spell-cost|love-spells-that-work)\.html[\s?] [NC]
     RewriteRule ^blog/(.+)\.html$ /blog/$1 [R=301,L,NC]
+
+    RewriteCond %{THE_REQUEST} \s/authors/chandra\.html[\s?] [NC]
+    RewriteRule ^authors/chandra\.html$ /authors/chandra [R=301,L,NC]
 
     # /spellcasters/abc.html and /spellcasters/abc/  ->  /spellcasters/abc
     RewriteCond %{THE_REQUEST} \s/spellcasters/([a-z0-9-]+)\.html[\s?] [NC]
@@ -55,6 +63,10 @@
     # ── 4. Blog guides ─────────────────────────────────────────────────
     RewriteRule ^blog/how-to-find-legit-spell-casters/?$ /blog/how-to-find-legit-spell-casters.html [L,NC]
     RewriteRule ^blog/best-love-spell-caster-online/?$ /blog/best-love-spell-caster-online.html [L,NC]
+
+    RewriteRule ^blog/how-much-does-a-spell-cost/?$ /blog/how-much-does-a-spell-cost.html [L,NC]
+    RewriteRule ^blog/love-spells-that-work/?$ /blog/love-spells-that-work.html [L,NC]
+    RewriteRule ^authors/chandra/?$ /authors/chandra.html [L,NC]
 
     # ── 5. Practitioner review pages and profile URLs ──────────────────
     # One shared template: /spellcasters/la-bruja-next-door/review

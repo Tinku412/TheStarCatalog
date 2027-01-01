@@ -186,7 +186,7 @@ window.scBusy = function (on, label) {
                     </div>
                     <span style="font-family:'Source Code Pro', monospace;font-size:12px;color:var(--cream);letter-spacing:0.1em;">WitchWeekly</span>
                 </div>
-                <p class="footer-logo-desc">A community-run directory of spell casters and spiritual practitioners. Real reviews from real people, built to protect seekers from fraud.</p>
+                <p class="footer-logo-desc">A community-run directory of spell casters and spiritual practitioners. Community reviews and testimonials, shared to help seekers avoid fraud.</p>
                 <div class="footer-social">
                     <a href="https://www.instagram.com/witchweeklyreviews" target="_blank" rel="noopener" aria-label="Instagram" class="footer-social-link">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -206,39 +206,13 @@ window.scBusy = function (on, label) {
                             <path d="M5.5 8.5C6.5 6 11 5.5 12 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>
                         </svg>
                     </a>
-                    <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook" class="footer-social-link">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5" fill="none"/>
-                            <path d="M15 8h-2a1 1 0 0 0-1 1v2h3l-.5 3H12v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="footer-social-link">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <rect x="2" y="2" width="20" height="20" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/>
-                            <path d="M7 10v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                            <circle cx="7" cy="7.5" r="1" fill="currentColor"/>
-                            <path d="M11 17v-4a2 2 0 0 1 4 0v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M11 10v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                    </a>
-                    <a href="https://x.com/" target="_blank" rel="noopener" aria-label="X / Twitter" class="footer-social-link">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M4 4l16 16M20 4 4 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-                    </a>
-                    <a href="https://www.tumblr.com/" target="_blank" rel="noopener" aria-label="Tumblr" class="footer-social-link">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M10 4v11a3 3 0 0 0 3 3h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M7 9h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                    </a>
                 </div>
             </div>
             <div class="footer-col">
                 <div class="footer-col-title">Quick Links</div>
                 <ul class="footer-links">
-                    <li><a href="/index.html">Home</a></li>
-                    <li><a href="/index.html">Browse Spell Casters</a></li>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/">Browse Spell Casters</a></li>
                     <li><a href="/find-spellcaster.html">Find a Spellcaster</a></li>
                     <li><a href="/about.html">About Us</a></li>
                     <li><a href="/contact.html">Contact</a></li>
@@ -252,7 +226,9 @@ window.scBusy = function (on, label) {
                 <div class="footer-col-title">Blog</div>
                 <ul class="footer-links">
                     <li><a href="/blog/">All posts</a></li>
+                    <li><a href="/blog/how-much-does-a-spell-cost">How Much a Spell Costs</a></li>
                     <li><a href="/blog/how-to-find-legit-spell-casters">Find Legit Spell Casters</a></li>
+                    <li><a href="/blog/love-spells-that-work">Love Spells That Work</a></li>
                     <li><a href="/blog/best-love-spell-caster-online">Love Spell Casters Guide</a></li>
                 </ul>
             </div>
@@ -268,7 +244,7 @@ window.scBusy = function (on, label) {
             <div class="footer-col">
                 <div class="footer-col-title">Directory</div>
                 <ul class="footer-links">
-                    <li><a href="/index.html">All Spell Casters</a></li>
+                    <li><a href="/">All Spell Casters</a></li>
                     <li><a href="/find-spellcaster.html">Find a Spellcaster</a></li>
                     <li><a href="/submit-spellcaster.html">Add a Spellcaster</a></li>
                     <li><a href="/log-review.html">Log a review</a></li>
@@ -283,7 +259,7 @@ window.scBusy = function (on, label) {
                     <li><a href="/protection-spell-casters.html">Protection Spell Casters</a></li>
                     <li><a href="/reconciliation-spell-casters.html">Reconciliation Spell Casters</a></li>
                     <li><a href="/hex-and-curse-removal.html">Hex &amp; Curse Removal</a></li>
-                    <li><a href="/cord-cutting-spellcasters.html">Cord Cutting spellcasters</a></li>
+                    <li><a href="/cord-cutting-spellcasters.html">Cord Cutting Spell Casters</a></li>
                     <li><a href="/banishment-spell-casters.html">Banishment Spell Casters</a></li>
                 </ul>
             </div>
@@ -300,7 +276,7 @@ window.scBusy = function (on, label) {
             </div>
         </div>
         <div class="footer-bottom">
-            <span class="footer-copy">© MMXXVI Witch Weekly. All rights reserved.</span>
+            <span class="footer-copy">© MMXXVII Witch Weekly. All rights reserved.</span>
             <div class="footer-bottom-links">
                 <a href="/privacy-policy.html">Privacy</a>
                 <a href="/terms.html">Terms</a>

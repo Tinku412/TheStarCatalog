@@ -1647,8 +1647,8 @@ async function handleShareProfile() {
     if (navigator.share) {
         try {
             await navigator.share({
-                title: `${profileName} — The Star Catalog`,
-                text:  `Check out ${profileName} on The Star Catalog`,
+                title: `${profileName} — Witch Weekly`,
+                text:  `Check out ${profileName} on Witch Weekly`,
                 url,
             });
         } catch (_) { /* user cancelled */ }

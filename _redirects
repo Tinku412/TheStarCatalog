@@ -22,6 +22,12 @@ https://www.witchweekly.com/*  https://witchweekly.com/:splat  301!
 /blog/best-love-spell-caster-online.html    /blog/best-love-spell-caster-online    301!
 /blog/how-to-find-legit-spell-casters       /blog/how-to-find-legit-spell-casters.html  200
 /blog/best-love-spell-caster-online         /blog/best-love-spell-caster-online.html    200
+/blog/how-much-does-a-spell-cost.html  /blog/how-much-does-a-spell-cost  301!
+/blog/how-much-does-a-spell-cost  /blog/how-much-does-a-spell-cost.html  200
+/blog/love-spells-that-work.html  /blog/love-spells-that-work  301!
+/blog/love-spells-that-work  /blog/love-spells-that-work.html  200
+/authors/chandra.html  /authors/chandra  301!
+/authors/chandra  /authors/chandra.html  200
 
 # ── Profile URLs ──────────────────────────────────────────────────────
 /profile.html  slug=:slug  /spellcasters/:slug  301!
@@ -34,12 +40,19 @@ https://www.witchweekly.com/*  https://witchweekly.com/:splat  301!
 /spellcasters/blood-hound-baddie  /spellcasters/blood-hound-baddie.html  200
 /spellcasters/cosmic-spell-casting  /spellcasters/cosmic-spell-casting.html  200
 /spellcasters/crystal-conjure-magic  /spellcasters/crystal-conjure-magic.html  200
+/spellcasters/dreamweavers-grimoire  /spellcasters/dreamweavers-grimoire.html  200
+/spellcasters/elisabeths-room  /spellcasters/elisabeths-room.html  200
 /spellcasters/kylinathewitch  /spellcasters/kylinathewitch.html  200
 /spellcasters/la-bruja-next-door  /spellcasters/la-bruja-next-door.html  200
+/spellcasters/lovesickmagic  /spellcasters/lovesickmagic.html  200
 /spellcasters/mystic-magicks  /spellcasters/mystic-magicks.html  200
 /spellcasters/mystic-spell-casting  /spellcasters/mystic-spell-casting.html  200
 /spellcasters/nia-lovespells24  /spellcasters/nia-lovespells24.html  200
+/spellcasters/planetaryspells  /spellcasters/planetaryspells.html  200
+/spellcasters/quantum-spells  /spellcasters/quantum-spells.html  200
+/spellcasters/spellhausmagic  /spellcasters/spellhausmagic.html  200
 /spellcasters/spiritualchaos111  /spellcasters/spiritualchaos111.html  200
+/spellcasters/the-coventry-witch  /spellcasters/the-coventry-witch.html  200
 /spellcasters/the-vespertine-oracle  /spellcasters/the-vespertine-oracle.html  200
 /spellcasters/virgowxtch  /spellcasters/virgowxtch.html  200
 # END GENERATED PROFILE ROUTES
